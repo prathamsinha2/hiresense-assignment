@@ -1,0 +1,27 @@
+[
+  {
+    "id": "B1",
+    "kind": "clear",
+    "text": "Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems."
+  },
+  {
+    "id": "B2",
+    "kind": "vague",
+    "text": "We need a good data person for our growing team. Someone who can make sense of our data and help the business."
+  },
+  {
+    "id": "B3",
+    "kind": "complex",
+    "text": "ML platform engineer, 6+ years, Python and Kubernetes required, must have built a feature store and real-time streaming pipelines. Bengaluru or Pune, hybrid. Should have led a team of at least 3. Fintech background preferred, Airflow a plus."
+  },
+  {
+    "id": "B4",
+    "kind": "hard-to-fill",
+    "text": "Staff engineer in Bengaluru, 10+ years, production Rust and Kafka, with direct PCI-DSS payments compliance experience and team leadership."
+  },
+  {
+    "id": "B5",
+    "kind": "transferable-skills",
+    "text": "Platform engineer for a Go and Kubernetes stack in Bengaluru, 4+ years. No Go experience needed if the person has built comparable backend services in Java, C# or Python and has run containers in production."
+  }
+]

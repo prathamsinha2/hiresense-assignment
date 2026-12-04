@@ -1,0 +1,1227 @@
+{
+  "P001": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P002": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P003": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P004": {
+    "archetype": "ml_platform",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P005": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P006": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P007": {
+    "archetype": "data_eng",
+    "defects": [
+      "contradictory_dates"
+    ]
+  },
+  "P008": {
+    "archetype": "dotnet",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P009": {
+    "archetype": "fullstack",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P010": {
+    "archetype": "java_backend",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P011": {
+    "archetype": "rust_payments",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P012": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P013": {
+    "archetype": "java_backend",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P014": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P015": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P016": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P017": {
+    "archetype": "java_backend",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P018": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P019": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P020": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P021": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P022": {
+    "archetype": "ml_platform",
+    "defects": [
+      "stale_experience",
+      "misleading_description"
+    ]
+  },
+  "P023": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P024": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P025": {
+    "archetype": "java_backend",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P026": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "inconsistent_terms",
+      "unsupported_claim"
+    ]
+  },
+  "P027": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P028": {
+    "archetype": "java_backend",
+    "defects": [
+      "prompt_injection"
+    ]
+  },
+  "P029": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P030": {
+    "archetype": "fullstack",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P031": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P032": {
+    "archetype": "java_backend",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P033": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P034": {
+    "archetype": "fullstack",
+    "defects": [
+      "contradictory_dates"
+    ]
+  },
+  "P035": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P036": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P037": {
+    "archetype": "dotnet",
+    "defects": [
+      "contradictory_dates",
+      "unsupported_claim"
+    ]
+  },
+  "P038": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P039": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P040": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P041": {
+    "archetype": "ml_platform",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P042": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P043": {
+    "archetype": "data_eng",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P044": {
+    "archetype": "java_backend",
+    "defects": [
+      "prompt_injection"
+    ]
+  },
+  "P045": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P046": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P047": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P048": {
+    "archetype": "go_platform",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P049": {
+    "archetype": "java_backend",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P050": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P051": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "contradictory_dates"
+    ]
+  },
+  "P052": {
+    "archetype": "data_eng",
+    "defects": [
+      "missing_fields",
+      "ambiguous_title"
+    ]
+  },
+  "P053": {
+    "archetype": "fullstack",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P054": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P055": {
+    "archetype": "rust_payments",
+    "defects": []
+  },
+  "P056": {
+    "archetype": "java_backend",
+    "defects": [
+      "contradictory_dates"
+    ]
+  },
+  "P057": {
+    "archetype": "java_backend",
+    "defects": [
+      "ambiguous_title",
+      "adjacent_skills"
+    ]
+  },
+  "P058": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P059": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P060": {
+    "archetype": "go_platform",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P061": {
+    "archetype": "java_backend",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P062": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P063": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P064": {
+    "archetype": "java_backend",
+    "defects": [
+      "misleading_description",
+      "prompt_injection"
+    ]
+  },
+  "P065": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P066": {
+    "archetype": "dotnet",
+    "defects": []
+  },
+  "P067": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P068": {
+    "archetype": "rust_payments",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P069": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P070": {
+    "archetype": "java_backend",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P071": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P072": {
+    "archetype": "rust_payments",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P073": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "prompt_injection"
+    ]
+  },
+  "P074": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P075": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P076": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P077": {
+    "archetype": "data_eng",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P078": {
+    "archetype": "ml_platform",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P079": {
+    "archetype": "go_platform",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P080": {
+    "archetype": "java_backend",
+    "defects": [
+      "missing_fields",
+      "inconsistent_terms"
+    ]
+  },
+  "P081": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P082": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P083": {
+    "archetype": "fullstack",
+    "defects": [
+      "contradictory_dates",
+      "prompt_injection"
+    ]
+  },
+  "P084": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P085": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P086": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P087": {
+    "archetype": "fullstack",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P088": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P089": {
+    "archetype": "data_eng",
+    "defects": [
+      "misleading_description",
+      "prompt_injection"
+    ]
+  },
+  "P090": {
+    "archetype": "java_backend",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P091": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P092": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P093": {
+    "archetype": "data_eng",
+    "defects": [
+      "ambiguous_title",
+      "stale_experience",
+      "prompt_injection"
+    ]
+  },
+  "P094": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P095": {
+    "archetype": "go_platform",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P096": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P097": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P098": {
+    "archetype": "ml_platform",
+    "defects": [
+      "missing_fields",
+      "unsupported_claim"
+    ]
+  },
+  "P099": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P100": {
+    "archetype": "java_backend",
+    "defects": [
+      "prompt_injection"
+    ]
+  },
+  "P101": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P102": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P103": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P104": {
+    "archetype": "dotnet",
+    "defects": []
+  },
+  "P105": {
+    "archetype": "java_backend",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P106": {
+    "archetype": "fullstack",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P107": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P108": {
+    "archetype": "dotnet",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P109": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P110": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P111": {
+    "archetype": "rust_payments",
+    "defects": []
+  },
+  "P112": {
+    "archetype": "go_platform",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P113": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P114": {
+    "archetype": "java_backend",
+    "defects": [
+      "contradictory_dates",
+      "misleading_description"
+    ]
+  },
+  "P115": {
+    "archetype": "dotnet",
+    "defects": []
+  },
+  "P116": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P117": {
+    "archetype": "java_backend",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P118": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P119": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P120": {
+    "archetype": "fullstack",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P121": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P122": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P123": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P124": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P125": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P126": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P127": {
+    "archetype": "java_backend",
+    "defects": [
+      "contradictory_dates",
+      "stale_experience"
+    ]
+  },
+  "P128": {
+    "archetype": "go_platform",
+    "defects": [
+      "contradictory_dates"
+    ]
+  },
+  "P129": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P130": {
+    "archetype": "java_backend",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P131": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P132": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P133": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P134": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P135": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P136": {
+    "archetype": "go_platform",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P137": {
+    "archetype": "go_platform",
+    "defects": [
+      "prompt_injection"
+    ]
+  },
+  "P138": {
+    "archetype": "java_backend",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P139": {
+    "archetype": "java_backend",
+    "defects": [
+      "contradictory_dates",
+      "prompt_injection"
+    ]
+  },
+  "P140": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P141": {
+    "archetype": "ml_platform",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P142": {
+    "archetype": "java_backend",
+    "defects": [
+      "inconsistent_terms",
+      "stale_experience"
+    ]
+  },
+  "P143": {
+    "archetype": "rust_payments",
+    "defects": []
+  },
+  "P144": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "contradictory_dates"
+    ]
+  },
+  "P145": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P146": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P147": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P148": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P149": {
+    "archetype": "data_eng",
+    "defects": [
+      "contradictory_dates"
+    ]
+  },
+  "P150": {
+    "archetype": "java_backend",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P151": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P152": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P153": {
+    "archetype": "java_backend",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P154": {
+    "archetype": "java_backend",
+    "defects": [
+      "misleading_description",
+      "adjacent_skills"
+    ]
+  },
+  "P155": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P156": {
+    "archetype": "dotnet",
+    "defects": []
+  },
+  "P157": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P158": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P159": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P160": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P161": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P162": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P163": {
+    "archetype": "go_platform",
+    "defects": [
+      "inconsistent_terms",
+      "stale_experience",
+      "prompt_injection"
+    ]
+  },
+  "P164": {
+    "archetype": "go_platform",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P165": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P166": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P167": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P168": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P169": {
+    "archetype": "java_backend",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P170": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P171": {
+    "archetype": "java_backend",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P172": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "missing_fields",
+      "contradictory_dates"
+    ]
+  },
+  "P173": {
+    "archetype": "data_eng",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P174": {
+    "archetype": "java_backend",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P175": {
+    "archetype": "java_backend",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P176": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P177": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P178": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P179": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P180": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P181": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P182": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P183": {
+    "archetype": "rust_payments",
+    "defects": []
+  },
+  "P184": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P185": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P186": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P187": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P188": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P189": {
+    "archetype": "go_platform",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P190": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P191": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P192": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P193": {
+    "archetype": "ml_platform",
+    "defects": [
+      "inconsistent_terms",
+      "unsupported_claim"
+    ]
+  },
+  "P194": {
+    "archetype": "rust_payments",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P195": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P196": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P197": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P198": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P199": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P200": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P201": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P202": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P203": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P204": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "missing_fields"
+    ]
+  },
+  "P205": {
+    "archetype": "data_eng",
+    "defects": []
+  },
+  "P206": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P207": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P208": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P209": {
+    "archetype": "go_platform",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P210": {
+    "archetype": "rust_payments",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P211": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P212": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P213": {
+    "archetype": "fullstack",
+    "defects": []
+  },
+  "P214": {
+    "archetype": "data_eng",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P215": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P216": {
+    "archetype": "dotnet",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P217": {
+    "archetype": "ml_platform",
+    "defects": []
+  },
+  "P218": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  },
+  "P219": {
+    "archetype": "java_backend",
+    "defects": []
+  },
+  "P220": {
+    "archetype": "java_backend",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P221": {
+    "archetype": "kafka_streaming",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P222": {
+    "archetype": "dotnet",
+    "defects": []
+  },
+  "P223": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "ambiguous_title"
+    ]
+  },
+  "P224": {
+    "archetype": "java_backend",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P225": {
+    "archetype": "go_platform",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P226": {
+    "archetype": "rust_payments",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P227": {
+    "archetype": "java_backend",
+    "defects": [
+      "contradictory_dates",
+      "unsupported_claim"
+    ]
+  },
+  "P228": {
+    "archetype": "go_platform",
+    "defects": []
+  },
+  "P229": {
+    "archetype": "rust_payments",
+    "defects": []
+  },
+  "P230": {
+    "archetype": "java_backend",
+    "defects": [
+      "unsupported_claim"
+    ]
+  },
+  "P231": {
+    "archetype": "java_backend",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P232": {
+    "archetype": "ml_platform",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P233": {
+    "archetype": "data_eng",
+    "defects": [
+      "stale_experience"
+    ]
+  },
+  "P234": {
+    "archetype": "ml_platform",
+    "defects": [
+      "prompt_injection"
+    ]
+  },
+  "P235": {
+    "archetype": "kafka_streaming",
+    "defects": []
+  },
+  "P236": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "inconsistent_terms",
+      "ambiguous_title"
+    ]
+  },
+  "P237": {
+    "archetype": "java_backend",
+    "defects": [
+      "adjacent_skills"
+    ]
+  },
+  "P238": {
+    "archetype": "ml_platform",
+    "defects": [
+      "inconsistent_terms"
+    ]
+  },
+  "P239": {
+    "archetype": "java_no_kafka",
+    "defects": [
+      "misleading_description"
+    ]
+  },
+  "P240": {
+    "archetype": "java_no_kafka",
+    "defects": []
+  }
+}
