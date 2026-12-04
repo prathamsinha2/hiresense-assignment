@@ -1,0 +1,2 @@
+# Core service uses only the Python standard library (3.9+).
+# API and MCP layers add: fastapi, uvicorn, mcp  (added when those steps land)

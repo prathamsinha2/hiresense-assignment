@@ -1,0 +1,174 @@
+"""Core service: the one code path behind both the HTTP API and the MCP server.
+
+Human-control rules live here, in code, not in prompts:
+  * a mandatory requirement changes only after explicit approval;
+  * a shortlist is saved only after explicit approval;
+  * repeated requests with the same idempotency key return the first result.
+"""
+import copy
+import time
+import uuid
+
+from .brief import parse_brief
+from .config import Settings
+from .llm import LLM
+from .search import Index
+from .store import Store
+
+
+class ApprovalRequired(Exception):
+    pass
+
+
+class NotFound(Exception):
+    pass
+
+
+class Service:
+    def __init__(self, settings=None, index=None, store=None):
+        self.s = settings or Settings()
+        self.store = store or Store(self.s.db_path)
+        self.index = index or Index.from_file(self.s.profiles_path)
+
+    # ---- helpers
+    def _state(self, sid):
+        st = self.store.get_state(sid)
+        if st is None:
+            raise NotFound("unknown session " + sid)
+        return st
+
+    def _llm(self, sid):
+        if not self.s.llm_enabled:
+            return None
+
+        def tracer(action, inp, out, tokens=0, cost=0.0, seconds=0.0):
+            self.store.trace(sid, action, inp, out, tokens=tokens, cost=cost, seconds=seconds)
+        return LLM(self.s, cache=self.store, tracer=tracer)
+
+    def _idem(self, key, fn):
+        if key:
+            prev = self.store.idem_get(key)
+            if prev is not None:
+                return prev
+        out = fn()
+        if key:
+            self.store.idem_set(key, out)
+        return out
+
+    # ---- HTTP/MCP-facing operations
+    def start(self, brief_text, idempotency_key=None):
+        def run():
+            st = {"brief_text": brief_text, "status": "new", "clarifications": [],
+                  "pending_changes": {}, "shortlist": None}
+            sid = self.store.new_session(st)
+            self._understand(sid, st)
+            return {"session_id": sid, **self.view(sid)}
+        return self._idem(idempotency_key, run)
+
+    def _understand(self, sid, st):
+        t0 = time.time()
+        req, how = parse_brief(st["brief_text"], self._llm(sid))
+        st["requirements"] = req
+        st["status"] = "needs_clarification" if req["questions"] else "ready"
+        self.store.set_state(sid, st)
+        self.store.trace(sid, "understand_brief", {"chars": len(st["brief_text"])},
+                         {"must_haves": len(req["must_haves"]), "questions": len(req["questions"])},
+                         decision="parser=" + how, seconds=time.time() - t0)
+
+    def view(self, sid):
+        st = self._state(sid)
+        return {"status": st["status"], "requirements": st["requirements"],
+                "pending_changes": st["pending_changes"], "shortlist": st["shortlist"]}
+
+    def clarify(self, sid, answer_text, idempotency_key=None):
+        def run():
+            st = self._state(sid)
+            st["clarifications"].append(answer_text)
+            st["brief_text"] += "\n" + answer_text
+            self.store.trace(sid, "clarify", {"answer": answer_text}, None, decision="human_input")
+            self._understand(sid, st)
+            return self.view(sid)
+        return self._idem(idempotency_key, run)
+
+    def propose_change(self, sid, change):
+        """change: {"op": "add_must"|"remove_must"|"add_pref", "item": {...}}.
+        Anything touching a must-have is held until a human approves it."""
+        st = self._state(sid)
+        if change.get("op") in ("add_must", "remove_must"):
+            cid = uuid.uuid4().hex[:8]
+            st["pending_changes"][cid] = change
+            self.store.set_state(sid, st)
+            self.store.trace(sid, "propose_change", change, None, decision="held_for_approval")
+            return {"change_id": cid, "status": "pending_approval"}
+        if change.get("op") == "add_pref":
+            st["requirements"]["preferences"].append(change["item"])
+            self.store.set_state(sid, st)
+            self.store.trace(sid, "propose_change", change, None, decision="applied_preference")
+            return {"status": "applied"}
+        raise ValueError("unknown change op")
+
+    def decide_change(self, sid, change_id, approve):
+        st = self._state(sid)
+        change = st["pending_changes"].pop(change_id, None)
+        if change is None:
+            raise NotFound("unknown change")
+        if approve:
+            must = st["requirements"]["must_haves"]
+            if change["op"] == "add_must":
+                must.append(change["item"])
+            else:
+                st["requirements"]["must_haves"] = [m for m in must if m != change["item"]]
+        self.store.set_state(sid, st)
+        self.store.trace(sid, "decide_change", {"change_id": change_id}, None,
+                         decision="approved" if approve else "rejected")
+        return self.view(sid)
+
+    def set_shortlist(self, sid, shortlist):
+        st = self._state(sid)
+        st["shortlist"] = shortlist
+        st["status"] = "shortlist_ready"
+        self.store.set_state(sid, st)
+        return self.view(sid)
+
+    def decide_shortlist(self, sid, approve):
+        st = self._state(sid)
+        if st["status"] != "shortlist_ready":
+            raise ValueError("no shortlist awaiting a decision")
+        st["status"] = "approved" if approve else "rejected"
+        self.store.set_state(sid, st)
+        self.store.trace(sid, "decide_shortlist", None, None,
+                         decision="approved" if approve else "rejected")
+        return self.view(sid)
+
+    def traces(self, sid):
+        self._state(sid)
+        return self.store.get_traces(sid)
+
+    # ---- MCP-facing tools
+    def search_profiles(self, terms, city=None, min_years=None, max_years=None, k=20, sid=None):
+        res = self.index.search(terms, city, min_years, max_years, k)
+        if sid:
+            self.store.trace(sid, "search_profiles",
+                             {"terms": terms, "city": city, "min_years": min_years, "max_years": max_years},
+                             {"returned": len(res), "top": [r["id"] for r in res[:5]]})
+        return res
+
+    def read_profile(self, pid, sid=None):
+        p = self.index.profiles.get(pid)
+        if p is None:
+            raise NotFound("unknown profile " + pid)
+        out = copy.deepcopy(p)
+        out["_injection_flagged"] = pid in self.index.flagged
+        if sid:
+            self.store.trace(sid, "read_profile", {"id": pid}, {"flagged": out["_injection_flagged"]})
+        return out
+
+    def save_shortlist(self, sid):
+        st = self._state(sid)
+        if st["status"] != "approved":
+            raise ApprovalRequired("shortlist must be approved by a human before saving")
+        self.store.save_shortlist(sid, st["shortlist"])
+        st["status"] = "saved"
+        self.store.set_state(sid, st)
+        self.store.trace(sid, "save_shortlist", None, None, decision="saved_after_approval")
+        return {"saved": True}
