@@ -166,6 +166,37 @@ class TestFeedbackAndScenarios(unittest.TestCase):
             sv.run(sid)
 
 
+class TestLLMPath(unittest.TestCase):
+    def _svc(self, reply):
+        from hiresense import llm as llm_mod
+        s = Settings()
+        s.api_key = "fake"
+        s.db_path = os.path.join(tempfile.mkdtemp(), "t.db")
+        s.profiles_path = os.path.join(ROOT, "data", "profiles.json")
+        self._orig = llm_mod.LLM.chat
+        llm_mod.LLM.chat = lambda self_, messages, purpose="chat", temperature=0.0: reply
+        self.addCleanup(setattr, llm_mod.LLM, "chat", self._orig)
+        return Service(s)
+
+    def test_valid_llm_output_is_used(self):
+        reply = json.dumps({"must_haves": [{"kind": "skill", "name": "k8s"}], "preferences": [],
+                            "inferred": [], "unknowns": [], "questions": []})
+        out = self._svc(reply).start("anything")
+        self.assertEqual(out["requirements"]["source"], "llm")
+        self.assertEqual(out["requirements"]["must_haves"][0]["name"], "Kubernetes")  # alias normalised
+
+    def test_malformed_llm_output_falls_back_to_rules(self):
+        sv = self._svc("not json at all")
+        out = sv.start(BRIEFS[0]["text"])
+        self.assertEqual(out["requirements"]["source"], "rules")
+        self.assertEqual(out["status"], "ready")
+        self.assertEqual(sv.traces(out["session_id"])[0]["decision"], "parser=rules_fallback")
+
+    def test_wrong_schema_falls_back(self):
+        out = self._svc(json.dumps({"must_haves": "Java"})).start(BRIEFS[0]["text"])
+        self.assertEqual(out["requirements"]["source"], "rules")
+
+
 class TestInterfaces(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

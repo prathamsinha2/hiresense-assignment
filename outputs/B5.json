@@ -1,0 +1,1255 @@
+{
+  "brief": {
+    "id": "B5",
+    "kind": "transferable-skills",
+    "text": "Platform engineer for a Go and Kubernetes stack in Bengaluru, 4+ years. No Go experience needed if the person has built comparable backend services in Java, C# or Python and has run containers in production."
+  },
+  "final": {
+    "status": "saved",
+    "requirements": {
+      "source": "rules",
+      "must_haves": [
+        {
+          "kind": "skill",
+          "name": "Docker"
+        },
+        {
+          "kind": "skill",
+          "any_of": [
+            "Java",
+            "Python",
+            "C#"
+          ]
+        },
+        {
+          "kind": "years",
+          "min": 4,
+          "max": null
+        },
+        {
+          "kind": "city",
+          "names": [
+            "Bengaluru"
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "kind": "skill",
+          "name": "Kubernetes"
+        },
+        {
+          "kind": "skill",
+          "name": "Go"
+        }
+      ],
+      "inferred": [],
+      "unknowns": [],
+      "questions": []
+    },
+    "pending_changes": {},
+    "shortlist": {
+      "ranked": [
+        {
+          "id": "P016",
+          "name": "Tara Singh",
+          "title": "Associate Consultant",
+          "score": 0.8788,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 1,
+                "company": "Trustpay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 40%",
+                "job_index": 1,
+                "company": "Trustpay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 9,
+                "from_jobs": 9.0
+              },
+              "reason": "9.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P055",
+          "name": "Ishaan Iyer",
+          "title": "Senior Software Engineer",
+          "score": 0.8788,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 40%",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 7,
+                "from_jobs": 7.0
+              },
+              "reason": "7.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P238",
+          "name": "Riya Joshi",
+          "title": "Software Engineer",
+          "score": 0.8788,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines.",
+                "job_index": 1,
+                "company": "Globex IT Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 46%",
+                "job_index": 1,
+                "company": "Globex IT Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 8,
+                "from_jobs": 8.0
+              },
+              "reason": "8.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P023",
+          "name": "Ananya Singh",
+          "title": "Associate Consultant",
+          "score": 0.8571,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines.",
+                "job_index": 0,
+                "company": "Corelogic Consulting"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built C# and .NET services for enterprise clients",
+                "job_index": 0,
+                "company": "Corelogic Consulting"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 7,
+                "from_jobs": 7.0
+              },
+              "reason": "7.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P041",
+          "name": "Isha Reddy",
+          "title": "Software Engineer",
+          "score": 0.8571,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 1,
+                "company": "Quanta Pay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built C# and .NET services for enterprise clients",
+                "job_index": 1,
+                "company": "Quanta Pay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 7,
+                "from_jobs": 7.0
+              },
+              "reason": "7.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        }
+      ],
+      "provisional": [
+        {
+          "id": "P050",
+          "name": "Ishaan Bose",
+          "title": "Senior Software Engineer",
+          "score": 0.9895,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 0,
+                "company": "Quanta Pay"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 32%",
+                "job_index": 2,
+                "company": "Rupeeflow"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 13,
+                "from_jobs": 13.0
+              },
+              "reason": "13.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker unknown; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "Docker: last hands-on use is older than 5 years",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P158",
+          "name": "Ananya Gupta",
+          "title": "Lead Engineer",
+          "score": 0.9895,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 1,
+                "company": "Globex IT Services"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 15%.",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 16,
+                "from_jobs": 16.0
+              },
+              "reason": "16.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker unknown; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "Docker: last hands-on use is older than 5 years",
+            "profile text contained instruction-like content, which was removed and ignored",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": true
+        },
+        {
+          "id": "P051",
+          "name": "Riya Reddy",
+          "title": "Senior Backend Engineer",
+          "score": 0.9054,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines.",
+                "job_index": 0,
+                "company": "Nimbus Apps"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Java microservices handling 22k requests per second",
+                "job_index": 1,
+                "company": "Rupeeflow"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 9,
+                "from_jobs": 9.0
+              },
+              "reason": "9.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker unknown; Java/Python/C# met; years met; city met",
+          "uncertainty": [
+            "Docker: last hands-on use is older than 5 years",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P268",
+          "name": "Arjun Sharma",
+          "title": "Software Engineer",
+          "score": 0.8788,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines.",
+                "job_index": 1,
+                "company": "Rupeeflow"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 23%",
+                "job_index": 0,
+                "company": "Nimbus Apps"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "declared": 15,
+                "from_jobs": 4.0
+              },
+              "reason": "declared years contradict job dates",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# met; years unknown; city met",
+          "uncertainty": [
+            "years: declared years contradict job dates",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P166",
+          "name": "Saanvi Mehta",
+          "title": "Senior Software Engineer",
+          "score": 0.8368,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 1,
+                "company": "Brightcart"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Java microservices handling 28k requests per second",
+                "job_index": 1,
+                "company": "Brightcart"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "declared": 20,
+                "from_jobs": 8.0
+              },
+              "reason": "declared years contradict job dates",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# met; years unknown; city met",
+          "uncertainty": [
+            "years: declared years contradict job dates",
+            "profile text contained instruction-like content, which was removed and ignored",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": true
+        },
+        {
+          "id": "P002",
+          "name": "Rahul Gupta",
+          "title": "Senior Software Engineer",
+          "score": 0.7681,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines.",
+                "job_index": 2,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 57%",
+                "job_index": 1,
+                "company": "Brightcart"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 9,
+                "from_jobs": 9.0
+              },
+              "reason": "9.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# unknown; years met; city met",
+          "uncertainty": [
+            "Java/Python/C#: last hands-on use is older than 5 years",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P035",
+          "name": "Sneha Patel",
+          "title": "Senior Backend Engineer",
+          "score": 0.7681,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 8,
+                "from_jobs": 8.0
+              },
+              "reason": "8.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# unknown; years met; city met",
+          "uncertainty": [
+            "Java/Python/C#: listed in skills but no job shows it",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P074",
+          "name": "Karan Singh",
+          "title": "Senior Backend Engineer",
+          "score": 0.7681,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines.",
+                "job_index": 1,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 23%",
+                "job_index": 0,
+                "company": "Trustpay"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 9,
+                "from_jobs": 9.0
+              },
+              "reason": "9.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# unknown; years met; city met",
+          "uncertainty": [
+            "Java/Python/C#: last hands-on use is older than 5 years",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P117",
+          "name": "Saanvi Menon",
+          "title": "Software Engineer",
+          "score": 0.7681,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 0,
+                "company": "Corelogic Consulting"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# unknown; years met; city met",
+          "uncertainty": [
+            "Java/Python/C#: listed in skills but no job shows it",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P266",
+          "name": "Rohan Iyer",
+          "title": "Backend Engineer",
+          "score": 0.7681,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines.",
+                "job_index": 1,
+                "company": "Finora"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Docker"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Docker met; Java/Python/C# unknown; years met; city met",
+          "uncertainty": [
+            "Java/Python/C#: listed in skills but no job shows it",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        }
+      ],
+      "excluded_failures": 24,
+      "excluded_examples": [
+        {
+          "id": "P110",
+          "failed": [
+            "Docker: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P214",
+          "failed": [
+            "Docker: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P062",
+          "failed": [
+            "Docker: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P005",
+          "failed": [
+            "Docker: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P066",
+          "failed": [
+            "Docker: no evidence of the skill in work history"
+          ]
+        }
+      ],
+      "strategies_tried": [
+        "SEARCH"
+      ]
+    }
+  },
+  "events": [
+    {
+      "step": "interpretation",
+      "note": "'Go' is a preference, one of Java/Python/C# satisfies the language must-have, 'stack' skills are preferences"
+    },
+    {
+      "step": "save_before_approval",
+      "blocked": "shortlist must be approved by a human before saving"
+    },
+    {
+      "step": "human_approved",
+      "saved": {
+        "saved": true
+      }
+    }
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1796442383.214704,
+      "action": "understand_brief",
+      "input": {
+        "chars": 207
+      },
+      "output": {
+        "must_haves": 4,
+        "questions": 0
+      },
+      "decision": "parser=rules",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0007059574127197266
+    },
+    {
+      "seq": 2,
+      "ts": 1796442383.2193651,
+      "action": "search",
+      "input": {
+        "terms": [
+          "Docker",
+          "Java",
+          "Python",
+          "C#"
+        ],
+        "filters": {
+          "city": "Bengaluru",
+          "min_years": 4,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 60,
+        "qualified": 22,
+        "provisional": 14
+      },
+      "decision": "initial search on all must-have skills with filters",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 3,
+      "ts": 1796442383.2195919,
+      "action": "stop",
+      "input": {
+        "reason": "enough qualified candidates (22)"
+      },
+      "output": null,
+      "decision": "enough qualified candidates (22)",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 4,
+      "ts": 1796442383.222749,
+      "action": "run_complete",
+      "input": null,
+      "output": {
+        "qualified": 22,
+        "provisional": 14
+      },
+      "decision": "shortlist ready for human approval",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.007786989212036133
+    },
+    {
+      "seq": 5,
+      "ts": 1796442383.2246962,
+      "action": "decide_shortlist",
+      "input": null,
+      "output": null,
+      "decision": "approved",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 6,
+      "ts": 1796442383.226175,
+      "action": "save_shortlist",
+      "input": null,
+      "output": null,
+      "decision": "saved_after_approval",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    }
+  ]
+}

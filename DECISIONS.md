@@ -13,3 +13,17 @@ Each entry: choice, alternatives rejected, reason, trade-off. Updated as we buil
 | Models | OpenAI-compatible client via env vars, response cache | Meets spec; reproducible, cheap evaluation | Vendor-specific SDK |
 | Evaluation | Hand labels from a written rubric, one third held out | Prevents tuning to the test set | LLM-generated labels |
 | Data | Seeded generator planting known defects | Reproducible, ground truth for tests | Fully LLM-generated data |
+
+## Added during the build
+
+| Decision | Choice | Why | Rejected |
+|---|---|---|---|
+| Dependencies | Standard library only (HTTP, MCP, classifier, BM25) | Runs in minutes on any machine; reviewers have nothing to install or break | FastAPI, official MCP SDK, scikit-learn (drop-in later; handlers and tools are thin) |
+| Verdict rule | met only with a hands-on sentence, recent job, verbatim quote | Separates real depth from keyword claims; every verdict is checkable | Skills list as proof |
+| Staleness | Last hands-on use older than 5 years is unknown | A recruiter would call it, not reject it | Treating stale as not met (unfair) or met (wrong) |
+| Adjacent skills | Widen the search with them, never count them as proof | Reaches hidden candidates without inflating verdicts | Counting RabbitMQ as Kafka |
+| Search adaptation | Fixed action set (relax filters, widen, reorder), code validates any LLM suggestion | Adaptive but bounded and testable | Letting the LLM issue arbitrary tool calls |
+| Hard briefs | Compare scenarios hypothetically; never change a must-have without approval | Honest about trade-offs while keeping the human in control | Silently relaxing requirements to fill a list |
+| Feedback | Session rules (exclusions, weights), not model updates | Reversible, explainable, no hidden drift | Online learning from a few clicks |
+| Evaluation oracle | Silver standard from generator truth until human labels exist | Allows measurement now; clearly labelled as not human judgement | Claiming results against labels that do not exist yet |
+| Caching | Cache skill detection and classifier scores | Measured: median latency 245 ms to 11 ms on B3, results unchanged | Re-computing per round |

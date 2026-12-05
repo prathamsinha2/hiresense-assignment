@@ -1,0 +1,516 @@
+{
+  "brief": {
+    "id": "B4",
+    "kind": "hard-to-fill",
+    "text": "Staff engineer in Bengaluru, 10+ years, production Rust and Kafka, with direct PCI-DSS payments compliance experience and team leadership."
+  },
+  "final": {
+    "status": "shortlist_ready",
+    "requirements": {
+      "source": "rules",
+      "must_haves": [
+        {
+          "kind": "skill",
+          "name": "Kafka"
+        },
+        {
+          "kind": "skill",
+          "name": "Rust"
+        },
+        {
+          "kind": "skill",
+          "name": "PCI-DSS"
+        },
+        {
+          "kind": "years",
+          "min": 10,
+          "max": null
+        },
+        {
+          "kind": "city",
+          "names": [
+            "Bengaluru"
+          ]
+        },
+        {
+          "kind": "leadership",
+          "name": "Team Leadership"
+        }
+      ],
+      "preferences": [],
+      "inferred": [
+        "Streaming"
+      ],
+      "unknowns": [],
+      "questions": []
+    },
+    "pending_changes": {},
+    "shortlist": {
+      "ranked": [],
+      "provisional": [
+        {
+          "id": "P095",
+          "name": "Nikhil Rao",
+          "title": "Staff Engineer",
+          "score": 0.8593,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Designed Kafka topics and consumer groups for an event-driven pipeline",
+                "job_index": 0,
+                "company": "Zentra Labs"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kafka"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Rewrote a hot path in Rust, cutting CPU use by 37%",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Rust"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Delivered PCI-DSS compliant payment flows and passed audits.",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "PCI-DSS"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 13,
+                "from_jobs": 13.0
+              },
+              "reason": "13.0 years vs required 10-+",
+              "requirement": {
+                "kind": "years",
+                "min": 10,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Led a team of 9 engineers and ran hiring and mentoring",
+                "job_index": 0
+              },
+              "reason": "led a team of 9",
+              "requirement": {
+                "kind": "leadership",
+                "name": "Team Leadership"
+              }
+            }
+          ],
+          "rationale": "Kafka unknown; Rust met; PCI-DSS met; years met; city met; leadership met",
+          "uncertainty": [
+            "Kafka: last hands-on use is older than 5 years"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P281",
+          "name": "Meera Bose",
+          "title": "Lead Engineer",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kafka"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Rust"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "PCI-DSS"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 16,
+                "from_jobs": null
+              },
+              "reason": "16 years vs required 10-+",
+              "requirement": {
+                "kind": "years",
+                "min": 10,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "leadership",
+                "name": "Team Leadership"
+              }
+            }
+          ],
+          "rationale": "Kafka unknown; Rust unknown; PCI-DSS unknown; years met; city met; leadership unknown",
+          "uncertainty": [
+            "Kafka: listed in skills but no job shows it",
+            "Rust: no work history to check",
+            "PCI-DSS: no work history to check",
+            "leadership: no work history to check"
+          ],
+          "injection_flagged": false
+        }
+      ],
+      "excluded_failures": 98,
+      "excluded_examples": [
+        {
+          "id": "P132",
+          "failed": [
+            "years: 9.0 years vs required 10-+"
+          ]
+        },
+        {
+          "id": "P160",
+          "failed": [
+            "PCI-DSS: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P029",
+          "failed": [
+            "Rust: no evidence of the skill in work history",
+            "PCI-DSS: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P163",
+          "failed": [
+            "Rust: no evidence of the skill in work history",
+            "PCI-DSS: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P007",
+          "failed": [
+            "Rust: no evidence of the skill in work history",
+            "PCI-DSS: no evidence of the skill in work history"
+          ]
+        }
+      ],
+      "strategies_tried": [
+        "SEARCH",
+        "RELAX_FILTERS",
+        "WIDEN",
+        "REORDER"
+      ]
+    }
+  },
+  "events": [
+    {
+      "step": "scenario_comparison",
+      "result": {
+        "A_strict": {
+          "changes": [],
+          "qualified": 0,
+          "provisional": 2,
+          "top": []
+        },
+        "B_relax_location_and_seniority": {
+          "changes": [
+            {
+              "op": "drop_kind",
+              "kind": "city"
+            },
+            {
+              "op": "set_years",
+              "min": 8
+            }
+          ],
+          "qualified": 0,
+          "provisional": 5,
+          "top": []
+        },
+        "C_relax_technical_musts": {
+          "changes": [
+            {
+              "op": "to_preference",
+              "name": "Rust"
+            },
+            {
+              "op": "to_preference",
+              "name": "PCI-DSS"
+            }
+          ],
+          "qualified": 4,
+          "provisional": 9,
+          "top": [
+            {
+              "id": "P050",
+              "rationale": "Kafka met; years met; city met; leadership met",
+              "gaps": [
+                "preference not evidenced: Rust",
+                "preference not evidenced: PCI-DSS"
+              ]
+            },
+            {
+              "id": "P163",
+              "rationale": "Kafka met; years met; city met; leadership met",
+              "gaps": [
+                "preference not evidenced: Rust",
+                "preference not evidenced: PCI-DSS"
+              ]
+            },
+            {
+              "id": "P007",
+              "rationale": "Kafka met; years met; city met; leadership met",
+              "gaps": [
+                "preference not evidenced: Rust",
+                "preference not evidenced: PCI-DSS"
+              ]
+            },
+            {
+              "id": "P164",
+              "rationale": "Kafka met; years met; city met; leadership met",
+              "gaps": [
+                "preference not evidenced: Rust",
+                "preference not evidenced: PCI-DSS"
+              ]
+            }
+          ]
+        }
+      },
+      "trade_off": "A and B find nobody who meets every must-have: B only adds provisional candidates worth a screening call. C finds 4 qualified people, but only by treating Rust and PCI-DSS as preferences, so each lacks the core skills the brief names. These are hypotheticals: changing a must-have for real needs human approval, so nothing was applied."
+    }
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1796442382.998465,
+      "action": "understand_brief",
+      "input": {
+        "chars": 138
+      },
+      "output": {
+        "must_haves": 6,
+        "questions": 0
+      },
+      "decision": "parser=rules",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0006921291351318359
+    },
+    {
+      "seq": 2,
+      "ts": 1796442383.0010061,
+      "action": "search",
+      "input": {
+        "terms": [
+          "Kafka",
+          "Rust",
+          "PCI-DSS"
+        ],
+        "filters": {
+          "city": "Bengaluru",
+          "min_years": 10,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 13,
+        "new": 13,
+        "qualified": 0,
+        "provisional": 2
+      },
+      "decision": "initial search on all must-have skills with filters",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 3,
+      "ts": 1796442383.0068219,
+      "action": "relax_filters",
+      "input": {
+        "terms": [
+          "Kafka",
+          "Rust",
+          "PCI-DSS"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 55,
+        "qualified": 0,
+        "provisional": 2
+      },
+      "decision": "too few qualified (0): retry search without city/years filters (verdicts still enforce them)",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 4,
+      "ts": 1796442383.0098848,
+      "action": "widen",
+      "input": {
+        "terms": [
+          "Kafka",
+          "Rust",
+          "PCI-DSS",
+          "RabbitMQ",
+          "Pulsar",
+          "Streaming"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 32,
+        "qualified": 0,
+        "provisional": 2
+      },
+      "decision": "too few qualified (0): add adjacent skills as search terms to reach hidden candidates",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 5,
+      "ts": 1796442383.01104,
+      "action": "reorder",
+      "input": {
+        "terms": [
+          "PCI-DSS",
+          "Rust",
+          "Kafka"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 0,
+        "qualified": 0,
+        "provisional": 2
+      },
+      "decision": "too few qualified (0): search by rarest must-have first",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 6,
+      "ts": 1796442383.011252,
+      "action": "stop",
+      "input": {
+        "reason": "all strategies tried"
+      },
+      "output": null,
+      "decision": "all strategies tried",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 7,
+      "ts": 1796442383.012953,
+      "action": "run_complete",
+      "input": null,
+      "output": {
+        "qualified": 0,
+        "provisional": 2
+      },
+      "decision": "shortlist ready for human approval",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.014075994491577148
+    },
+    {
+      "seq": 8,
+      "ts": 1796442383.0385752,
+      "action": "compare_scenarios",
+      "input": [
+        "A_strict",
+        "B_relax_location_and_seniority",
+        "C_relax_technical_musts"
+      ],
+      "output": {
+        "A_strict": 0,
+        "B_relax_location_and_seniority": 0,
+        "C_relax_technical_musts": 4
+      },
+      "decision": "hypothetical only; requirements unchanged",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    }
+  ]
+}

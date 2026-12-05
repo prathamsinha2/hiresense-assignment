@@ -57,8 +57,18 @@ class EvidenceModel:
     def __init__(self, w=None, b=0.0):
         self.w = w or {}
         self.b = b
+        self._cache = {}  # same sentence+skill recurs across search rounds and ranking
 
     def score(self, sentence, skill):
+        key = (sentence, skill)
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        val = self._score(sentence, skill)
+        self._cache[key] = val
+        return val
+
+    def _score(self, sentence, skill):
         z = self.b + sum(self.w.get(k, 0.0) * v for k, v in features(sentence, skill).items())
         return 1.0 / (1.0 + math.exp(-max(min(z, 30), -30)))
 

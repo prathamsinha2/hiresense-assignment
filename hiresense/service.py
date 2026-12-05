@@ -243,12 +243,15 @@ class Service:
                     for m in req["must_haves"]:
                         if m["kind"] == "years":
                             m["min"], m["max"] = c["min"], c.get("max")
+                elif c["op"] == "drop_kind":  # e.g. drop the city requirement for a scenario
+                    req["must_haves"] = [m for m in req["must_haves"] if m["kind"] != c["kind"]]
                 elif c["op"] == "drop_must":
                     req["must_haves"] = [m for m in req["must_haves"] if m.get("name") != c["name"]]
             res = Agent(self.index, max_steps=self.s.max_steps).run(req)
             out[name] = {"changes": changes, "qualified": res["qualified_total"],
                          "provisional": res["provisional_total"],
-                         "top": [{"id": r["id"], "rationale": r["rationale"]} for r in res["shortlist"]]}
+                         "top": [{"id": r["id"], "rationale": r["rationale"], "gaps": r["uncertainty"]}
+                                 for r in res["shortlist"]]}
         self.store.trace(sid, "compare_scenarios", list(scenarios), {k: v["qualified"] for k, v in out.items()},
                          decision="hypothetical only; requirements unchanged")
         return out
