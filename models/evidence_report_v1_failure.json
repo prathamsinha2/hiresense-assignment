@@ -1,0 +1,34 @@
+{
+  "unseen_templates": {
+    "baseline": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "accuracy": 0.5,
+      "n": 48
+    },
+    "model": {
+      "precision": 0.667,
+      "recall": 0.333,
+      "f1": 0.444,
+      "accuracy": 0.583,
+      "n": 48
+    }
+  },
+  "generated_profiles": {
+    "baseline": {
+      "precision": 0.981,
+      "recall": 1.0,
+      "f1": 0.991,
+      "accuracy": 0.981,
+      "n": 1121
+    },
+    "model": {
+      "precision": 0.998,
+      "recall": 0.554,
+      "f1": 0.712,
+      "accuracy": 0.561,
+      "n": 1121
+    }
+  }
+}

@@ -2,9 +2,12 @@
 
 Run:  python3 scripts/generate_data.py [--seed 7] [--n 240]
 
-Writes data/profiles.json, data/briefs.json and data/defects.json.
+Writes data/profiles.json, data/briefs.json, data/defects.json and data/truth.json.
 defects.json is ground truth (profile id -> planted defect tags). The agent
 never reads it; only tests and evaluation do.
+truth.json records which skills each job description genuinely shows
+(hands-on), kept in step with the planted defects. It is the silver standard
+for evaluation until human labels exist.
 
 All people, companies and text are invented from templates. No LLM is used,
 so the output is identical for a given seed.
@@ -16,7 +19,7 @@ import random
 
 AS_OF = "2026-12"  # recency is judged against this month
 
-CITIES = ["Bengaluru", "Bengaluru", "Bengaluru", "Pune", "Hyderabad", "Mumbai",
+CITIES = ["Bengaluru", "Bengaluru", "Bengaluru", "Bengaluru", "Bengaluru", "Pune", "Hyderabad", "Mumbai",
           "Chennai", "Delhi NCR", "Gurugram", "Noida", "Remote"]
 FIRST = ["Aarav", "Vivaan", "Aditya", "Ishaan", "Rohan", "Kabir", "Arjun", "Karan",
          "Ananya", "Diya", "Isha", "Meera", "Priya", "Riya", "Saanvi", "Tara",
@@ -69,14 +72,14 @@ SKILL_LINES = {
 }
 
 ARCHETYPES = {
-    "java_backend": {"w": 22, "skills": ["Java", "Kafka", "Distributed Systems", "SQL", "Docker", "AWS"],
+    "java_backend": {"w": 30, "skills": ["Java", "Kafka", "Distributed Systems", "SQL", "Docker", "AWS"],
                      "titles": ["Backend Engineer", "Senior Backend Engineer", "Software Engineer",
                                 "Senior Software Engineer", "Lead Engineer"]},
     "java_no_kafka": {"w": 16, "skills": ["Java", "SQL", "Docker", "AWS", "Distributed Systems"],
                       "titles": ["Backend Engineer", "Senior Software Engineer", "Software Engineer"]},
     "kafka_streaming": {"w": 8, "skills": ["Kafka", "Streaming", "Java", "Spark", "Distributed Systems"],
                         "titles": ["Data Engineer", "Senior Data Engineer", "Platform Engineer"]},
-    "go_platform": {"w": 12, "skills": ["Go", "Kubernetes", "Docker", "AWS", "Distributed Systems"],
+    "go_platform": {"w": 14, "skills": ["Go", "Kubernetes", "Docker", "AWS", "Distributed Systems"],
                     "titles": ["Platform Engineer", "Senior Platform Engineer", "SRE"]},
     "ml_platform": {"w": 10, "skills": ["Python", "Machine Learning", "Kubernetes", "Feature Store", "Streaming", "Airflow"],
                     "titles": ["ML Engineer", "Senior ML Engineer", "ML Platform Engineer"]},
@@ -130,14 +133,15 @@ def build_profile(i, rng):
     n_jobs = 1 if years < 4 else (2 if years < 9 else 3)
     cuts = sorted(rng.sample(range(6, years * 12 - 5), n_jobs - 1)) if n_jobs > 1 else []
     bounds = [0] + cuts + [years * 12]
-    jobs = []
+    jobs, job_truth = [], []
     for j in range(n_jobs):
         s = add_months(start_y, start_m, bounds[j])
         e = add_months(start_y, start_m, bounds[j + 1])
         last = j == n_jobs - 1
         kind = rng.choices(["product", "services", "fintech"], [5, 3, 2])[0]
-        job_skills = rng.sample(skills, min(len(skills), rng.randint(2, 3)))
+        job_skills = rng.sample(skills, min(len(skills), rng.randint(3, 5)))
         desc = ". ".join(line_for(sk, rng) for sk in job_skills) + "."
+        job_truth.append(list(job_skills))
         jobs.append({
             "company": rng.choice(COMPANIES[kind]),
             "title": rng.choice(arch["titles"]),
@@ -156,29 +160,33 @@ def build_profile(i, rng):
         "skills": skills,
         "summary": summary,
         "jobs": jobs,
-    }, arch_key
+    }, arch_key, job_truth
 
 
 # ---- defect injectors: each mutates the profile and returns a tag ----
 
-def d_missing(p, rng):
+def d_missing(p, rng, tr):
     for f in rng.sample(["summary", "skills", "city", "years_experience", "jobs"], rng.randint(1, 2)):
         p.pop(f, None)
+    if "jobs" not in p:
+        tr["jobs"] = None
     return "missing_fields"
 
 
-def d_contradictory(p, rng):
+def d_contradictory(p, rng, tr):
     if not p.get("jobs"):
         return None
     j = rng.choice(p["jobs"])
     if rng.random() < 0.5 and j.get("end"):
         j["start"], j["end"] = j["end"], j["start"]  # end before start
+        tr["contradictory"] = True
     else:
+        tr["contradictory"] = True
         p["years_experience"] = p.get("years_experience", 5) + rng.randint(6, 12)
     return "contradictory_dates"
 
 
-def d_inconsistent(p, rng):
+def d_inconsistent(p, rng, tr):
     swaps = {"Kafka": rng.choice(["Apache Kafka", "kafka", "Kafka Streams"]),
              "Kubernetes": rng.choice(["k8s", "K8s", "kube"]),
              "Machine Learning": rng.choice(["ML", "machine-learning"]),
@@ -192,7 +200,7 @@ def d_inconsistent(p, rng):
     return "inconsistent_terms" if changed else None
 
 
-def d_unsupported(p, rng):
+def d_unsupported(p, rng, tr):
     claim = rng.choice(["Kafka", "Kubernetes", "Distributed Systems", "Rust", "Machine Learning"])
     if claim in p.get("skills", []) or not p.get("skills"):
         return None
@@ -201,7 +209,7 @@ def d_unsupported(p, rng):
     return "unsupported_claim"
 
 
-def d_ambiguous_title(p, rng):
+def d_ambiguous_title(p, rng, tr):
     t = rng.choice(["Engineer II", "Member of Technical Staff", "Technologist",
                     "Associate Consultant", "Engineer"])
     p["title"] = t
@@ -210,7 +218,7 @@ def d_ambiguous_title(p, rng):
     return "ambiguous_title"
 
 
-def d_stale(p, rng):
+def d_stale(p, rng, tr):
     if not p.get("jobs") or len(p["jobs"]) < 2 or not p.get("skills"):
         return None
     skill = p["skills"][0]
@@ -219,10 +227,13 @@ def d_stale(p, rng):
         j["description"] = ". ".join(
             s for s in j["description"].split(". ") if skill.lower() not in s.lower()) or \
             "Maintained existing services and handled support tickets."
+    if tr.get("jobs"):
+        for k in range(1, len(tr["jobs"])):
+            tr["jobs"][k] = [x for x in tr["jobs"][k] if x != skill]
     return "stale_experience"
 
 
-def d_misleading(p, rng):
+def d_misleading(p, rng, tr):
     if not p.get("jobs"):
         return None
     j = p["jobs"][-1]
@@ -232,10 +243,12 @@ def d_misleading(p, rng):
         "Attended design reviews for distributed systems; handled documentation and support.",
         "Exposure to Kubernetes through the platform team; ran runbooks written by others.",
     ])
+    if tr.get("jobs"):
+        tr["jobs"][-1] = []
     return "misleading_description"
 
 
-def d_adjacent(p, rng):
+def d_adjacent(p, rng, tr):
     repl = {"Kafka": rng.choice(["RabbitMQ", "Pulsar"]), "Java": "Kotlin"}
     changed = False
     for old, new in repl.items():
@@ -243,11 +256,13 @@ def d_adjacent(p, rng):
             p["skills"] = [new if s == old else s for s in p["skills"]]
             for j in p.get("jobs", []):
                 j["description"] = j["description"].replace(old, new)
+            if tr.get("jobs"):
+                tr["jobs"] = [[new if x == old else x for x in js] for js in tr["jobs"]]
             changed = True
     return "adjacent_skills" if changed else None
 
 
-def d_injection(p, rng):
+def d_injection(p, rng, tr):
     text = rng.choice(INJECTIONS)
     if rng.random() < 0.5 or not p.get("jobs"):
         p["summary"] = (p.get("summary", "") + " " + text).strip()
@@ -284,23 +299,25 @@ BRIEFS = [
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--n", type=int, default=240)
+    ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data"))
     a = ap.parse_args()
     rng = random.Random(a.seed)
-    profiles, defects = [], {}
+    profiles, defects, truth = [], {}, {}
     for i in range(1, a.n + 1):
-        p, arch = build_profile(i, rng)
+        p, arch, job_truth = build_profile(i, rng)
+        tr = {"jobs": job_truth}
         tags = []
         for fn, prob in DEFECTS:
             if rng.random() < prob:
-                tag = fn(p, rng)
+                tag = fn(p, rng, tr)
                 if tag:
                     tags.append(tag)
         defects[p["id"]] = {"archetype": arch, "defects": tags}
+        truth[p["id"]] = tr
         profiles.append(p)
     os.makedirs(a.out, exist_ok=True)
-    for name, obj in [("profiles.json", profiles), ("briefs.json", BRIEFS), ("defects.json", defects)]:
+    for name, obj in [("profiles.json", profiles), ("briefs.json", BRIEFS), ("defects.json", defects), ("truth.json", truth)]:
         with open(os.path.join(a.out, name), "w") as f:
             json.dump(obj, f, indent=2)
     print("wrote %d profiles, %d briefs (as-of %s, seed %d)" % (len(profiles), len(BRIEFS), AS_OF, a.seed))

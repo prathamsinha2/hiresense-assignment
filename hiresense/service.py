@@ -9,6 +9,7 @@ import copy
 import time
 import uuid
 
+from .agent import Agent, rank_score, rationale, uncertainty
 from .brief import parse_brief
 from .config import Settings
 from .llm import LLM
@@ -172,3 +173,82 @@ class Service:
         self.store.set_state(sid, st)
         self.store.trace(sid, "save_shortlist", None, None, decision="saved_after_approval")
         return {"saved": True}
+
+    # ---- agent run, feedback, scenarios
+    def run(self, sid, idempotency_key=None):
+        """Run the adaptive agent on the current requirements. Refuses while
+        clarifying questions are unanswered or must-have changes are pending."""
+        def go():
+            st = self._state(sid)
+            if st["status"] == "needs_clarification":
+                raise ValueError("answer the clarifying questions first")
+            if st["pending_changes"]:
+                raise ValueError("resolve pending must-have changes first")
+            t0 = time.time()
+            agent = Agent(self.index, max_steps=self.s.max_steps)
+
+            def emit(action, inp, out, decision=None):
+                self.store.trace(sid, action, inp, out, decision=decision)
+            res = agent.run(st["requirements"], excluded=st.get("excluded", []),
+                            weights=st.get("weights"), emit=emit)
+            st["last_run"] = res
+            self.store.set_state(sid, st)
+            self.store.trace(sid, "run_complete", None,
+                             {"qualified": res["qualified_total"], "provisional": res["provisional_total"]},
+                             decision="shortlist ready for human approval", seconds=time.time() - t0)
+            self.set_shortlist(sid, {"ranked": res["shortlist"], "provisional": res["provisional"],
+                                     "excluded_failures": res["excluded_failures"],
+                                     "excluded_examples": res["excluded_examples"],
+                                     "strategies_tried": res["strategies_tried"]})
+            return self.view(sid)
+        return self._idem(idempotency_key, go)
+
+    def feedback(self, sid, items):
+        """Simulated recruiter feedback. Re-ranks from the same candidates by
+        changing session-level rules (exclusions, signal weights). No model
+        weights change: see ENGINEERING_NOTE.md for how this differs from learning."""
+        st = self._state(sid)
+        before = [r["id"] for r in (st["shortlist"] or {}).get("ranked", [])]
+        excluded = set(st.get("excluded", []))
+        weights = dict(st.get("weights") or {})
+        for it in items:
+            if it["type"] == "exclude":
+                excluded.add(it["id"])
+            elif it["type"] == "prefer":
+                weights[it["signal"]] = weights.get(it["signal"], 1.0) + float(it.get("weight", 1.0))
+            else:
+                raise ValueError("unknown feedback type")
+        st["excluded"], st["weights"] = sorted(excluded), weights
+        self.store.set_state(sid, st)
+        self.store.trace(sid, "feedback", items, None, decision="session rules updated")
+        self.run(sid)
+        after = [r["id"] for r in self._state(sid)["shortlist"]["ranked"]]
+        self.store.trace(sid, "feedback_effect", {"before": before}, {"after": after},
+                         decision="ranking changed" if before != after else "ranking unchanged")
+        return {"before": before, "after": after, **self.view(sid)}
+
+    def compare_scenarios(self, sid, scenarios):
+        """scenarios: {name: [change, ...]} where change = {"op": "drop_must"|"to_preference"|"set_years", ...}.
+        Hypothetical only: the session's real requirements are never touched."""
+        st = self._state(sid)
+        out = {}
+        for name, changes in scenarios.items():
+            req = copy.deepcopy(st["requirements"])
+            for c in changes:
+                if c["op"] == "to_preference":
+                    moved = [m for m in req["must_haves"] if m.get("name") == c["name"]]
+                    req["must_haves"] = [m for m in req["must_haves"] if m not in moved]
+                    req["preferences"] += moved
+                elif c["op"] == "set_years":
+                    for m in req["must_haves"]:
+                        if m["kind"] == "years":
+                            m["min"], m["max"] = c["min"], c.get("max")
+                elif c["op"] == "drop_must":
+                    req["must_haves"] = [m for m in req["must_haves"] if m.get("name") != c["name"]]
+            res = Agent(self.index, max_steps=self.s.max_steps).run(req)
+            out[name] = {"changes": changes, "qualified": res["qualified_total"],
+                         "provisional": res["provisional_total"],
+                         "top": [{"id": r["id"], "rationale": r["rationale"]} for r in res["shortlist"]]}
+        self.store.trace(sid, "compare_scenarios", list(scenarios), {k: v["qualified"] for k, v in out.items()},
+                         decision="hypothetical only; requirements unchanged")
+        return out

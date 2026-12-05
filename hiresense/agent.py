@@ -1,0 +1,228 @@
+"""The adaptive search agent.
+
+The agent chooses its next step from what it observed. Actions come from a
+fixed set and code validates each one, so behaviour is adaptive but bounded:
+  SEARCH(terms, filters)   find candidates
+  RELAX_FILTERS            drop city/years from the SEARCH only (verdicts still enforce them)
+  WIDEN                    add adjacent skills as search terms (never as proof)
+  REORDER                  search per must-have, rarest skill first
+  STOP(reason)
+
+Stopping conditions: enough qualified candidates; no new candidates for two
+rounds; every strategy tried; step cap; LLM budget. The default policy is
+rule-based and deterministic; an LLM advisor may pick among the allowed
+actions and is ignored if it returns anything invalid.
+"""
+import re
+
+from .assess import assess, evidence_is_real, model
+from .normalize import ADJACENT
+from .search import Index  # noqa: F401  (type reference)
+
+TARGET = 5
+SERVICES_RX = re.compile(r"services|consulting|outsourc|solutions", re.I)
+
+
+def skills_of(must_haves):
+    out = []
+    for m in must_haves:
+        if m["kind"] == "skill":
+            out += m.get("any_of") or [m["name"]]
+    return out
+
+
+def filters_of(must_haves):
+    f = {"city": None, "min_years": None, "max_years": None}
+    for m in must_haves:
+        if m["kind"] == "city" and len(m["names"]) == 1:
+            f["city"] = m["names"][0]
+        if m["kind"] == "years":
+            f["min_years"], f["max_years"] = m["min"], m.get("max")
+    return f
+
+
+def classify(verdicts):
+    vs = [v["verdict"] for v in verdicts]
+    if not vs:
+        return "provisional"
+    if "not_met" in vs:
+        return "failed"
+    return "qualified" if all(v == "met" for v in vs) else "provisional"
+
+
+def evidence_strength(p, verdicts):
+    """Mean classifier score over the quotes that back skill verdicts (0..1)."""
+    scores = []
+    for v in verdicts:
+        ev = v.get("evidence") or {}
+        if v["verdict"] == "met" and "quote" in ev:
+            req = v["requirement"]
+            sk = req.get("name") or (req.get("any_of") or [""])[0]
+            scores.append(model().score(ev["quote"], sk))
+    return sum(scores) / len(scores) if scores else 0.0
+
+
+def is_product_company(p):
+    jobs = p.get("jobs") or []
+    return bool(jobs) and not any(SERVICES_RX.search(j.get("company", "")) for j in jobs)
+
+
+def preference_score(p, preferences, weights=None):
+    """Job-relevant preference signals only. Returns (score, hits, misses)."""
+    weights = weights or {}
+    from .assess import skill_verdict
+    score, hits, misses = 0.0, [], []
+    for pref in preferences:
+        if pref["kind"] == "skill":
+            v = skill_verdict(p, pref["name"])
+            w = weights.get(pref["name"], 1.0)
+            if v["verdict"] == "met":
+                score += w
+                hits.append(pref["name"])
+            else:
+                misses.append(pref["name"])
+        elif pref["kind"] == "product_company":
+            w = weights.get("product_company", 1.0)
+            if is_product_company(p):
+                score += w
+                hits.append("product_company")
+            else:
+                misses.append("product_company")
+    for sig, w in weights.items():  # recruiter-added signals not in the brief
+        if sig == "product_company" and not any(x["kind"] == "product_company" for x in preferences):
+            if is_product_company(p):
+                score += w
+                hits.append(sig)
+    return score, hits, misses
+
+
+def rank_score(p, verdicts, preferences, weights=None):
+    pref, hits, misses = preference_score(p, preferences, weights)
+    return round(evidence_strength(p, verdicts) + pref, 4), hits, misses
+
+
+def uncertainty(p, verdicts, flagged, misses):
+    notes = []
+    for v in verdicts:
+        if v["verdict"] == "unknown":
+            notes.append("%s: %s" % (_name(v["requirement"]), v["reason"]))
+    if flagged:
+        notes.append("profile text contained instruction-like content, which was removed and ignored")
+    for m in misses:
+        notes.append("preference not evidenced: " + m)
+    return notes
+
+
+def _name(req):
+    if req["kind"] == "skill":
+        return req.get("name") or "/".join(req.get("any_of", []))
+    return req["kind"]
+
+
+def rationale(p, verdicts, hits):
+    parts = []
+    for v in verdicts:
+        r = v["requirement"]
+        parts.append("%s met" % _name(r) if v["verdict"] == "met" else "%s %s" % (_name(r), v["verdict"]))
+    s = "; ".join(parts)
+    if hits:
+        s += ". Also matches preferences: " + ", ".join(hits)
+    return s
+
+
+class Agent:
+    def __init__(self, index, advisor=None, max_steps=12, target=TARGET):
+        self.index = index
+        self.advisor = advisor
+        self.max_steps = max_steps
+        self.target = target
+
+    # ---- one search round: retrieve then assess
+    def _round(self, must, terms, filters, seen, excluded, use_classifier=True):
+        hits = self.index.search(terms, filters.get("city"), filters.get("min_years"),
+                                 filters.get("max_years"), k=60, exclude=excluded)
+        fresh = [h for h in hits if h["id"] not in seen]
+        for h in fresh:
+            p = self.index.profiles[h["id"]]
+            v = assess(p, must, use_classifier)
+            assert all(evidence_is_real(p, x) for x in v), "fabricated evidence"
+            seen[h["id"]] = {"verdicts": v, "bm25": h["score"], "klass": classify(v)}
+        return hits, fresh
+
+    def run(self, requirements, excluded=(), weights=None, use_classifier=True, emit=None):
+        emit = emit or (lambda *a, **k: None)
+        must, prefs = requirements["must_haves"], requirements["preferences"]
+        seen, excluded = {}, set(excluded)
+        tried, no_new, step = [], 0, 0
+        terms = skills_of(must)
+        filters = filters_of(must)
+        action = ("SEARCH", "initial search on all must-have skills with filters")
+
+        while step < self.max_steps:
+            step += 1
+            name = action[0]
+            if name == "STOP":
+                emit("stop", {"reason": action[1]}, None, decision=action[1])
+                break
+            if name == "RELAX_FILTERS":
+                filters = {"city": None, "min_years": None, "max_years": None}
+            elif name == "WIDEN":
+                extra = [a for s in skills_of(must) for a in ADJACENT.get(s, []) if a not in terms]
+                terms = terms + extra
+            elif name == "REORDER":
+                # rarest skill first: a rare must-have is the best discriminator
+                counts = {s: len(self.index.search([s], k=10 ** 6)) for s in skills_of(must)}
+                terms = sorted(skills_of(must), key=lambda s: counts[s])
+            hits, fresh = self._round(must, terms, filters, seen, excluded, use_classifier)
+            q = sum(1 for r in seen.values() if r["klass"] == "qualified")
+            pv = sum(1 for r in seen.values() if r["klass"] == "provisional")
+            emit(name.lower(), {"terms": terms, "filters": filters},
+                 {"retrieved": len(hits), "new": len(fresh), "qualified": q, "provisional": pv},
+                 decision=action[1])
+            tried.append(name)
+            no_new = no_new + 1 if not fresh else 0
+            action = self._next(tried, q, no_new, requirements)
+        return self._finish(seen, prefs, weights, tried, step)
+
+    def _next(self, tried, qualified, no_new, requirements):
+        if qualified >= self.target:
+            return ("STOP", "enough qualified candidates (%d)" % qualified)
+        if no_new >= 2:
+            return ("STOP", "two rounds with no new candidates")
+        order = ["RELAX_FILTERS", "WIDEN", "REORDER"]
+        remaining = [a for a in order if a not in tried]
+        if not remaining:
+            return ("STOP", "all strategies tried")
+        pick = remaining[0]
+        if self.advisor:
+            try:
+                suggestion = self.advisor(remaining, {"qualified": qualified, "tried": tried})
+                if suggestion in remaining:  # anything else is ignored
+                    pick = suggestion
+            except Exception:
+                pass
+        why = {"RELAX_FILTERS": "too few qualified (%d): retry search without city/years filters (verdicts still enforce them)",
+               "WIDEN": "too few qualified (%d): add adjacent skills as search terms to reach hidden candidates",
+               "REORDER": "too few qualified (%d): search by rarest must-have first"}[pick] % qualified
+        return (pick, why)
+
+    def _finish(self, seen, prefs, weights, tried, steps):
+        qualified, provisional, failed = [], [], []
+        for pid, r in seen.items():
+            p = self.index.profiles[pid]
+            flagged = pid in self.index.flagged
+            score, hits, misses = rank_score(p, r["verdicts"], prefs, weights)
+            row = {"id": pid, "name": p.get("name"), "title": p.get("title"), "score": score,
+                   "verdicts": r["verdicts"], "rationale": rationale(p, r["verdicts"], hits),
+                   "uncertainty": uncertainty(p, r["verdicts"], flagged, misses),
+                   "injection_flagged": flagged}
+            {"qualified": qualified, "provisional": provisional, "failed": failed}[r["klass"]].append(row)
+        key = lambda x: (-x["score"], x["id"])  # noqa: E731
+        qualified.sort(key=key)
+        provisional.sort(key=lambda x: (sum(v["verdict"] == "unknown" for v in x["verdicts"]), -x["score"], x["id"]))
+        return {"shortlist": qualified[:self.target], "qualified_total": len(qualified),
+                "provisional": provisional[:10], "provisional_total": len(provisional),
+                "excluded_failures": len(failed),
+                "excluded_examples": [{"id": f["id"], "failed": [_name(v["requirement"]) + ": " + v["reason"]
+                                       for v in f["verdicts"] if v["verdict"] == "not_met"][:2]} for f in failed[:5]],
+                "strategies_tried": tried, "steps": steps, "assessed": len(seen)}

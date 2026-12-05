@@ -1,0 +1,50 @@
+{
+  "final_heldout": {
+    "baseline": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "accuracy": 0.5,
+      "n": 64
+    },
+    "model": {
+      "precision": 0.727,
+      "recall": 1.0,
+      "f1": 0.842,
+      "accuracy": 0.812,
+      "n": 64
+    }
+  },
+  "unseen_templates": {
+    "baseline": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "accuracy": 0.5,
+      "n": 48
+    },
+    "model": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "n": 48
+    }
+  },
+  "generated_profiles": {
+    "baseline": {
+      "precision": 0.989,
+      "recall": 1.0,
+      "f1": 0.994,
+      "accuracy": 0.989,
+      "n": 1940
+    },
+    "model": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "n": 1940
+    }
+  }
+}

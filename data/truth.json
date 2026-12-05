@@ -1,0 +1,4658 @@
+{
+  "P001": {
+    "jobs": [
+      [
+        "SQL",
+        "Java",
+        "Docker"
+      ],
+      [
+        "SQL",
+        "Distributed Systems",
+        "Java"
+      ]
+    ]
+  },
+  "P002": {
+    "jobs": [
+      [
+        "Kafka",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "Java",
+        "Docker",
+        "Kafka",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Kafka",
+        "Docker"
+      ]
+    ]
+  },
+  "P003": {
+    "jobs": [
+      [
+        "Python",
+        "Airflow",
+        "Spark",
+        "SQL"
+      ],
+      [
+        "Spark",
+        "SQL",
+        "Python",
+        "Airflow"
+      ]
+    ]
+  },
+  "P004": {
+    "jobs": null
+  },
+  "P005": {
+    "jobs": [
+      [
+        "SQL",
+        "Airflow",
+        "Python",
+        "Spark",
+        "AWS"
+      ],
+      [
+        "SQL",
+        "Airflow",
+        "Python"
+      ]
+    ]
+  },
+  "P006": {
+    "jobs": [
+      [
+        "React",
+        "AWS",
+        "Node.js"
+      ],
+      [
+        "React",
+        "Node.js",
+        "AWS"
+      ],
+      [
+        "Node.js",
+        "React",
+        "AWS"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P007": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Java",
+        "Spark"
+      ],
+      [
+        "Kafka",
+        "Java",
+        "Team Leadership",
+        "Spark",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "Java",
+        "Kafka"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P008": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Python"
+      ],
+      [
+        "Python",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Python",
+        "AWS"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P009": {
+    "jobs": [
+      [
+        "AWS",
+        "Java",
+        "SQL",
+        "Docker"
+      ],
+      [
+        "Team Leadership",
+        "Java",
+        "Distributed Systems",
+        "SQL"
+      ]
+    ]
+  },
+  "P010": {
+    "jobs": [
+      [
+        "SQL",
+        "Node.js",
+        "AWS",
+        "React"
+      ],
+      [
+        "SQL",
+        "Node.js",
+        "React",
+        "AWS"
+      ]
+    ]
+  },
+  "P011": {
+    "jobs": [
+      [
+        "Kafka",
+        "AWS",
+        "Java",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "AWS",
+        "Java",
+        "Kafka"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P012": {
+    "jobs": [
+      [
+        "Feature Store",
+        "Streaming",
+        "Kubernetes",
+        "Machine Learning"
+      ],
+      [
+        "Feature Store",
+        "Streaming",
+        "Kubernetes",
+        "Machine Learning"
+      ]
+    ]
+  },
+  "P013": {
+    "jobs": [
+      [
+        "PCI-DSS",
+        "Kafka",
+        "Rust"
+      ],
+      []
+    ]
+  },
+  "P014": {
+    "jobs": [
+      [
+        "Node.js",
+        "AWS",
+        "React",
+        "SQL"
+      ]
+    ]
+  },
+  "P015": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Docker",
+        "Kafka",
+        "Java"
+      ],
+      []
+    ]
+  },
+  "P016": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Java",
+        "Kafka"
+      ],
+      [
+        "Docker",
+        "Java",
+        "SQL",
+        "Team Leadership",
+        "AWS"
+      ],
+      [
+        "Kafka",
+        "Distributed Systems",
+        "Java"
+      ]
+    ]
+  },
+  "P017": {
+    "jobs": [
+      [
+        "Python",
+        "Machine Learning",
+        "Airflow",
+        "Kubernetes",
+        "Feature Store"
+      ],
+      [
+        "Streaming",
+        "Machine Learning"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P018": {
+    "jobs": [
+      [
+        "SQL",
+        "Distributed Systems",
+        "Java"
+      ]
+    ]
+  },
+  "P019": {
+    "jobs": [
+      [
+        "Machine Learning",
+        "Streaming",
+        "Kubernetes",
+        "Python"
+      ],
+      []
+    ]
+  },
+  "P020": {
+    "jobs": [
+      [
+        "Java",
+        "Distributed Systems",
+        "AWS",
+        "Docker",
+        "SQL"
+      ],
+      [
+        "Distributed Systems",
+        "AWS",
+        "SQL",
+        "Docker",
+        "Java"
+      ]
+    ]
+  },
+  "P021": {
+    "jobs": [
+      [
+        "C#",
+        "Team Leadership",
+        "Azure",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Azure",
+        "Team Leadership"
+      ],
+      []
+    ]
+  },
+  "P022": {
+    "jobs": [
+      [
+        "Feature Store",
+        "Kubernetes",
+        "Airflow"
+      ],
+      [
+        "Feature Store",
+        "Team Leadership",
+        "Airflow"
+      ]
+    ]
+  },
+  "P023": {
+    "jobs": [
+      [
+        "C#",
+        "SQL",
+        "Docker"
+      ],
+      [
+        "C#",
+        "Azure",
+        "Docker"
+      ]
+    ]
+  },
+  "P024": {
+    "jobs": [
+      []
+    ]
+  },
+  "P025": {
+    "jobs": [
+      [
+        "Node.js",
+        "React",
+        "AWS"
+      ],
+      [
+        "AWS",
+        "Node.js",
+        "React"
+      ]
+    ]
+  },
+  "P026": {
+    "jobs": [
+      [
+        "PCI-DSS",
+        "Kafka",
+        "Rust"
+      ],
+      [
+        "Rust",
+        "PCI-DSS",
+        "Kafka"
+      ],
+      [
+        "Rust",
+        "Kafka",
+        "PCI-DSS"
+      ]
+    ]
+  },
+  "P027": {
+    "jobs": [
+      [
+        "Streaming",
+        "Spark",
+        "Distributed Systems",
+        "Kafka"
+      ],
+      [
+        "Streaming",
+        "Kafka",
+        "Spark",
+        "Java",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P028": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "AWS",
+        "Docker"
+      ],
+      [
+        "Kubernetes",
+        "AWS",
+        "Docker"
+      ]
+    ]
+  },
+  "P029": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Java",
+        "AWS"
+      ],
+      [
+        "Java",
+        "Kafka",
+        "AWS",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Kafka",
+        "Java"
+      ]
+    ]
+  },
+  "P030": {
+    "jobs": [
+      [
+        "AWS",
+        "Java",
+        "SQL"
+      ]
+    ]
+  },
+  "P031": {
+    "jobs": [
+      [
+        "Kafka",
+        "Team Leadership",
+        "Java",
+        "SQL"
+      ],
+      [
+        "Team Leadership",
+        "AWS",
+        "Kafka"
+      ],
+      [
+        "Team Leadership",
+        "Kafka"
+      ]
+    ]
+  },
+  "P032": {
+    "jobs": [
+      []
+    ]
+  },
+  "P033": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kafka",
+        "PCI-DSS"
+      ],
+      [
+        "Kafka",
+        "PCI-DSS",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P034": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Docker",
+        "AWS"
+      ],
+      [
+        "Kubernetes",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P035": {
+    "jobs": [
+      [
+        "Docker",
+        "Distributed Systems",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Kafka",
+        "AWS",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P036": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "AWS",
+        "Distributed Systems"
+      ],
+      [
+        "Kubernetes",
+        "Distributed Systems",
+        "AWS"
+      ]
+    ]
+  },
+  "P037": {
+    "jobs": [
+      [
+        "AWS",
+        "Docker",
+        "Distributed Systems",
+        "Kubernetes"
+      ],
+      [
+        "Kubernetes",
+        "AWS",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P038": {
+    "jobs": [
+      [
+        "SQL",
+        "Distributed Systems",
+        "Docker"
+      ],
+      [
+        "AWS",
+        "SQL",
+        "Java",
+        "Distributed Systems",
+        "Docker"
+      ],
+      [
+        "Distributed Systems",
+        "Java",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P039": {
+    "jobs": [
+      [
+        "Kafka",
+        "Streaming",
+        "Distributed Systems"
+      ],
+      [
+        "Streaming",
+        "Kafka",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P040": {
+    "jobs": [
+      [
+        "Python",
+        "AWS",
+        "Spark",
+        "Airflow"
+      ]
+    ]
+  },
+  "P041": {
+    "jobs": [
+      [
+        "Docker",
+        "Azure",
+        "SQL",
+        "C#"
+      ],
+      [
+        "SQL",
+        "Docker",
+        "C#",
+        "Azure"
+      ]
+    ]
+  },
+  "P042": {
+    "jobs": [
+      [
+        "Java",
+        "Docker",
+        "Distributed Systems",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Docker",
+        "Distributed Systems",
+        "Java"
+      ],
+      [
+        "Distributed Systems",
+        "Java",
+        "SQL",
+        "Docker"
+      ]
+    ]
+  },
+  "P043": {
+    "jobs": [
+      [
+        "Node.js",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "React",
+        "SQL",
+        "Node.js",
+        "AWS"
+      ],
+      [
+        "SQL",
+        "Node.js",
+        "React"
+      ]
+    ]
+  },
+  "P044": {
+    "jobs": null
+  },
+  "P045": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "SQL",
+        "React"
+      ],
+      [
+        "SQL",
+        "AWS",
+        "React",
+        "Team Leadership"
+      ],
+      [
+        "React",
+        "Team Leadership",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P046": {
+    "jobs": [
+      [
+        "Java",
+        "SQL",
+        "Distributed Systems"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P047": {
+    "jobs": [
+      [
+        "Azure",
+        "Docker",
+        "C#"
+      ],
+      [
+        "C#",
+        "Azure",
+        "Docker"
+      ]
+    ]
+  },
+  "P048": {
+    "jobs": [
+      []
+    ]
+  },
+  "P049": {
+    "jobs": [
+      [
+        "Kafka",
+        "Distributed Systems",
+        "AWS",
+        "SQL",
+        "Docker"
+      ],
+      [
+        "Team Leadership",
+        "SQL",
+        "Docker",
+        "Kafka"
+      ],
+      [
+        "Team Leadership",
+        "Kafka",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P050": {
+    "jobs": [
+      [
+        "Java",
+        "Docker",
+        "SQL",
+        "Team Leadership",
+        "AWS"
+      ],
+      [
+        "SQL",
+        "Kafka",
+        "Team Leadership"
+      ],
+      [
+        "SQL",
+        "Kafka",
+        "Java",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P051": {
+    "jobs": [
+      [
+        "Java",
+        "Distributed Systems",
+        "AWS",
+        "Docker"
+      ],
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "Java",
+        "SQL"
+      ],
+      [
+        "Team Leadership",
+        "Java",
+        "AWS",
+        "Kafka"
+      ]
+    ]
+  },
+  "P052": {
+    "jobs": [
+      [
+        "Java",
+        "Streaming",
+        "Distributed Systems"
+      ],
+      [
+        "Java",
+        "Streaming",
+        "Spark",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P053": {
+    "jobs": [
+      [
+        "Azure",
+        "C#",
+        "SQL",
+        "Docker"
+      ],
+      [
+        "Azure",
+        "SQL",
+        "C#",
+        "Docker"
+      ],
+      [
+        "SQL",
+        "C#",
+        "Azure",
+        "Docker"
+      ]
+    ]
+  },
+  "P054": {
+    "jobs": [
+      [
+        "SQL",
+        "Docker",
+        "Azure",
+        "C#"
+      ],
+      [
+        "Docker",
+        "SQL",
+        "C#",
+        "Azure"
+      ]
+    ]
+  },
+  "P055": {
+    "jobs": [
+      [
+        "Docker",
+        "Kafka",
+        "Java",
+        "AWS"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "Kafka",
+        "Docker"
+      ]
+    ]
+  },
+  "P056": {
+    "jobs": [
+      [
+        "PCI-DSS",
+        "Rust",
+        "Distributed Systems"
+      ],
+      [
+        "Rust",
+        "PCI-DSS",
+        "Kafka",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P057": {
+    "jobs": [
+      [
+        "Java",
+        "Distributed Systems",
+        "Docker",
+        "Kafka",
+        "SQL"
+      ],
+      [
+        "Kafka",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P058": {
+    "jobs": [
+      [
+        "Java",
+        "Docker",
+        "AWS",
+        "SQL",
+        "Distributed Systems"
+      ],
+      [
+        "SQL",
+        "Docker",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P059": {
+    "jobs": [
+      [
+        "SQL",
+        "Docker",
+        "Team Leadership"
+      ],
+      [
+        "SQL",
+        "Team Leadership",
+        "AWS"
+      ],
+      [
+        "Distributed Systems",
+        "AWS",
+        "Docker"
+      ]
+    ]
+  },
+  "P060": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Go",
+        "AWS"
+      ],
+      [
+        "AWS",
+        "Distributed Systems",
+        "Go"
+      ]
+    ]
+  },
+  "P061": {
+    "jobs": [
+      [
+        "SQL",
+        "C#",
+        "Azure",
+        "Docker"
+      ],
+      [
+        "SQL",
+        "Azure",
+        "C#"
+      ],
+      [
+        "Docker",
+        "Azure",
+        "C#",
+        "SQL"
+      ]
+    ]
+  },
+  "P062": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Python"
+      ],
+      [
+        "Python",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "Python",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P063": {
+    "jobs": [
+      [
+        "Azure",
+        "Docker",
+        "SQL",
+        "C#"
+      ],
+      [
+        "SQL",
+        "C#",
+        "Docker",
+        "Azure"
+      ]
+    ]
+  },
+  "P064": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Python",
+        "Feature Store",
+        "Machine Learning",
+        "Team Leadership"
+      ],
+      [
+        "Streaming",
+        "Feature Store",
+        "Machine Learning",
+        "Team Leadership"
+      ],
+      [
+        "Kubernetes",
+        "Streaming",
+        "Feature Store",
+        "Machine Learning"
+      ]
+    ]
+  },
+  "P065": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "Java"
+      ],
+      [
+        "AWS",
+        "SQL",
+        "Distributed Systems",
+        "Java"
+      ],
+      [
+        "Team Leadership",
+        "Distributed Systems",
+        "Java",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P066": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "SQL",
+        "Python",
+        "Spark"
+      ],
+      [
+        "Spark",
+        "Team Leadership",
+        "Python"
+      ]
+    ]
+  },
+  "P067": {
+    "jobs": [
+      [
+        "AWS",
+        "Docker",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P068": {
+    "jobs": [
+      [
+        "Python",
+        "Kubernetes",
+        "Feature Store",
+        "Team Leadership",
+        "Streaming"
+      ],
+      [
+        "Streaming",
+        "Python",
+        "Team Leadership",
+        "Feature Store",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P069": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "SQL",
+        "Kafka",
+        "AWS",
+        "Docker",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P070": {
+    "jobs": [
+      [
+        "AWS",
+        "Airflow",
+        "Spark",
+        "SQL"
+      ],
+      [
+        "Spark",
+        "AWS",
+        "SQL",
+        "Airflow"
+      ]
+    ]
+  },
+  "P071": {
+    "jobs": [
+      [
+        "AWS",
+        "Node.js",
+        "SQL"
+      ]
+    ]
+  },
+  "P072": {
+    "jobs": [
+      [
+        "AWS",
+        "Kafka",
+        "Java",
+        "SQL",
+        "Distributed Systems"
+      ],
+      [
+        "AWS",
+        "Distributed Systems",
+        "Kafka",
+        "Java"
+      ]
+    ]
+  },
+  "P073": {
+    "jobs": [
+      [
+        "SQL",
+        "Docker",
+        "Distributed Systems"
+      ],
+      [
+        "Docker",
+        "SQL",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P074": {
+    "jobs": [
+      [
+        "Java",
+        "Distributed Systems",
+        "Team Leadership"
+      ],
+      [
+        "Kafka",
+        "AWS",
+        "Distributed Systems",
+        "SQL",
+        "Docker"
+      ],
+      [
+        "AWS",
+        "Team Leadership",
+        "SQL",
+        "Docker"
+      ]
+    ]
+  },
+  "P075": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Kotlin",
+        "SQL"
+      ],
+      [
+        "AWS",
+        "Docker",
+        "Kotlin",
+        "Distributed Systems",
+        "Team Leadership"
+      ],
+      [
+        "Kotlin",
+        "Team Leadership",
+        "Docker",
+        "AWS"
+      ]
+    ]
+  },
+  "P076": {
+    "jobs": [
+      [
+        "Airflow",
+        "Feature Store",
+        "Python"
+      ],
+      [
+        "Machine Learning",
+        "Streaming",
+        "Feature Store",
+        "Team Leadership"
+      ],
+      [
+        "Streaming",
+        "Team Leadership",
+        "Feature Store",
+        "Machine Learning",
+        "Python"
+      ]
+    ]
+  },
+  "P077": {
+    "jobs": [
+      [
+        "C#",
+        "Docker",
+        "Azure",
+        "Team Leadership"
+      ],
+      [
+        "Team Leadership",
+        "Azure",
+        "C#",
+        "Docker"
+      ]
+    ]
+  },
+  "P078": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Distributed Systems",
+        "Docker",
+        "Kubernetes",
+        "Go"
+      ],
+      [
+        "Team Leadership",
+        "Go",
+        "Docker"
+      ],
+      [
+        "Distributed Systems",
+        "AWS",
+        "Team Leadership",
+        "Kubernetes",
+        "Docker"
+      ]
+    ]
+  },
+  "P079": {
+    "jobs": [
+      [
+        "Streaming",
+        "Distributed Systems",
+        "Kafka",
+        "Spark",
+        "Java"
+      ],
+      [
+        "Streaming",
+        "Kafka",
+        "Spark",
+        "Java"
+      ]
+    ]
+  },
+  "P080": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P081": {
+    "jobs": [
+      [
+        "SQL",
+        "Kafka",
+        "Java"
+      ],
+      [
+        "Distributed Systems",
+        "Java",
+        "Kafka",
+        "SQL"
+      ],
+      [
+        "Java",
+        "Docker",
+        "Distributed Systems",
+        "Kafka"
+      ]
+    ]
+  },
+  "P082": {
+    "jobs": [
+      [
+        "SQL",
+        "Airflow",
+        "Python"
+      ],
+      [
+        "SQL",
+        "Python",
+        "AWS",
+        "Airflow"
+      ],
+      []
+    ]
+  },
+  "P083": {
+    "jobs": [
+      [
+        "Airflow",
+        "Streaming",
+        "Python"
+      ]
+    ]
+  },
+  "P084": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Azure",
+        "C#",
+        "Docker",
+        "SQL"
+      ],
+      [
+        "C#",
+        "SQL",
+        "Team Leadership",
+        "Azure"
+      ]
+    ]
+  },
+  "P085": {
+    "jobs": [
+      [
+        "Feature Store",
+        "Python",
+        "Machine Learning",
+        "Airflow"
+      ],
+      [
+        "Streaming",
+        "Feature Store",
+        "Airflow"
+      ]
+    ]
+  },
+  "P086": {
+    "jobs": [
+      [
+        "Go",
+        "Docker",
+        "AWS"
+      ],
+      [
+        "Go",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P087": {
+    "jobs": [
+      [
+        "Streaming",
+        "Kubernetes",
+        "Team Leadership",
+        "Machine Learning",
+        "Python"
+      ],
+      [
+        "Machine Learning",
+        "Team Leadership",
+        "Feature Store",
+        "Streaming",
+        "Python"
+      ]
+    ]
+  },
+  "P088": {
+    "jobs": [
+      [
+        "AWS",
+        "Kafka",
+        "SQL",
+        "Java",
+        "Distributed Systems"
+      ],
+      [
+        "Kafka",
+        "SQL",
+        "Docker"
+      ]
+    ]
+  },
+  "P089": {
+    "jobs": [
+      [
+        "AWS",
+        "Docker",
+        "Kubernetes"
+      ],
+      [
+        "AWS",
+        "Kubernetes",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P090": {
+    "jobs": [
+      [
+        "AWS",
+        "Node.js",
+        "React",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "AWS",
+        "Node.js",
+        "React"
+      ]
+    ]
+  },
+  "P091": {
+    "jobs": [
+      [
+        "Streaming",
+        "Spark",
+        "Kafka"
+      ],
+      [
+        "Streaming",
+        "Java",
+        "Distributed Systems",
+        "Kafka",
+        "Spark"
+      ]
+    ]
+  },
+  "P092": {
+    "jobs": [
+      [
+        "Docker",
+        "AWS",
+        "SQL",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "SQL",
+        "Docker"
+      ]
+    ]
+  },
+  "P093": {
+    "jobs": [
+      [
+        "Kafka",
+        "Docker",
+        "Java"
+      ],
+      [
+        "Distributed Systems",
+        "Docker",
+        "SQL"
+      ],
+      [
+        "Java",
+        "Kafka",
+        "AWS",
+        "Distributed Systems",
+        "SQL"
+      ]
+    ]
+  },
+  "P094": {
+    "jobs": [
+      [
+        "SQL",
+        "RabbitMQ",
+        "AWS"
+      ],
+      [
+        "Docker",
+        "AWS",
+        "Team Leadership"
+      ],
+      [
+        "Team Leadership",
+        "RabbitMQ",
+        "SQL",
+        "Docker",
+        "AWS"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P095": {
+    "jobs": [
+      [
+        "Kafka",
+        "Team Leadership",
+        "PCI-DSS",
+        "Rust"
+      ],
+      [
+        "Team Leadership",
+        "PCI-DSS",
+        "Kafka"
+      ],
+      [
+        "Rust",
+        "Team Leadership",
+        "PCI-DSS"
+      ]
+    ]
+  },
+  "P096": {
+    "jobs": [
+      [
+        "Python",
+        "AWS",
+        "Spark",
+        "Airflow"
+      ]
+    ]
+  },
+  "P097": {
+    "jobs": [
+      [
+        "Kafka",
+        "Java",
+        "Team Leadership",
+        "Streaming",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Kafka",
+        "Streaming"
+      ]
+    ]
+  },
+  "P098": {
+    "jobs": [
+      [
+        "Kafka",
+        "AWS",
+        "Team Leadership",
+        "Distributed Systems",
+        "Java"
+      ],
+      [
+        "Team Leadership",
+        "Distributed Systems",
+        "Kafka",
+        "AWS"
+      ],
+      [
+        "Distributed Systems",
+        "Kafka",
+        "AWS",
+        "Team Leadership",
+        "SQL"
+      ]
+    ]
+  },
+  "P099": {
+    "jobs": [
+      [
+        "SQL",
+        "Node.js",
+        "AWS",
+        "React"
+      ],
+      [
+        "React",
+        "Node.js",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P100": {
+    "jobs": [
+      [
+        "AWS",
+        "Java",
+        "SQL",
+        "Docker"
+      ],
+      []
+    ]
+  },
+  "P101": {
+    "jobs": [
+      [
+        "Airflow",
+        "Python",
+        "Spark"
+      ],
+      [
+        "Spark",
+        "Python",
+        "Airflow",
+        "AWS"
+      ]
+    ]
+  },
+  "P102": {
+    "jobs": [
+      [
+        "Docker",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "Kafka",
+        "Team Leadership",
+        "Docker",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "Distributed Systems",
+        "Kafka",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P103": {
+    "jobs": [
+      [
+        "Kafka",
+        "Rust",
+        "PCI-DSS",
+        "Distributed Systems"
+      ],
+      [
+        "Kafka",
+        "Distributed Systems",
+        "Rust"
+      ]
+    ]
+  },
+  "P104": {
+    "jobs": [
+      [
+        "Python",
+        "AWS",
+        "Airflow"
+      ]
+    ]
+  },
+  "P105": {
+    "jobs": [
+      [
+        "SQL",
+        "Java",
+        "Docker",
+        "AWS"
+      ],
+      [
+        "Java",
+        "AWS",
+        "Docker",
+        "SQL"
+      ]
+    ]
+  },
+  "P106": {
+    "jobs": [
+      [
+        "SQL",
+        "Docker",
+        "AWS"
+      ],
+      [
+        "Docker",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P107": {
+    "jobs": [
+      [
+        "Machine Learning",
+        "Kubernetes",
+        "Python",
+        "Streaming",
+        "Airflow"
+      ],
+      [
+        "Machine Learning",
+        "Streaming",
+        "Kubernetes",
+        "Airflow",
+        "Python"
+      ]
+    ]
+  },
+  "P108": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Java",
+        "Streaming"
+      ],
+      []
+    ]
+  },
+  "P109": {
+    "jobs": [
+      [
+        "Spark",
+        "SQL",
+        "Python",
+        "AWS"
+      ],
+      [
+        "Python",
+        "Spark",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P110": {
+    "jobs": [
+      [
+        "Python",
+        "Airflow",
+        "AWS",
+        "Spark"
+      ],
+      [
+        "Airflow",
+        "AWS",
+        "Python"
+      ]
+    ]
+  },
+  "P111": {
+    "jobs": [
+      [
+        "AWS",
+        "Kubernetes",
+        "Distributed Systems",
+        "Docker"
+      ],
+      [
+        "Distributed Systems",
+        "Kubernetes",
+        "Docker"
+      ],
+      [
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P112": {
+    "jobs": [
+      [
+        "Spark",
+        "Python",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "Airflow",
+        "Spark",
+        "AWS",
+        "Python"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P113": {
+    "jobs": [
+      [
+        "Python",
+        "SQL",
+        "AWS"
+      ],
+      []
+    ],
+    "contradictory": true
+  },
+  "P114": {
+    "jobs": [
+      [
+        "Streaming",
+        "Distributed Systems",
+        "Spark",
+        "Java"
+      ],
+      [
+        "Spark",
+        "Java",
+        "Streaming"
+      ]
+    ]
+  },
+  "P115": {
+    "jobs": [
+      [
+        "Docker",
+        "Go",
+        "Kubernetes",
+        "AWS"
+      ],
+      [
+        "Kubernetes",
+        "Docker",
+        "Go",
+        "AWS"
+      ]
+    ]
+  },
+  "P116": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Spark",
+        "SQL",
+        "Airflow"
+      ],
+      [
+        "Spark",
+        "Team Leadership",
+        "SQL",
+        "Airflow"
+      ],
+      [
+        "Team Leadership",
+        "Spark",
+        "Airflow",
+        "SQL"
+      ]
+    ]
+  },
+  "P117": {
+    "jobs": [
+      [
+        "Docker",
+        "Distributed Systems",
+        "Kafka",
+        "AWS"
+      ],
+      []
+    ]
+  },
+  "P118": {
+    "jobs": [
+      [
+        "SQL",
+        "Distributed Systems",
+        "Team Leadership",
+        "Docker",
+        "Java"
+      ],
+      [
+        "Java",
+        "Docker",
+        "Team Leadership",
+        "AWS",
+        "Kafka"
+      ]
+    ]
+  },
+  "P119": {
+    "jobs": [
+      [
+        "Node.js",
+        "Team Leadership",
+        "SQL",
+        "AWS",
+        "React"
+      ],
+      [
+        "Team Leadership",
+        "AWS",
+        "SQL",
+        "React"
+      ],
+      [
+        "AWS",
+        "Node.js",
+        "SQL",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P120": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P121": {
+    "jobs": [
+      [
+        "Node.js",
+        "React",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "SQL",
+        "React",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P122": {
+    "jobs": [
+      [
+        "Node.js",
+        "SQL",
+        "React",
+        "AWS"
+      ],
+      [
+        "React",
+        "AWS"
+      ]
+    ]
+  },
+  "P123": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "AWS",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P124": {
+    "jobs": [
+      [
+        "Java",
+        "Docker",
+        "AWS"
+      ],
+      [
+        "Docker",
+        "Java",
+        "AWS"
+      ]
+    ]
+  },
+  "P125": {
+    "jobs": [
+      [
+        "Feature Store",
+        "Python",
+        "Airflow",
+        "Machine Learning"
+      ],
+      [
+        "Kubernetes",
+        "Machine Learning",
+        "Python"
+      ]
+    ]
+  },
+  "P126": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Docker",
+        "Kubernetes",
+        "Go",
+        "AWS"
+      ],
+      [
+        "AWS",
+        "Go",
+        "Docker",
+        "Distributed Systems",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P127": {
+    "jobs": [
+      [
+        "Airflow",
+        "Spark",
+        "AWS"
+      ],
+      [
+        "AWS",
+        "Airflow",
+        "Spark"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P128": {
+    "jobs": [
+      [
+        "Node.js",
+        "AWS",
+        "React",
+        "SQL"
+      ],
+      [
+        "React",
+        "AWS",
+        "Node.js"
+      ]
+    ]
+  },
+  "P129": {
+    "jobs": [
+      [
+        "Kafka",
+        "Docker",
+        "Java",
+        "AWS"
+      ]
+    ]
+  },
+  "P130": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Pulsar",
+        "Streaming"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P131": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kafka",
+        "Java",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Java",
+        "Kafka"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P132": {
+    "jobs": [
+      [
+        "PCI-DSS",
+        "Kafka",
+        "Rust"
+      ],
+      [
+        "PCI-DSS",
+        "Rust"
+      ],
+      [
+        "PCI-DSS",
+        "Rust"
+      ]
+    ]
+  },
+  "P133": {
+    "jobs": [
+      [
+        "SQL",
+        "Java",
+        "Kafka"
+      ],
+      [
+        "Distributed Systems",
+        "Docker",
+        "Kafka"
+      ]
+    ]
+  },
+  "P134": {
+    "jobs": [
+      [
+        "React",
+        "SQL",
+        "Node.js",
+        "AWS"
+      ],
+      [
+        "React",
+        "SQL",
+        "Node.js",
+        "AWS"
+      ]
+    ]
+  },
+  "P135": {
+    "jobs": [
+      [
+        "Rust",
+        "Kafka",
+        "PCI-DSS",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "PCI-DSS",
+        "Kafka"
+      ]
+    ]
+  },
+  "P136": {
+    "jobs": [
+      [
+        "SQL",
+        "Spark",
+        "AWS",
+        "Airflow",
+        "Python"
+      ],
+      [
+        "AWS",
+        "Airflow",
+        "Team Leadership"
+      ],
+      [
+        "Spark",
+        "Airflow",
+        "Python",
+        "Team Leadership",
+        "AWS"
+      ]
+    ]
+  },
+  "P137": {
+    "jobs": [
+      [
+        "Azure",
+        "Docker",
+        "SQL",
+        "C#"
+      ],
+      [
+        "SQL",
+        "Azure",
+        "Docker",
+        "C#"
+      ]
+    ]
+  },
+  "P138": {
+    "jobs": [
+      [
+        "Azure",
+        "C#",
+        "SQL"
+      ],
+      [
+        "C#",
+        "Azure",
+        "SQL"
+      ]
+    ]
+  },
+  "P139": {
+    "jobs": [
+      [
+        "Docker",
+        "AWS",
+        "Java",
+        "SQL"
+      ],
+      [
+        "AWS",
+        "Docker",
+        "Java",
+        "SQL"
+      ]
+    ]
+  },
+  "P140": {
+    "jobs": [
+      [
+        "Kafka",
+        "Distributed Systems",
+        "Java",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P141": {
+    "jobs": [
+      [
+        "Docker",
+        "Team Leadership",
+        "AWS",
+        "Go"
+      ],
+      [
+        "Docker",
+        "Go",
+        "AWS"
+      ]
+    ]
+  },
+  "P142": {
+    "jobs": [
+      [
+        "Python",
+        "Streaming",
+        "Kubernetes"
+      ],
+      [
+        "Airflow",
+        "Kubernetes",
+        "Feature Store"
+      ],
+      [
+        "Kubernetes",
+        "Feature Store",
+        "Streaming",
+        "Python",
+        "Airflow"
+      ]
+    ]
+  },
+  "P143": {
+    "jobs": [
+      [
+        "Docker",
+        "Java",
+        "Team Leadership"
+      ],
+      [
+        "AWS",
+        "Distributed Systems",
+        "Docker",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P144": {
+    "jobs": [
+      [
+        "AWS",
+        "Node.js",
+        "SQL"
+      ],
+      [
+        "AWS",
+        "SQL",
+        "Node.js"
+      ]
+    ]
+  },
+  "P145": {
+    "jobs": [
+      [
+        "Streaming",
+        "Spark",
+        "Kafka",
+        "Distributed Systems",
+        "Java"
+      ]
+    ]
+  },
+  "P146": {
+    "jobs": [
+      [
+        "SQL",
+        "C#",
+        "Docker"
+      ],
+      [
+        "SQL",
+        "C#",
+        "Azure",
+        "Docker"
+      ]
+    ]
+  },
+  "P147": {
+    "jobs": [
+      [
+        "AWS",
+        "Node.js",
+        "React"
+      ],
+      [
+        "AWS",
+        "React",
+        "SQL",
+        "Node.js"
+      ]
+    ]
+  },
+  "P148": {
+    "jobs": [
+      [
+        "Azure",
+        "C#",
+        "SQL",
+        "Docker"
+      ],
+      [
+        "Azure",
+        "C#",
+        "SQL",
+        "Team Leadership",
+        "Docker"
+      ],
+      []
+    ]
+  },
+  "P149": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "RabbitMQ",
+        "Docker"
+      ],
+      [
+        "RabbitMQ",
+        "Docker",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Docker",
+        "Kotlin",
+        "Distributed Systems",
+        "AWS"
+      ]
+    ]
+  },
+  "P150": {
+    "jobs": [
+      [
+        "Java",
+        "Distributed Systems",
+        "Kafka",
+        "SQL"
+      ],
+      [
+        "Distributed Systems",
+        "Kafka",
+        "Java",
+        "SQL"
+      ]
+    ]
+  },
+  "P151": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Airflow",
+        "Machine Learning",
+        "Feature Store"
+      ],
+      [
+        "Python",
+        "Feature Store",
+        "Kubernetes",
+        "Airflow",
+        "Machine Learning"
+      ]
+    ]
+  },
+  "P152": {
+    "jobs": [
+      [
+        "Feature Store",
+        "Python",
+        "Streaming"
+      ],
+      [
+        "Streaming",
+        "Feature Store",
+        "Airflow"
+      ]
+    ]
+  },
+  "P153": {
+    "jobs": [
+      [
+        "Python",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P154": {
+    "jobs": [
+      [
+        "Kafka",
+        "Team Leadership",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "Docker",
+        "Java",
+        "Team Leadership",
+        "SQL",
+        "Kafka"
+      ],
+      [
+        "Docker",
+        "Team Leadership",
+        "SQL",
+        "Kafka",
+        "Java"
+      ]
+    ]
+  },
+  "P155": {
+    "jobs": [
+      [
+        "Node.js",
+        "SQL",
+        "Team Leadership",
+        "React"
+      ],
+      [
+        "SQL",
+        "Node.js",
+        "Team Leadership"
+      ],
+      []
+    ]
+  },
+  "P156": {
+    "jobs": [
+      [
+        "Docker",
+        "AWS",
+        "Java",
+        "Distributed Systems"
+      ],
+      [
+        "SQL",
+        "Kafka",
+        "Docker"
+      ]
+    ]
+  },
+  "P157": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Distributed Systems"
+      ],
+      [
+        "Docker",
+        "Distributed Systems",
+        "AWS"
+      ]
+    ]
+  },
+  "P158": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Kafka",
+        "AWS"
+      ],
+      [
+        "Docker",
+        "Team Leadership",
+        "SQL",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      [
+        "AWS",
+        "Distributed Systems",
+        "Team Leadership",
+        "Java"
+      ]
+    ]
+  },
+  "P159": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kubernetes",
+        "Docker",
+        "Go"
+      ],
+      [
+        "Docker",
+        "Go",
+        "Kubernetes",
+        "Distributed Systems"
+      ],
+      [
+        "Docker",
+        "Distributed Systems",
+        "Kubernetes",
+        "AWS",
+        "Go"
+      ]
+    ]
+  },
+  "P160": {
+    "jobs": [
+      [
+        "Kafka",
+        "Rust",
+        "Distributed Systems"
+      ],
+      [
+        "Rust",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      [
+        "Kafka",
+        "Rust",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P161": {
+    "jobs": [
+      [
+        "Docker",
+        "SQL",
+        "C#"
+      ],
+      [
+        "Docker",
+        "C#",
+        "Team Leadership",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Team Leadership",
+        "Docker",
+        "C#"
+      ]
+    ]
+  },
+  "P162": {
+    "jobs": [
+      [
+        "Docker",
+        "SQL",
+        "C#",
+        "Azure"
+      ]
+    ]
+  },
+  "P163": {
+    "jobs": [
+      [
+        "Docker",
+        "Kafka",
+        "Distributed Systems",
+        "Team Leadership",
+        "AWS"
+      ],
+      [
+        "Kafka",
+        "AWS",
+        "Distributed Systems"
+      ],
+      [
+        "Team Leadership",
+        "Kafka",
+        "Distributed Systems",
+        "Docker",
+        "AWS"
+      ]
+    ]
+  },
+  "P164": {
+    "jobs": [
+      [
+        "Docker",
+        "Java",
+        "Team Leadership"
+      ],
+      [
+        "AWS",
+        "Docker",
+        "Kafka",
+        "Java",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "Kafka",
+        "AWS"
+      ]
+    ]
+  },
+  "P165": {
+    "jobs": [
+      [
+        "AWS",
+        "SQL",
+        "Python"
+      ],
+      [
+        "AWS",
+        "Spark",
+        "Python"
+      ]
+    ]
+  },
+  "P166": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Docker"
+      ],
+      [
+        "Docker",
+        "Java",
+        "SQL",
+        "AWS"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P167": {
+    "jobs": [
+      [
+        "Go",
+        "AWS",
+        "Kubernetes",
+        "Docker"
+      ],
+      [
+        "AWS",
+        "Kubernetes",
+        "Go"
+      ]
+    ]
+  },
+  "P168": {
+    "jobs": [
+      [
+        "Azure",
+        "Docker",
+        "SQL",
+        "C#"
+      ],
+      [
+        "Docker",
+        "Azure",
+        "C#"
+      ]
+    ]
+  },
+  "P169": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Docker",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P170": {
+    "jobs": [
+      [
+        "Java",
+        "Streaming",
+        "Spark",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      [
+        "Spark",
+        "Java",
+        "Streaming",
+        "Kafka",
+        "Team Leadership"
+      ],
+      [
+        "Distributed Systems",
+        "Streaming",
+        "Java"
+      ]
+    ]
+  },
+  "P171": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Java",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "Team Leadership",
+        "SQL",
+        "AWS",
+        "Java"
+      ],
+      [
+        "SQL",
+        "Team Leadership",
+        "Java",
+        "AWS"
+      ]
+    ]
+  },
+  "P172": {
+    "jobs": [
+      [
+        "SQL",
+        "Python",
+        "Airflow",
+        "AWS"
+      ]
+    ]
+  },
+  "P173": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "AWS",
+        "Distributed Systems",
+        "Go"
+      ],
+      [
+        "AWS",
+        "Distributed Systems",
+        "Team Leadership"
+      ],
+      [
+        "Team Leadership",
+        "Go",
+        "Distributed Systems",
+        "AWS"
+      ]
+    ]
+  },
+  "P174": {
+    "jobs": [
+      [
+        "Kafka",
+        "Docker",
+        "SQL"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P175": {
+    "jobs": [
+      [
+        "SQL",
+        "Kafka",
+        "Docker",
+        "AWS",
+        "Java"
+      ],
+      [
+        "Docker",
+        "Kafka",
+        "Java",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "Kafka",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P176": {
+    "jobs": [
+      [
+        "Go",
+        "Kubernetes",
+        "Docker",
+        "Team Leadership",
+        "AWS"
+      ],
+      [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Go",
+        "Team Leadership"
+      ],
+      [
+        "Go",
+        "Team Leadership",
+        "Kubernetes",
+        "AWS"
+      ]
+    ]
+  },
+  "P177": {
+    "jobs": [
+      [
+        "AWS",
+        "Distributed Systems",
+        "Java",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Kafka",
+        "AWS",
+        "Java",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P178": {
+    "jobs": null
+  },
+  "P179": {
+    "jobs": [
+      [
+        "Airflow",
+        "SQL",
+        "AWS",
+        "Python",
+        "Spark"
+      ],
+      [
+        "Python",
+        "Airflow",
+        "SQL"
+      ]
+    ]
+  },
+  "P180": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Java",
+        "Docker"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P181": {
+    "jobs": [
+      [
+        "Node.js",
+        "SQL",
+        "React"
+      ],
+      [
+        "Node.js",
+        "React",
+        "SQL"
+      ]
+    ]
+  },
+  "P182": {
+    "jobs": [
+      [
+        "Java",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "Kafka"
+      ],
+      [
+        "Java",
+        "Kafka",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P183": {
+    "jobs": [
+      [
+        "Kafka",
+        "AWS",
+        "Distributed Systems",
+        "SQL"
+      ]
+    ]
+  },
+  "P184": {
+    "jobs": [
+      [
+        "Docker",
+        "AWS",
+        "Distributed Systems",
+        "Kubernetes"
+      ],
+      [
+        "AWS",
+        "Distributed Systems",
+        "Kubernetes",
+        "Docker"
+      ]
+    ]
+  },
+  "P185": {
+    "jobs": [
+      [
+        "Airflow",
+        "Machine Learning",
+        "Streaming",
+        "Python"
+      ],
+      [
+        "Python",
+        "Airflow",
+        "Machine Learning",
+        "Streaming"
+      ]
+    ]
+  },
+  "P186": {
+    "jobs": [
+      [
+        "Node.js",
+        "React",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "React",
+        "Node.js",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P187": {
+    "jobs": [
+      [
+        "Feature Store",
+        "Airflow",
+        "Streaming",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P188": {
+    "jobs": [
+      [
+        "Docker",
+        "Java",
+        "Distributed Systems"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P189": {
+    "jobs": [
+      [
+        "React",
+        "AWS",
+        "Node.js"
+      ]
+    ]
+  },
+  "P190": {
+    "jobs": [
+      [
+        "AWS",
+        "Docker",
+        "Kafka"
+      ],
+      [
+        "Docker",
+        "Java",
+        "Distributed Systems",
+        "Kafka"
+      ]
+    ]
+  },
+  "P191": {
+    "jobs": [
+      [
+        "Machine Learning",
+        "Streaming",
+        "Feature Store"
+      ],
+      [
+        "Machine Learning",
+        "Airflow",
+        "Kubernetes",
+        "Python"
+      ]
+    ]
+  },
+  "P192": {
+    "jobs": [
+      [
+        "Docker",
+        "Distributed Systems",
+        "Kubernetes"
+      ],
+      [
+        "Docker",
+        "Distributed Systems",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P193": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Distributed Systems",
+        "AWS",
+        "Docker"
+      ],
+      []
+    ]
+  },
+  "P194": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "React"
+      ],
+      [
+        "AWS",
+        "SQL",
+        "React"
+      ],
+      [
+        "AWS",
+        "Node.js",
+        "React",
+        "SQL"
+      ]
+    ]
+  },
+  "P195": {
+    "jobs": [
+      [
+        "AWS",
+        "Docker",
+        "Java"
+      ],
+      [
+        "Distributed Systems",
+        "SQL",
+        "Docker",
+        "Java"
+      ]
+    ]
+  },
+  "P196": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Docker",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Docker",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P197": {
+    "jobs": [
+      [
+        "AWS",
+        "Node.js",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "AWS",
+        "Team Leadership",
+        "Node.js"
+      ],
+      [
+        "Team Leadership",
+        "Node.js",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P198": {
+    "jobs": [
+      [
+        "Rust",
+        "Kafka",
+        "PCI-DSS",
+        "Distributed Systems"
+      ],
+      [
+        "Rust",
+        "Kafka",
+        "PCI-DSS",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P199": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Team Leadership",
+        "Node.js"
+      ],
+      [
+        "Team Leadership",
+        "Node.js",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "Node.js",
+        "AWS",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P200": {
+    "jobs": [
+      [
+        "Docker",
+        "AWS",
+        "Distributed Systems",
+        "Go"
+      ],
+      [
+        "Distributed Systems",
+        "Docker",
+        "AWS",
+        "Go"
+      ],
+      [
+        "AWS",
+        "Go",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ]
+  },
+  "P201": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Java",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "Docker",
+        "SQL",
+        "Distributed Systems",
+        "AWS",
+        "Kafka"
+      ]
+    ]
+  },
+  "P202": {
+    "jobs": [
+      [
+        "Docker",
+        "Java",
+        "SQL"
+      ]
+    ]
+  },
+  "P203": {
+    "jobs": [
+      [
+        "SQL",
+        "Spark",
+        "Airflow"
+      ],
+      [
+        "Airflow",
+        "SQL",
+        "Spark"
+      ]
+    ]
+  },
+  "P204": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "SQL",
+        "RabbitMQ",
+        "Kotlin"
+      ],
+      []
+    ]
+  },
+  "P205": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Team Leadership",
+        "Go",
+        "AWS"
+      ],
+      [
+        "Kubernetes",
+        "Team Leadership",
+        "AWS"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P206": {
+    "jobs": [
+      [
+        "AWS",
+        "SQL",
+        "Docker",
+        "Java",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Java",
+        "Docker",
+        "SQL"
+      ]
+    ]
+  },
+  "P207": {
+    "jobs": null
+  },
+  "P208": {
+    "jobs": [
+      [
+        "Kafka",
+        "Team Leadership",
+        "Java",
+        "Docker"
+      ],
+      [
+        "Kafka",
+        "Distributed Systems",
+        "Java"
+      ]
+    ]
+  },
+  "P209": {
+    "jobs": [
+      [
+        "Docker",
+        "Java",
+        "AWS"
+      ]
+    ]
+  },
+  "P210": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Go",
+        "Distributed Systems"
+      ],
+      [
+        "Team Leadership",
+        "Distributed Systems",
+        "Docker",
+        "Go"
+      ],
+      [
+        "Distributed Systems",
+        "Docker",
+        "Go",
+        "AWS"
+      ]
+    ]
+  },
+  "P211": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kotlin",
+        "Pulsar"
+      ]
+    ]
+  },
+  "P212": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Java",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "AWS",
+        "Java",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P213": {
+    "jobs": [
+      [
+        "AWS",
+        "Java",
+        "Kafka",
+        "SQL"
+      ],
+      [
+        "Java",
+        "Kafka",
+        "SQL"
+      ]
+    ]
+  },
+  "P214": {
+    "jobs": [
+      [
+        "Airflow",
+        "Spark",
+        "Python"
+      ],
+      [
+        "Airflow",
+        "Spark"
+      ]
+    ]
+  },
+  "P215": {
+    "jobs": [
+      [
+        "Kafka",
+        "Distributed Systems",
+        "SQL",
+        "AWS",
+        "Team Leadership"
+      ],
+      [
+        "SQL",
+        "AWS",
+        "Distributed Systems",
+        "Team Leadership",
+        "Kafka"
+      ],
+      [
+        "Distributed Systems",
+        "Kafka",
+        "AWS",
+        "SQL",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P216": {
+    "jobs": [
+      [
+        "Spark",
+        "Python",
+        "AWS"
+      ],
+      [
+        "Python",
+        "AWS"
+      ]
+    ]
+  },
+  "P217": {
+    "jobs": [
+      [
+        "React",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "React",
+        "Node.js",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "React",
+        "AWS",
+        "Node.js"
+      ]
+    ]
+  },
+  "P218": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Go",
+        "AWS",
+        "Kubernetes",
+        "Docker"
+      ],
+      [
+        "Go",
+        "Distributed Systems",
+        "AWS"
+      ]
+    ]
+  },
+  "P219": {
+    "jobs": [
+      [
+        "SQL",
+        "React",
+        "AWS",
+        "Node.js",
+        "Team Leadership"
+      ],
+      [
+        "Node.js",
+        "React",
+        "SQL"
+      ]
+    ]
+  },
+  "P220": {
+    "jobs": [
+      [
+        "Java",
+        "Streaming",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Kafka",
+        "Streaming",
+        "Java",
+        "Spark"
+      ]
+    ]
+  },
+  "P221": {
+    "jobs": [
+      [
+        "Java",
+        "Docker",
+        "Distributed Systems",
+        "Kafka"
+      ]
+    ]
+  },
+  "P222": {
+    "jobs": [
+      [
+        "Streaming",
+        "Machine Learning",
+        "Feature Store",
+        "Airflow"
+      ],
+      []
+    ]
+  },
+  "P223": {
+    "jobs": [
+      [
+        "Kafka",
+        "Distributed Systems",
+        "Team Leadership"
+      ],
+      [
+        "Distributed Systems",
+        "SQL",
+        "Team Leadership"
+      ],
+      [
+        "Kafka",
+        "Java",
+        "AWS"
+      ]
+    ]
+  },
+  "P224": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "SQL",
+        "Java",
+        "Docker"
+      ],
+      [
+        "SQL",
+        "Docker",
+        "Distributed Systems"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "Team Leadership",
+        "SQL"
+      ]
+    ]
+  },
+  "P225": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "Kafka",
+        "Rust"
+      ],
+      [
+        "Distributed Systems",
+        "Rust",
+        "Kafka"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P226": {
+    "jobs": [
+      [
+        "Azure",
+        "Docker",
+        "C#",
+        "SQL"
+      ],
+      [
+        "Docker",
+        "Azure",
+        "C#",
+        "SQL"
+      ],
+      [
+        "Azure",
+        "Docker",
+        "SQL",
+        "C#"
+      ]
+    ]
+  },
+  "P227": {
+    "jobs": [
+      [
+        "Spark",
+        "Airflow",
+        "Python"
+      ],
+      []
+    ]
+  },
+  "P228": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "SQL",
+        "Java",
+        "AWS"
+      ]
+    ]
+  },
+  "P229": {
+    "jobs": [
+      [
+        "Java",
+        "AWS",
+        "Distributed Systems"
+      ],
+      [
+        "AWS",
+        "Distributed Systems",
+        "Java"
+      ]
+    ]
+  },
+  "P230": {
+    "jobs": [
+      [
+        "SQL",
+        "Kafka",
+        "Distributed Systems"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "Docker",
+        "Kafka"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P231": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kafka",
+        "SQL",
+        "Docker"
+      ]
+    ]
+  },
+  "P232": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Java",
+        "Kafka"
+      ],
+      [
+        "AWS",
+        "Kafka",
+        "Team Leadership"
+      ],
+      [
+        "Kafka",
+        "AWS",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P233": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Go",
+        "Docker"
+      ],
+      [
+        "Go",
+        "Docker",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P234": {
+    "jobs": [
+      [
+        "Machine Learning",
+        "Kubernetes",
+        "Streaming",
+        "Airflow"
+      ],
+      [
+        "Kubernetes",
+        "Streaming",
+        "Airflow"
+      ]
+    ]
+  },
+  "P235": {
+    "jobs": [
+      [
+        "Kafka",
+        "AWS",
+        "Team Leadership",
+        "SQL",
+        "Java"
+      ],
+      [
+        "Docker",
+        "Team Leadership",
+        "SQL",
+        "Java"
+      ],
+      [
+        "Java",
+        "Team Leadership",
+        "Docker",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P236": {
+    "jobs": [
+      [
+        "SQL",
+        "Docker",
+        "C#"
+      ]
+    ]
+  },
+  "P237": {
+    "jobs": [
+      [
+        "AWS",
+        "React",
+        "SQL",
+        "Node.js"
+      ],
+      [
+        "React",
+        "Node.js",
+        "SQL"
+      ]
+    ]
+  },
+  "P238": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "SQL",
+        "Docker",
+        "AWS",
+        "Java"
+      ],
+      [
+        "AWS",
+        "Java",
+        "Team Leadership",
+        "Docker"
+      ]
+    ]
+  },
+  "P239": {
+    "jobs": [
+      [
+        "AWS",
+        "Distributed Systems",
+        "Go"
+      ]
+    ]
+  },
+  "P240": {
+    "jobs": [
+      [
+        "Java",
+        "Distributed Systems",
+        "SQL",
+        "AWS"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "AWS"
+      ],
+      [
+        "Java",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P241": {
+    "jobs": [
+      [
+        "Team Leadership",
+        "AWS",
+        "Kafka",
+        "Java"
+      ],
+      [
+        "Java",
+        "AWS",
+        "Distributed Systems"
+      ],
+      [
+        "Kafka",
+        "Java",
+        "AWS",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P242": {
+    "jobs": [
+      [
+        "AWS",
+        "Airflow",
+        "Spark",
+        "SQL"
+      ]
+    ]
+  },
+  "P243": {
+    "jobs": [
+      [
+        "AWS",
+        "Docker",
+        "Distributed Systems",
+        "Java"
+      ],
+      [
+        "Docker",
+        "AWS",
+        "Java"
+      ]
+    ]
+  },
+  "P244": {
+    "jobs": [
+      [
+        "AWS",
+        "Kubernetes",
+        "Distributed Systems",
+        "Docker"
+      ],
+      [
+        "Docker",
+        "AWS",
+        "Kubernetes",
+        "Go"
+      ]
+    ]
+  },
+  "P245": {
+    "jobs": [
+      [
+        "Python",
+        "Machine Learning",
+        "Streaming",
+        "Kubernetes"
+      ],
+      [
+        "Streaming",
+        "Python",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P246": {
+    "jobs": [
+      [
+        "Azure",
+        "C#",
+        "Docker",
+        "Team Leadership"
+      ],
+      [
+        "Docker",
+        "C#",
+        "Team Leadership"
+      ],
+      [
+        "Docker",
+        "Azure",
+        "Team Leadership",
+        "C#"
+      ]
+    ]
+  },
+  "P247": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Distributed Systems",
+        "Docker"
+      ],
+      [
+        "Docker",
+        "SQL",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P248": {
+    "jobs": [
+      [
+        "Airflow",
+        "Python",
+        "AWS",
+        "SQL"
+      ]
+    ]
+  },
+  "P249": {
+    "jobs": [
+      [
+        "Docker",
+        "Java",
+        "SQL",
+        "Kafka"
+      ],
+      []
+    ],
+    "contradictory": true
+  },
+  "P250": {
+    "jobs": [
+      [
+        "SQL",
+        "Spark",
+        "Python"
+      ],
+      [
+        "AWS",
+        "SQL",
+        "Spark",
+        "Airflow"
+      ]
+    ]
+  },
+  "P251": {
+    "jobs": [
+      [
+        "Feature Store",
+        "Kubernetes",
+        "Airflow"
+      ],
+      [
+        "Kubernetes",
+        "Python",
+        "Airflow"
+      ]
+    ]
+  },
+  "P252": {
+    "jobs": [
+      [
+        "C#",
+        "SQL",
+        "Docker"
+      ],
+      [
+        "C#",
+        "Docker"
+      ],
+      [
+        "Docker",
+        "C#"
+      ]
+    ]
+  },
+  "P253": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Java",
+        "SQL"
+      ],
+      []
+    ]
+  },
+  "P254": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Docker",
+        "SQL"
+      ]
+    ]
+  },
+  "P255": {
+    "jobs": [
+      [
+        "Spark",
+        "Python",
+        "SQL"
+      ],
+      [
+        "Python",
+        "SQL",
+        "Spark"
+      ]
+    ]
+  },
+  "P256": {
+    "jobs": [
+      [
+        "AWS",
+        "Docker",
+        "SQL",
+        "Distributed Systems"
+      ],
+      [
+        "AWS",
+        "SQL",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P257": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Python",
+        "Feature Store",
+        "Streaming",
+        "Machine Learning"
+      ],
+      [
+        "Python",
+        "Kubernetes",
+        "Airflow",
+        "Feature Store",
+        "Streaming"
+      ]
+    ]
+  },
+  "P258": {
+    "jobs": [
+      [
+        "SQL",
+        "Airflow",
+        "Spark",
+        "Python",
+        "AWS"
+      ],
+      [
+        "AWS",
+        "Spark",
+        "SQL",
+        "Airflow",
+        "Python"
+      ]
+    ]
+  },
+  "P259": {
+    "jobs": [
+      [
+        "Airflow",
+        "Spark",
+        "SQL"
+      ],
+      [
+        "Python",
+        "SQL",
+        "AWS"
+      ]
+    ]
+  },
+  "P260": {
+    "jobs": [
+      [
+        "SQL",
+        "Airflow",
+        "Spark"
+      ],
+      []
+    ]
+  },
+  "P261": {
+    "jobs": [
+      [
+        "AWS",
+        "Java",
+        "Docker"
+      ]
+    ]
+  },
+  "P262": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Pulsar",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Pulsar",
+        "AWS",
+        "Distributed Systems",
+        "Kotlin"
+      ]
+    ]
+  },
+  "P263": {
+    "jobs": [
+      [
+        "Java",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Java"
+      ],
+      [
+        "Java",
+        "SQL"
+      ]
+    ]
+  },
+  "P264": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kubernetes",
+        "Docker",
+        "Go"
+      ],
+      [
+        "Docker",
+        "Distributed Systems",
+        "Go",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P265": {
+    "jobs": [
+      [
+        "Go",
+        "Docker",
+        "Kubernetes"
+      ],
+      [
+        "Go",
+        "Kubernetes",
+        "Distributed Systems"
+      ],
+      [
+        "Kubernetes",
+        "Docker",
+        "Distributed Systems",
+        "Go"
+      ]
+    ]
+  },
+  "P266": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "AWS",
+        "Kafka"
+      ],
+      [
+        "Kafka",
+        "Distributed Systems",
+        "AWS",
+        "Docker"
+      ]
+    ]
+  },
+  "P267": {
+    "jobs": [
+      [
+        "Docker",
+        "Azure",
+        "SQL",
+        "Team Leadership"
+      ],
+      [
+        "C#",
+        "Team Leadership",
+        "Azure"
+      ],
+      [
+        "SQL",
+        "Team Leadership",
+        "Docker",
+        "C#"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P268": {
+    "jobs": [
+      [
+        "Java",
+        "SQL",
+        "Distributed Systems"
+      ],
+      [
+        "SQL",
+        "Java",
+        "AWS",
+        "Distributed Systems",
+        "Docker"
+      ]
+    ],
+    "contradictory": true
+  },
+  "P269": {
+    "jobs": [
+      [
+        "SQL",
+        "AWS",
+        "Kafka"
+      ]
+    ]
+  },
+  "P270": {
+    "jobs": [
+      [
+        "Docker",
+        "Distributed Systems",
+        "Go",
+        "Kubernetes"
+      ],
+      [
+        "Distributed Systems",
+        "Go",
+        "Docker",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P271": {
+    "jobs": [
+      [
+        "SQL",
+        "Java",
+        "Docker"
+      ],
+      [
+        "Docker",
+        "SQL",
+        "Distributed Systems",
+        "Java"
+      ],
+      [
+        "SQL",
+        "Docker",
+        "Java"
+      ]
+    ]
+  },
+  "P272": {
+    "jobs": [
+      [
+        "SQL",
+        "React",
+        "Node.js",
+        "AWS"
+      ],
+      [
+        "React",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "Node.js",
+        "AWS",
+        "React",
+        "SQL"
+      ]
+    ]
+  },
+  "P273": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Docker",
+        "SQL",
+        "Kafka",
+        "AWS"
+      ],
+      [
+        "Docker",
+        "Java",
+        "SQL",
+        "Kafka"
+      ]
+    ]
+  },
+  "P274": {
+    "jobs": [
+      [
+        "SQL",
+        "Java",
+        "Docker",
+        "AWS"
+      ]
+    ]
+  },
+  "P275": {
+    "jobs": [
+      [
+        "Machine Learning",
+        "Airflow",
+        "Kubernetes",
+        "Streaming"
+      ]
+    ]
+  },
+  "P276": {
+    "jobs": [
+      [
+        "Kafka",
+        "Spark",
+        "Team Leadership",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "Kafka"
+      ],
+      [
+        "Kafka",
+        "Team Leadership",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P277": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "AWS"
+      ],
+      [
+        "Kafka",
+        "Team Leadership",
+        "Docker"
+      ],
+      [
+        "Distributed Systems",
+        "AWS",
+        "SQL",
+        "Java"
+      ]
+    ]
+  },
+  "P278": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kafka",
+        "AWS",
+        "Team Leadership"
+      ],
+      [
+        "Kafka",
+        "Distributed Systems",
+        "Java"
+      ],
+      [
+        "Kafka",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P279": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Go",
+        "Distributed Systems"
+      ],
+      [
+        "Kubernetes",
+        "Go",
+        "Distributed Systems"
+      ],
+      [
+        "Distributed Systems",
+        "Go",
+        "Kubernetes"
+      ]
+    ]
+  },
+  "P280": {
+    "jobs": [
+      [
+        "Kafka",
+        "Streaming",
+        "Spark"
+      ],
+      [
+        "Distributed Systems",
+        "Team Leadership",
+        "Java",
+        "Kafka"
+      ],
+      [
+        "Spark",
+        "Team Leadership",
+        "Kafka",
+        "Java"
+      ]
+    ]
+  },
+  "P281": {
+    "jobs": null
+  },
+  "P282": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Go",
+        "Kubernetes",
+        "Docker"
+      ],
+      [
+        "Distributed Systems",
+        "Docker",
+        "Go"
+      ]
+    ]
+  },
+  "P283": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kafka",
+        "Java"
+      ]
+    ]
+  },
+  "P284": {
+    "jobs": null
+  },
+  "P285": {
+    "jobs": [
+      [
+        "Python",
+        "Feature Store",
+        "Airflow",
+        "Machine Learning"
+      ]
+    ]
+  },
+  "P286": {
+    "jobs": [
+      [
+        "Docker",
+        "Kotlin",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "SQL",
+        "Kotlin",
+        "Distributed Systems",
+        "AWS",
+        "RabbitMQ"
+      ]
+    ]
+  },
+  "P287": {
+    "jobs": [
+      [
+        "Go",
+        "Distributed Systems",
+        "AWS"
+      ],
+      [
+        "Go",
+        "Distributed Systems",
+        "AWS"
+      ]
+    ]
+  },
+  "P288": {
+    "jobs": [
+      [
+        "SQL",
+        "Airflow",
+        "Spark",
+        "Python"
+      ],
+      [
+        "Airflow",
+        "Python",
+        "Spark",
+        "SQL"
+      ]
+    ]
+  },
+  "P289": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kubernetes",
+        "AWS"
+      ],
+      [
+        "Kubernetes",
+        "Go",
+        "AWS",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P290": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Feature Store",
+        "Machine Learning"
+      ],
+      [
+        "Feature Store",
+        "Machine Learning",
+        "Streaming"
+      ]
+    ]
+  },
+  "P291": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Kafka",
+        "AWS",
+        "Java"
+      ],
+      [
+        "Kafka",
+        "Java",
+        "AWS",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P292": {
+    "jobs": [
+      [
+        "Java",
+        "AWS",
+        "SQL"
+      ],
+      [
+        "AWS",
+        "Distributed Systems"
+      ],
+      [
+        "Java",
+        "Distributed Systems",
+        "AWS"
+      ]
+    ]
+  },
+  "P293": {
+    "jobs": [
+      [
+        "Airflow",
+        "AWS",
+        "SQL",
+        "Python"
+      ]
+    ]
+  },
+  "P294": {
+    "jobs": [
+      [
+        "Airflow",
+        "Streaming",
+        "Kubernetes",
+        "Feature Store"
+      ],
+      [
+        "Streaming",
+        "Kubernetes",
+        "Feature Store",
+        "Airflow"
+      ]
+    ]
+  },
+  "P295": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "SQL",
+        "AWS",
+        "Kotlin"
+      ]
+    ]
+  },
+  "P296": {
+    "jobs": [
+      [
+        "Pulsar",
+        "Distributed Systems",
+        "Rust",
+        "PCI-DSS"
+      ],
+      [
+        "Distributed Systems",
+        "PCI-DSS",
+        "Rust",
+        "Pulsar"
+      ],
+      [
+        "Distributed Systems",
+        "Rust",
+        "PCI-DSS",
+        "Pulsar"
+      ]
+    ]
+  },
+  "P297": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "AWS",
+        "Distributed Systems",
+        "Go"
+      ],
+      [
+        "Go",
+        "AWS",
+        "Kubernetes",
+        "Distributed Systems"
+      ]
+    ]
+  },
+  "P298": {
+    "jobs": [
+      [
+        "Kubernetes",
+        "Distributed Systems",
+        "Team Leadership",
+        "Go"
+      ],
+      [
+        "Go",
+        "Distributed Systems",
+        "Team Leadership"
+      ],
+      []
+    ]
+  },
+  "P299": {
+    "jobs": [
+      [
+        "Docker",
+        "Team Leadership",
+        "AWS",
+        "Kubernetes"
+      ],
+      [
+        "AWS",
+        "Docker"
+      ],
+      [
+        "AWS",
+        "Kubernetes",
+        "Team Leadership"
+      ]
+    ]
+  },
+  "P300": {
+    "jobs": [
+      [
+        "Distributed Systems",
+        "Docker",
+        "Kubernetes"
+      ]
+    ],
+    "contradictory": true
+  }
+}
