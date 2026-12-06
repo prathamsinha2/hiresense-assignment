@@ -80,7 +80,8 @@ def main():
                               "rules_missing": fmt(want - rules), "rules_extra": fmt(rules - want)}
     res["totals"] = {**tot, "median_seconds": round(statistics.median(lat), 1), "max_seconds": round(max(lat), 1),
                      "cost_usd": 0.0, "note": "free tier; cost_usd is 0 by plan, not a measured price"}
-    json.dump(res, open(os.path.join(ROOT, "eval", "llm_parse_results.json"), "w"), indent=2)
+    out = os.environ.get("EVAL_OUT", "llm_parse_results.json")
+    json.dump(res, open(os.path.join(ROOT, "eval", out), "w"), indent=2)
     for k, v in res["briefs"].items():
         print(k, "rules P/R", v["rules"]["precision"], v["rules"]["recall"], "| llm P/R", v["llm"]["precision"],
               v["llm"]["recall"], "|", v["llm_parser_used"], v["llm_seconds"], "s", v["llm_tokens"], "tok")

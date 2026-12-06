@@ -85,6 +85,20 @@ Full demo on the real model: `outputs/real_llm/` (13 calls, about 3,600 tokens, 
 
 **Free-tier reality:** Google's free tier allows about 20 requests per model per day, and I hit it. The client therefore fails over to backup models (`LLM_FALLBACK_MODELS`) on rate limit (429), overload (503) or retired model (404), and only counts successful calls toward the budget. The run above finished on a backup model after the main ones were exhausted. A paid or per-reviewer key avoids this.
 
+### Other providers tried (NVIDIA free endpoint)
+
+Same brief-parsing test, one run per brief, 60 s timeout per call, no fallback models. Raw results: `eval/llm_parse_nvidia_*.json`.
+
+| Model | Result |
+|---|---|
+| Gemini (main choice) | All 5 briefs parsed by the model; median 8.6 s; 3,237 tokens; precision and recall at or above rules on every brief |
+| NVIDIA Nemotron-3-Ultra | All 5 parsed; median 11.0 s; 6,819 tokens (about 2x); B1 recall 0.8 and B5 0.667 / 0.5, so below Gemini |
+| NVIDIA Kimi-K3.1-Pro | 4 of 5 briefs timed out at 60 s and fell back to rules |
+| NVIDIA Mistral-Large-4 | All 5 timed out at 60 s (it answers a trivial prompt in 1 s, so larger requests probably queue) |
+| NVIDIA GLM-5.3-Flash | All 5 timed out at 60 s |
+
+Reading: on this free endpoint only Nemotron was usable, and it was slower and less accurate than Gemini, so Gemini stays the primary. Every timeout fell back to the rules parser without any crash, which is the designed recovery. One run per model is a small sample and free-tier queueing varies by hour, so treat this as indicative.
+
 ## 6. Failures, explained
 
 ### Failure A (real model): valid answer rejected by my own validator

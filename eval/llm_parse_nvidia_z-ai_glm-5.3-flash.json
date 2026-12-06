@@ -1,0 +1,114 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "briefs": {
+    "B1": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm_parser_used": "rules_fallback",
+      "llm_seconds": 60.1,
+      "llm_tokens": 0,
+      "llm_missing": [],
+      "llm_extra": [],
+      "rules_missing": [],
+      "rules_extra": []
+    },
+    "B2+answer": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm_parser_used": "rules_fallback",
+      "llm_seconds": 60.1,
+      "llm_tokens": 0,
+      "llm_missing": [],
+      "llm_extra": [],
+      "rules_missing": [],
+      "rules_extra": []
+    },
+    "B3": {
+      "rules": {
+        "precision": 0.875,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 0.875,
+        "recall": 1.0
+      },
+      "llm_parser_used": "rules_fallback",
+      "llm_seconds": 60.1,
+      "llm_tokens": 0,
+      "llm_missing": [],
+      "llm_extra": [
+        "['Machine Learning']"
+      ],
+      "rules_missing": [],
+      "rules_extra": [
+        "['Machine Learning']"
+      ]
+    },
+    "B4": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm_parser_used": "rules_fallback",
+      "llm_seconds": 60.1,
+      "llm_tokens": 0,
+      "llm_missing": [],
+      "llm_extra": [],
+      "rules_missing": [],
+      "rules_extra": []
+    },
+    "B5": {
+      "rules": {
+        "precision": 0.5,
+        "recall": 0.5
+      },
+      "llm": {
+        "precision": 0.5,
+        "recall": 0.5
+      },
+      "llm_parser_used": "rules_fallback",
+      "llm_seconds": 60.1,
+      "llm_tokens": 0,
+      "llm_missing": [
+        "['C#', 'Go', 'Java', 'Python']",
+        "['Docker', 'Kubernetes']"
+      ],
+      "llm_extra": [
+        "['C#', 'Java', 'Python']",
+        "['Docker']"
+      ],
+      "rules_missing": [
+        "['C#', 'Go', 'Java', 'Python']",
+        "['Docker', 'Kubernetes']"
+      ],
+      "rules_extra": [
+        "['C#', 'Java', 'Python']",
+        "['Docker']"
+      ]
+    }
+  },
+  "totals": {
+    "calls": 0,
+    "tokens": 0,
+    "median_seconds": 60.1,
+    "max_seconds": 60.1,
+    "cost_usd": 0.0,
+    "note": "free tier; cost_usd is 0 by plan, not a measured price"
+  }
+}
