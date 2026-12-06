@@ -18,12 +18,14 @@ from hiresense.service import ApprovalRequired, Service  # noqa: E402
 
 BRIEFS = {b["id"]: b for b in json.load(open(os.path.join(ROOT, "data", "briefs.json")))}
 CLARIFY = json.load(open(os.path.join(ROOT, "data", "clarifications.json")))
-OUT = os.path.join(ROOT, "outputs")
+REAL = "--real" in sys.argv  # use the model from .env instead of the offline path
+OUT = os.path.join(ROOT, "outputs", "real_llm" if REAL else "")
 
 
 def service(with_fake_llm=False):
     s = Settings()
-    s.api_key = "fake-key-for-failure-demo" if with_fake_llm else ""
+    if not REAL:
+        s.api_key = "fake-key-for-failure-demo" if with_fake_llm else ""
     s.db_path = os.path.join(tempfile.mkdtemp(), "demo.db")
     s.profiles_path = os.path.join(ROOT, "data", "profiles.json")
     return Service(s)

@@ -27,6 +27,8 @@ class Settings:
         self.base_url = e("LLM_BASE_URL", "https://api.groq.com/openai/v1")
         self.model = e("LLM_MODEL", "llama-3.3-70b-versatile")
         self.api_key = e("LLM_API_KEY", "")
+        # Tried in order when the main model is rate-limited (429), overloaded (503) or retired (404).
+        self.fallback_models = [m.strip() for m in e("LLM_FALLBACK_MODELS", "").split(",") if m.strip()]
         self.db_path = e("HIRESENSE_DB", "hiresense.db")
         self.profiles_path = e("HIRESENSE_PROFILES", "data/profiles.json")
         # Hard limits per session: keep spend and loops bounded.

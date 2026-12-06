@@ -1,0 +1,110 @@
+{
+  "model": "gemini-3.5-flash",
+  "briefs": {
+    "B1": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm_parser_used": "llm",
+      "llm_seconds": 5.9,
+      "llm_tokens": 643,
+      "llm_missing": [],
+      "llm_extra": [],
+      "rules_missing": [],
+      "rules_extra": []
+    },
+    "B2+answer": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm_parser_used": "llm",
+      "llm_seconds": 5.9,
+      "llm_tokens": 589,
+      "llm_missing": [],
+      "llm_extra": [],
+      "rules_missing": [],
+      "rules_extra": []
+    },
+    "B3": {
+      "rules": {
+        "precision": 0.875,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm_parser_used": "llm",
+      "llm_seconds": 9.0,
+      "llm_tokens": 715,
+      "llm_missing": [],
+      "llm_extra": [],
+      "rules_missing": [],
+      "rules_extra": [
+        "['Machine Learning']"
+      ]
+    },
+    "B4": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "llm_parser_used": "llm",
+      "llm_seconds": 8.6,
+      "llm_tokens": 616,
+      "llm_missing": [],
+      "llm_extra": [],
+      "rules_missing": [],
+      "rules_extra": []
+    },
+    "B5": {
+      "rules": {
+        "precision": 0.5,
+        "recall": 0.5
+      },
+      "llm": {
+        "precision": 0.75,
+        "recall": 0.75
+      },
+      "llm_parser_used": "llm",
+      "llm_seconds": 10.0,
+      "llm_tokens": 674,
+      "llm_missing": [
+        "['Docker', 'Kubernetes']"
+      ],
+      "llm_extra": [
+        "['Docker']"
+      ],
+      "rules_missing": [
+        "['C#', 'Go', 'Java', 'Python']",
+        "['Docker', 'Kubernetes']"
+      ],
+      "rules_extra": [
+        "['C#', 'Java', 'Python']",
+        "['Docker']"
+      ]
+    }
+  },
+  "totals": {
+    "calls": 5,
+    "tokens": 3237,
+    "median_seconds": 8.6,
+    "max_seconds": 10.0,
+    "cost_usd": 0.0,
+    "note": "free tier; cost_usd is 0 by plan, not a measured price"
+  }
+}

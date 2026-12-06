@@ -7,8 +7,10 @@ Private repository for the HireSense take-home. A small agent that reads a hirin
 Needs Python 3.9+. No packages to install: the project uses only the standard library.
 
 ```
-./run_tests.sh                      # 57 tests, offline, no key needed
-python3 scripts/run_demo.py         # regenerates outputs/B1..B5.json with full traces
+./run_tests.sh                      # 64 tests, offline, no key needed
+python3 scripts/run_demo.py         # offline: regenerates outputs/B1..B5.json with full traces
+python3 scripts/run_demo.py --real  # same, using the model in .env: outputs/real_llm/
+python3 eval/llm_parse_eval.py      # rules vs real LLM brief parsing (needs a key)
 python3 eval/run_eval.py --runs 20  # baseline vs improved -> eval/results.json
 python3 scripts/mcp_client_demo.py  # independent MCP client talking to the MCP server
 python3 -m hiresense.api 8000       # HTTP API
@@ -23,6 +25,7 @@ The agent works without a model (rules parser and deterministic policy). To let 
 LLM_BASE_URL=https://api.groq.com/openai/v1   # any OpenAI-compatible URL
 LLM_MODEL=llama-3.3-70b-versatile
 LLM_API_KEY=your-key
+LLM_FALLBACK_MODELS=other-model-1,other-model-2   # optional: used on 429/503/404
 ```
 
 Limits: `MAX_LLM_CALLS` (20), `MAX_TOKENS` (40000), `MAX_AGENT_STEPS` (12). `PRICE_IN_PER_1K` / `PRICE_OUT_PER_1K` price the cost trace (0 on free tiers).

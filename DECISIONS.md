@@ -27,3 +27,7 @@ Each entry: choice, alternatives rejected, reason, trade-off. Updated as we buil
 | Feedback | Session rules (exclusions, weights), not model updates | Reversible, explainable, no hidden drift | Online learning from a few clicks |
 | Evaluation oracle | Silver standard from generator truth until human labels exist | Allows measurement now; clearly labelled as not human judgement | Claiming results against labels that do not exist yet |
 | Caching | Cache skill detection and classifier scores | Measured: median latency 245 ms to 11 ms on B3, results unchanged | Re-computing per round |
+| Model provider | Gemini free tier via its OpenAI-compatible endpoint, with failover to backup models | Free, no card, strong quality. Quota is about 20 requests per model per day, so failover keeps runs alive | Cerebras (account needed billing), a single model (one 429 ends the run) |
+| LLM output handling | Strict prompt plus a normalising layer; unverifiable skills become unknowns, not must-haves | A real reply used `names` instead of `any_of` and free-text skills the assessor cannot check | Trusting the model's JSON as is |
+| Clarification gate | Block a run only when no checkable skill was understood; show other questions as optional | The real model asks useful but optional questions even on a clear brief | Blocking on any question |
+| LLM strategy advice | Model sees only counts and action names, never profile text; code validates the choice | Adaptive ordering without letting profile content steer it | Passing profile text to the model |

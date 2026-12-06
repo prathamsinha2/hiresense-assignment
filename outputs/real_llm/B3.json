@@ -1,0 +1,857 @@
+{
+  "brief": {
+    "id": "B3",
+    "kind": "complex",
+    "text": "ML platform engineer, 6+ years, Python and Kubernetes required, must have built a feature store and real-time streaming pipelines. Bengaluru or Pune, hybrid. Should have led a team of at least 3. Fintech background preferred, Airflow a plus."
+  },
+  "final": {
+    "status": "saved",
+    "requirements": {
+      "source": "rules",
+      "must_haves": [
+        {
+          "kind": "skill",
+          "name": "Machine Learning"
+        },
+        {
+          "kind": "skill",
+          "name": "Python"
+        },
+        {
+          "kind": "skill",
+          "name": "Kubernetes"
+        },
+        {
+          "kind": "skill",
+          "name": "Feature Store"
+        },
+        {
+          "kind": "skill",
+          "name": "Streaming"
+        },
+        {
+          "kind": "years",
+          "min": 6,
+          "max": null
+        },
+        {
+          "kind": "city",
+          "names": [
+            "Bengaluru",
+            "Pune"
+          ]
+        },
+        {
+          "kind": "leadership",
+          "name": "Team Leadership"
+        }
+      ],
+      "preferences": [
+        {
+          "kind": "skill",
+          "name": "Airflow"
+        }
+      ],
+      "inferred": [
+        "Docker"
+      ],
+      "unknowns": [],
+      "questions": [],
+      "fallback_reason": "LLMError: could not get valid JSON: no JSON object found"
+    },
+    "pending_changes": {},
+    "shortlist": {
+      "ranked": [
+        {
+          "id": "P087",
+          "name": "Meera Sharma",
+          "title": "Senior ML Engineer",
+          "score": 0.8957,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Trained and deployed ML models to production",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Machine Learning"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Wrote Python services and data tooling used across teams.",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Python"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built and maintained a feature store for online and offline features",
+                "job_index": 1,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Feature Store"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built real-time streaming pipelines with exactly-once semantics",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Streaming"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 8,
+                "from_jobs": 8.0
+              },
+              "reason": "8.0 years vs required 6-+",
+              "requirement": {
+                "kind": "years",
+                "min": 6,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru",
+                  "Pune"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Led a team of 8 engineers and ran hiring and mentoring",
+                "job_index": 0
+              },
+              "reason": "led a team of 8",
+              "requirement": {
+                "kind": "leadership",
+                "name": "Team Leadership"
+              }
+            }
+          ],
+          "rationale": "Machine Learning met; Python met; Kubernetes met; Feature Store met; Streaming met; years met; city met; leadership met",
+          "uncertainty": [
+            "preference not evidenced: Airflow"
+          ],
+          "injection_flagged": false
+        }
+      ],
+      "provisional": [
+        {
+          "id": "P076",
+          "name": "Deepak Das",
+          "title": "Senior ML Engineer",
+          "score": 0.9084,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Machine Learning"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Python APIs and batch jobs for analytics.",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Python"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built and maintained a feature store for online and offline features",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Feature Store"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built real-time streaming pipelines with exactly-once semantics",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Streaming"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 16,
+                "from_jobs": 16.0
+              },
+              "reason": "16.0 years vs required 6-+",
+              "requirement": {
+                "kind": "years",
+                "min": 6,
+                "max": null
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru",
+                  "Pune"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Led a team of 5 engineers and ran hiring and mentoring.",
+                "job_index": 1
+              },
+              "reason": "led a team of 5",
+              "requirement": {
+                "kind": "leadership",
+                "name": "Team Leadership"
+              }
+            }
+          ],
+          "rationale": "Machine Learning unknown; Python met; Kubernetes unknown; Feature Store met; Streaming met; years met; city unknown; leadership met",
+          "uncertainty": [
+            "Machine Learning: listed in skills but no job shows it",
+            "Kubernetes: listed in skills but no job shows it",
+            "city: remote, location flexibility not stated",
+            "preference not evidenced: Airflow"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P019",
+          "name": "Rahul Reddy",
+          "title": "Senior ML Engineer",
+          "score": 0.8459,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Machine Learning"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Python APIs and batch jobs for analytics.",
+                "job_index": 0,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Python"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Managed Kubernetes deployments and Helm charts",
+                "job_index": 0,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Feature Store"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built real-time streaming pipelines with exactly-once semantics",
+                "job_index": 0,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Streaming"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 6-+",
+              "requirement": {
+                "kind": "years",
+                "min": 6,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru",
+                  "Pune"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no statement of leading a team of 3 or more",
+              "requirement": {
+                "kind": "leadership",
+                "name": "Team Leadership"
+              }
+            }
+          ],
+          "rationale": "Machine Learning unknown; Python met; Kubernetes met; Feature Store unknown; Streaming met; years met; city met; leadership unknown",
+          "uncertainty": [
+            "Machine Learning: listed in skills but no job shows it",
+            "Feature Store: listed in skills but no job shows it",
+            "leadership: no statement of leading a team of 3 or more",
+            "preference not evidenced: Airflow"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P004",
+          "name": "Sneha Reddy",
+          "title": "Data Engineer",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Machine Learning"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Python"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Feature Store"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Streaming"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": null
+              },
+              "reason": "6 years vs required 6-+",
+              "requirement": {
+                "kind": "years",
+                "min": 6,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru",
+                  "Pune"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "leadership",
+                "name": "Team Leadership"
+              }
+            }
+          ],
+          "rationale": "Machine Learning unknown; Python unknown; Kubernetes unknown; Feature Store unknown; Streaming unknown; years met; city met; leadership unknown",
+          "uncertainty": [
+            "Machine Learning: no work history to check",
+            "Python: listed in skills but no job shows it",
+            "Kubernetes: no work history to check",
+            "Feature Store: no work history to check",
+            "Streaming: no work history to check",
+            "leadership: no work history to check",
+            "preference not evidenced: Airflow"
+          ],
+          "injection_flagged": false
+        }
+      ],
+      "excluded_failures": 91,
+      "excluded_examples": [
+        {
+          "id": "P142",
+          "failed": [
+            "Machine Learning: no evidence of the skill in work history",
+            "city: city does not match"
+          ]
+        },
+        {
+          "id": "P068",
+          "failed": [
+            "Machine Learning: no evidence of the skill in work history",
+            "city: city does not match"
+          ]
+        },
+        {
+          "id": "P064",
+          "failed": [
+            "city: city does not match"
+          ]
+        },
+        {
+          "id": "P290",
+          "failed": [
+            "Python: no evidence of the skill in work history",
+            "city: city does not match"
+          ]
+        },
+        {
+          "id": "P251",
+          "failed": [
+            "Streaming: no evidence of the skill in work history",
+            "city: city does not match"
+          ]
+        }
+      ],
+      "strategies_tried": [
+        "SEARCH",
+        "RELAX_FILTERS",
+        "REORDER",
+        "WIDEN"
+      ]
+    }
+  },
+  "events": [
+    {
+      "step": "failure_recovery",
+      "model_output": "malformed (not JSON), retried once, still invalid",
+      "recovery": "fell back to deterministic rules parser",
+      "parser_used": [
+        "parser=rules_fallback (LLMError: could not get valid JSON: no JSON object found)"
+      ]
+    },
+    {
+      "step": "save_before_approval",
+      "blocked": "shortlist must be approved by a human before saving"
+    },
+    {
+      "step": "human_approved",
+      "saved": {
+        "saved": true
+      }
+    }
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1796522045.637841,
+      "action": "understand_brief",
+      "input": {
+        "chars": 241
+      },
+      "output": {
+        "must_haves": 8,
+        "questions": 0
+      },
+      "decision": "parser=rules_fallback (LLMError: could not get valid JSON: no JSON object found)",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0010309219360351562
+    },
+    {
+      "seq": 2,
+      "ts": 1796522045.645416,
+      "action": "search",
+      "input": {
+        "terms": [
+          "Machine Learning",
+          "Python",
+          "Kubernetes",
+          "Feature Store",
+          "Streaming"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": 6,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 60,
+        "qualified": 1,
+        "provisional": 3
+      },
+      "decision": "initial search on all must-have skills with filters",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 3,
+      "ts": 1796522046.662069,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 429",
+          "gemini-3.7-flash: HTTP 429"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 4,
+      "ts": 1796522046.666543,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 178
+      },
+      "decision": null,
+      "tokens": 127,
+      "cost": 0.0,
+      "seconds": 1.0190062522888184
+    },
+    {
+      "seq": 5,
+      "ts": 1796522046.6767411,
+      "action": "relax_filters",
+      "input": {
+        "terms": [
+          "Machine Learning",
+          "Python",
+          "Kubernetes",
+          "Feature Store",
+          "Streaming"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 29,
+        "qualified": 1,
+        "provisional": 3
+      },
+      "decision": "too few qualified (1): retry search without city/years filters (verdicts still enforce them)",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 6,
+      "ts": 1796522048.189501,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 429",
+          "gemini-3.7-flash: HTTP 429"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 7,
+      "ts": 1796522048.191696,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 192
+      },
+      "decision": null,
+      "tokens": 121,
+      "cost": 0.0,
+      "seconds": 1.512721061706543
+    },
+    {
+      "seq": 8,
+      "ts": 1796522048.19584,
+      "action": "reorder",
+      "input": {
+        "terms": [
+          "Feature Store",
+          "Machine Learning",
+          "Streaming",
+          "Python",
+          "Kubernetes"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 0,
+        "qualified": 1,
+        "provisional": 3
+      },
+      "decision": "too few qualified (1): search by rarest must-have first",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 9,
+      "ts": 1796522049.833643,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 429",
+          "gemini-3.7-flash: HTTP 429"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 10,
+      "ts": 1796522049.835886,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 135
+      },
+      "decision": null,
+      "tokens": 97,
+      "cost": 0.0,
+      "seconds": 1.638597011566162
+    },
+    {
+      "seq": 11,
+      "ts": 1796522049.8394501,
+      "action": "widen",
+      "input": {
+        "terms": [
+          "Feature Store",
+          "Machine Learning",
+          "Streaming",
+          "Python",
+          "Kubernetes",
+          "Docker"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 6,
+        "qualified": 1,
+        "provisional": 3
+      },
+      "decision": "too few qualified (1): add adjacent skills as search terms to reach hidden candidates",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 12,
+      "ts": 1796522049.840215,
+      "action": "stop",
+      "input": {
+        "reason": "all strategies tried"
+      },
+      "output": null,
+      "decision": "all strategies tried",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 13,
+      "ts": 1796522049.847879,
+      "action": "run_complete",
+      "input": null,
+      "output": {
+        "qualified": 1,
+        "provisional": 3
+      },
+      "decision": "shortlist ready for human approval",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 4.2095630168914795
+    },
+    {
+      "seq": 14,
+      "ts": 1796522049.850755,
+      "action": "decide_shortlist",
+      "input": null,
+      "output": null,
+      "decision": "approved",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 15,
+      "ts": 1796522049.852669,
+      "action": "save_shortlist",
+      "input": null,
+      "output": null,
+      "decision": "saved_after_approval",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    }
+  ]
+}

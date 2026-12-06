@@ -26,7 +26,7 @@ One session row in SQLite holds JSON state: `brief_text`, `requirements` (must-h
 
 ## 3. What the LLM decides and what code decides
 
-| LLM (optional, bounded) | Code (always) |
+| LLM (optional, bounded, validated) | Code (always) |
 |---|---|
 | Parse a brief into structured requirements | Every met / not met / unknown verdict |
 | Suggest the next search strategy (validated, ignored if invalid) | Ranking, shortlist size, stopping rules |
@@ -54,7 +54,7 @@ Note: the first version scored recall 0.333 on unseen phrasings ({"precision": 0
 
 Scored against a **silver oracle** built from the generator's ground truth (`data/truth.json`), not against human labels. Human labels (`labels/`) are not filled yet, and `eval/run_eval.py` reports agreement with them automatically once they are (dev and held-out separately).
 
-Conditions: 20 runs per brief, offline, no network, no LLM calls, macOS-27.2-arm64-arm-64bit, python 3.9.6, single process, warm index. Medians are for a warm process (caches filled); first-run (cold) time is in `eval/results.json`. Model calls, tokens and cost are 0 for both systems here because the run is offline; I did **not** measure an LLM-judge baseline, so I make no claim about the 50% cost target. The measured efficiency gain is compute: see section 7.
+Conditions: 20 runs per brief, offline, no network, no LLM calls, macOS-27.2-arm64-arm-64bit, python 3.9.6, single process, warm index. Medians are for a warm process (caches filled); first-run (cold) time is in `eval/results.json`. Model calls, tokens and cost are 0 for both systems in this table because it is an offline run. I did **not** measure an LLM-judge baseline (the free tier allows about 20 calls a day per model, far too few to judge every candidate), so I make no claim about the 50% cost target. What can be said: this design needs 1-4 model calls per brief, while an LLM judge would need on the order of one call per candidate assessed (60+ per brief); that is arithmetic, not a measurement. The measured efficiency gain is compute: see section 7.
 
 | Brief | System | P@5 | Recall@5 | NDCG@5 | Unqualified in shortlist | Evidence acc. | Median ms | P95 ms |
 |---|---|---|---|---|---|---|---|---|
@@ -71,7 +71,32 @@ Conditions: 20 runs per brief, offline, no network, no LLM calls, macOS-27.2-arm
 
 Reading it: the improved system never puts an unqualified person in a shortlist; the baseline does on B1, B2 and B4 (on B4 it shortlists someone when nobody truly qualifies). Where both are perfect (B3, B5) the briefs are easy for keywords; the gain there is evidence accuracy (B3 0.896 vs 0.906, B5 0.917 vs 1.0). The baseline is faster in absolute terms (0.5 ms vs 1-11 ms); both are negligible next to an LLM call. All numbers use the same synthetic data the system was developed on, so treat them as optimistic until the held-out human labels are scored.
 
-## 6. One failure, explained
+## 5b. Real-model run (Gemini, free tier)
+
+Brief understanding was scored against the must-haves written in `labels/RUBRIC.md` (`eval/llm_parse_eval.py`, model `%s`). Cost is $0 because it is a free tier; no price was measured.
+
+| Brief | Rules parser (precision / recall) | LLM parser (precision / recall) | LLM latency | LLM tokens |
+|---|---|---|---|---|
+%s
+
+Totals: %d model calls, %d tokens, median %ss per brief (max %ss). The LLM wins on B3 (the rules parser adds "Machine Learning" as a must-have from the job title) and B5 (it reads "Go, Java, C# or Python" as one any-of group). It still misses that B5's container requirement could be Docker or Kubernetes. On clear briefs (B1, B2 after clarification, B4) both are equal, so the model is worth its latency only for complex or transferable-skills briefs.
+
+Full demo on the real model: `outputs/real_llm/` (13 calls, about 3,600 tokens, about 28 s of model time across all five briefs). With the strategy advisor on, the agent chose its own order of strategies (for example B3 tried relax, reorder, then widen; the offline policy uses relax, widen, reorder). This is genuine adaptation, and the code still validates every suggestion.
+
+**Free-tier reality:** Google's free tier allows about 20 requests per model per day, and I hit it. The client therefore fails over to backup models (`LLM_FALLBACK_MODELS`) on rate limit (429), overload (503) or retired model (404), and only counts successful calls toward the budget. The run above finished on a backup model after the main ones were exhausted. A paid or per-reviewer key avoids this.
+
+## 6. Failures, explained
+
+### Failure A (real model): valid answer rejected by my own validator
+
+
+
+**Error:** with the real model, B1 ended on the rules fallback after 2 model calls, 23.6 s and 1,559 tokens, even though the model's reply was correct.
+**Cause:** the model correctly returned a `product_company` preference (my own prompt asks for it), but my validator did not allow that kind, so it rejected the reply twice. I had written the change with a string replace that silently did not match, and the stubbed tests never used that kind.
+**Fix:** allow the kind and add a test using the real reply shape.
+**Measured impact on B1:** 2 calls, 23.6 s, 1,559 tokens, rules fallback -> 1 call, 5.9 s, 643 tokens, LLM parse used.
+
+### Failure B (offline): a qualified candidate missed
 
 **Error:** on B1 the agent returned 4 qualified candidates; the oracle had 6. Two people with clearly strong profiles (P055, P091) were rated `unknown` for "distributed systems".
 **Cause:** their evidence was "Led design of a horizontally scalable service across regions". That sentence never uses the phrase "distributed systems", and skill detection was a lexical alias match, so the sentence was never linked to the skill.
@@ -100,7 +125,7 @@ Recruiter feedback (`exclude` a person, `prefer` a signal) changes **session rul
 - Data is synthetic and template-generated, so language is far cleaner and more uniform than real resumes; high scores here do not predict real-world accuracy. The classifier was trained on hand-written templates that resemble the generator's style.
 - The oracle shares assumptions with the system (same vocabulary, same recency rule); human labels will be the real test.
 - The "product company" preference is a name heuristic (company names containing services/consulting/outsourcing/solutions), which real data would break.
-- The LLM path was tested with a stubbed model only (valid, malformed and wrong-schema replies), not against a real model, because no API key was available.
+- The real-model path was exercised on one provider (Gemini free tier) and one run per brief, with a small number of calls. Latency (6-15 s per call) and quality will differ on other models.
 - BM25 plus aliases only; there is no embedding retrieval, so synonyms outside the vocabulary are missed.
 
 ## 11. Design for 10M profiles and 1,000 concurrent users

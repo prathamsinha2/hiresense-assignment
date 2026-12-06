@@ -42,8 +42,8 @@ class Service:
         if not self.s.llm_enabled:
             return None
 
-        def tracer(action, inp, out, tokens=0, cost=0.0, seconds=0.0):
-            self.store.trace(sid, action, inp, out, tokens=tokens, cost=cost, seconds=seconds)
+        def tracer(action, inp, out, tokens=0, cost=0.0, seconds=0.0, decision=None):
+            self.store.trace(sid, action, inp, out, decision=decision, tokens=tokens, cost=cost, seconds=seconds)
         return LLM(self.s, cache=self.store, tracer=tracer)
 
     def _idem(self, key, fn):
@@ -70,11 +70,14 @@ class Service:
         t0 = time.time()
         req, how = parse_brief(st["brief_text"], self._llm(sid))
         st["requirements"] = req
-        st["status"] = "needs_clarification" if req["questions"] else "ready"
+        # Questions are always shown, but only block the run when nothing checkable was understood.
+        has_skill = any(m["kind"] == "skill" for m in req["must_haves"])
+        st["status"] = "ready" if has_skill else "needs_clarification"
         self.store.set_state(sid, st)
         self.store.trace(sid, "understand_brief", {"chars": len(st["brief_text"])},
                          {"must_haves": len(req["must_haves"]), "questions": len(req["questions"])},
-                         decision="parser=" + how, seconds=time.time() - t0)
+                         decision="parser=" + how + (" (%s)" % req["fallback_reason"] if req.get("fallback_reason") else ""),
+                         seconds=time.time() - t0)
 
     def view(self, sid):
         st = self._state(sid)
@@ -185,7 +188,9 @@ class Service:
             if st["pending_changes"]:
                 raise ValueError("resolve pending must-have changes first")
             t0 = time.time()
-            agent = Agent(self.index, max_steps=self.s.max_steps)
+            llm = self._llm(sid)
+            advisor = self._make_advisor(llm) if llm else None
+            agent = Agent(self.index, advisor=advisor, max_steps=self.s.max_steps)
 
             def emit(action, inp, out, decision=None):
                 self.store.trace(sid, action, inp, out, decision=decision)
@@ -202,6 +207,26 @@ class Service:
                                      "strategies_tried": res["strategies_tried"]})
             return self.view(sid)
         return self._idem(idempotency_key, go)
+
+    @staticmethod
+    def _make_advisor(llm):
+        """LLM picks the next search strategy from the allowed set. It sees only counts
+        and action names, never profile text, so profile content cannot steer it."""
+        info = {"RELAX_FILTERS": "retry without city/years search filters",
+                "WIDEN": "add adjacent skills as search terms",
+                "REORDER": "search by the rarest must-have skill first"}
+
+        def validate(o):
+            if not isinstance(o.get("action"), str):
+                raise ValueError("action must be a string")
+
+        def advise(remaining, ctx):
+            prompt = ("A recruiting search found %d qualified candidates so far (target 5). Strategies already tried: %s. "
+                      "Choose ONE next strategy from: %s. Reply JSON only: {\"action\": \"<name>\", \"why\": \"<short>\"}."
+                      % (ctx["qualified"], ", ".join(ctx["tried"]),
+                         "; ".join("%s (%s)" % (r, info[r]) for r in remaining)))
+            return llm.json_chat([{"role": "user", "content": prompt}], validate, purpose="advise_strategy")["action"]
+        return advise
 
     def feedback(self, sid, items):
         """Simulated recruiter feedback. Re-ranks from the same candidates by

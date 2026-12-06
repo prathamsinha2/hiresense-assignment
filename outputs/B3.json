@@ -570,7 +570,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796442382.80269,
+      "ts": 1796521708.1035478,
       "action": "understand_brief",
       "input": {
         "chars": 241
@@ -582,11 +582,11 @@
       "decision": "parser=rules_fallback",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0008649826049804688
+      "seconds": 0.0010142326354980469
     },
     {
       "seq": 2,
-      "ts": 1796442382.809636,
+      "ts": 1796521708.1110988,
       "action": "search",
       "input": {
         "terms": [
@@ -615,7 +615,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796442382.812334,
+      "ts": 1796521708.267467,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -644,7 +644,7 @@
     },
     {
       "seq": 4,
-      "ts": 1796442382.813386,
+      "ts": 1796521708.576542,
       "action": "widen",
       "input": {
         "terms": [
@@ -674,7 +674,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796442382.814879,
+      "ts": 1796521708.74574,
       "action": "reorder",
       "input": {
         "terms": [
@@ -703,7 +703,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796442382.815092,
+      "ts": 1796521708.748374,
       "action": "stop",
       "input": {
         "reason": "all strategies tried"
@@ -716,7 +716,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796442382.818183,
+      "ts": 1796521708.759276,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -726,11 +726,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.015201091766357422
+      "seconds": 0.6552639007568359
     },
     {
       "seq": 8,
-      "ts": 1796442382.8196301,
+      "ts": 1796521708.7626722,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -741,7 +741,7 @@
     },
     {
       "seq": 9,
-      "ts": 1796442382.820723,
+      "ts": 1796521708.7651358,
       "action": "save_shortlist",
       "input": null,
       "output": null,

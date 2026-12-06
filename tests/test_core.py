@@ -127,6 +127,49 @@ class TestLLM(unittest.TestCase):
             LLM(s).chat([{"role": "user", "content": "hi"}])
 
 
+class TestFailover(unittest.TestCase):
+    def _llm(self, behaviour):
+        import io
+        import urllib.error
+        import urllib.request
+        s = Settings()
+        s.api_key, s.model, s.fallback_models = "x", "main", ["backup"]
+        seen = []
+
+        def fake(req, timeout=0):
+            model = json.loads(req.data)["model"]
+            seen.append(model)
+            code = behaviour.get(model)
+            if code:
+                raise urllib.error.HTTPError("u", code, "err", {}, io.BytesIO(b"{}"))
+            return io.BytesIO(json.dumps({"choices": [{"message": {"content": "hi"}}],
+                                          "usage": {"prompt_tokens": 3, "completion_tokens": 1}}).encode())
+        self._orig = urllib.request.urlopen
+        urllib.request.urlopen = fake
+        self.addCleanup(setattr, urllib.request, "urlopen", self._orig)
+        self.events = []
+        return LLM(s, tracer=lambda *a, **k: self.events.append(a[0])), seen
+
+    def test_rate_limited_main_model_fails_over(self):
+        llm, seen = self._llm({"main": 429})
+        self.assertEqual(llm.chat([{"role": "user", "content": "x"}]), "hi")
+        self.assertEqual(seen, ["main", "backup"])
+        self.assertEqual(llm.calls, 1)  # only the successful call counts toward the budget
+        self.assertIn("llm_failover", self.events)
+
+    def test_all_models_down_raises_clear_error(self):
+        llm, _ = self._llm({"main": 429, "backup": 503})
+        with self.assertRaises(LLMError) as cm:
+            llm.chat([{"role": "user", "content": "x"}])
+        self.assertIn("all models unavailable", str(cm.exception))
+
+    def test_auth_error_does_not_fail_over(self):
+        llm, seen = self._llm({"main": 401})
+        with self.assertRaises(LLMError):
+            llm.chat([{"role": "user", "content": "x"}])
+        self.assertEqual(seen, ["main"])
+
+
 class TestService(unittest.TestCase):
     def test_start_clear_brief_is_ready(self):
         sv = make_service()
@@ -198,6 +241,31 @@ class TestService(unittest.TestCase):
         sv = make_service()
         pid = next(iter(sv.index.flagged))
         self.assertTrue(sv.read_profile(pid)["_injection_flagged"])
+
+
+
+class TestFailoverThroughService(unittest.TestCase):
+    def test_failover_is_traced_and_parsing_still_uses_llm(self):
+        import io
+        import urllib.error
+        import urllib.request
+        reply = json.dumps({"must_haves": [{"kind": "skill", "name": "Java"}], "preferences": [],
+                            "inferred": [], "unknowns": [], "questions": []})
+
+        def fake(req, timeout=0):
+            if json.loads(req.data)["model"] == "main":
+                raise urllib.error.HTTPError("u", 429, "quota", {}, io.BytesIO(b"{}"))
+            return io.BytesIO(json.dumps({"choices": [{"message": {"content": reply}}], "usage": {}}).encode())
+        orig = urllib.request.urlopen
+        urllib.request.urlopen = fake
+        try:
+            sv = make_service()
+            sv.s.api_key, sv.s.model, sv.s.fallback_models = "x", "main", ["backup"]
+            out = sv.start(B1)
+        finally:
+            urllib.request.urlopen = orig
+        self.assertEqual(out["requirements"]["source"], "llm")
+        self.assertIn("llm_failover", [t["action"] for t in sv.traces(out["session_id"])])
 
 
 if __name__ == "__main__":

@@ -341,7 +341,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796442382.998465,
+      "ts": 1796521708.9591198,
       "action": "understand_brief",
       "input": {
         "chars": 138
@@ -353,11 +353,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0006921291351318359
+      "seconds": 0.0006918907165527344
     },
     {
       "seq": 2,
-      "ts": 1796442383.0010061,
+      "ts": 1796521708.961726,
       "action": "search",
       "input": {
         "terms": [
@@ -384,7 +384,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796442383.0068219,
+      "ts": 1796521708.9675908,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -411,7 +411,7 @@
     },
     {
       "seq": 4,
-      "ts": 1796442383.0098848,
+      "ts": 1796521708.9706619,
       "action": "widen",
       "input": {
         "terms": [
@@ -441,7 +441,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796442383.01104,
+      "ts": 1796521708.9717581,
       "action": "reorder",
       "input": {
         "terms": [
@@ -468,7 +468,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796442383.011252,
+      "ts": 1796521708.971998,
       "action": "stop",
       "input": {
         "reason": "all strategies tried"
@@ -481,7 +481,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796442383.012953,
+      "ts": 1796521708.973726,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -491,11 +491,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.014075994491577148
+      "seconds": 0.01421499252319336
     },
     {
       "seq": 8,
-      "ts": 1796442383.0385752,
+      "ts": 1796521708.999299,
       "action": "compare_scenarios",
       "input": [
         "A_strict",

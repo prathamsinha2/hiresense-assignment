@@ -1160,7 +1160,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796442383.214704,
+      "ts": 1796521709.182164,
       "action": "understand_brief",
       "input": {
         "chars": 207
@@ -1172,11 +1172,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0007059574127197266
+      "seconds": 0.0007023811340332031
     },
     {
       "seq": 2,
-      "ts": 1796442383.2193651,
+      "ts": 1796521709.187074,
       "action": "search",
       "input": {
         "terms": [
@@ -1204,7 +1204,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796442383.2195919,
+      "ts": 1796521709.187335,
       "action": "stop",
       "input": {
         "reason": "enough qualified candidates (22)"
@@ -1217,7 +1217,7 @@
     },
     {
       "seq": 4,
-      "ts": 1796442383.222749,
+      "ts": 1796521709.1906402,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -1227,11 +1227,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.007786989212036133
+      "seconds": 0.008196830749511719
     },
     {
       "seq": 5,
-      "ts": 1796442383.2246962,
+      "ts": 1796521709.1927419,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -1242,7 +1242,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796442383.226175,
+      "ts": 1796521709.194527,
       "action": "save_shortlist",
       "input": null,
       "output": null,

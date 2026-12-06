@@ -185,12 +185,42 @@ class TestLLMPath(unittest.TestCase):
         self.assertEqual(out["requirements"]["source"], "llm")
         self.assertEqual(out["requirements"]["must_haves"][0]["name"], "Kubernetes")  # alias normalised
 
+    def test_loose_model_shape_is_normalised(self):
+        # shape taken from a real Gemini reply to brief B5
+        reply = json.dumps({"must_haves": [
+            {"kind": "years", "min": 4, "max": None}, {"kind": "city", "name": "Bengaluru"},
+            {"kind": "skill", "names": ["Go", "Java", "C#", "Python"]},
+            {"kind": "skill", "name": "Production Containers"}],
+            "preferences": [{"kind": "skill", "name": "Kubernetes"}],
+            "inferred": [], "unknowns": [], "questions": ["Hybrid or on-site?"]})
+        out = self._svc(reply).start(BRIEFS[4]["text"])
+        musts = out["requirements"]["must_haves"]
+        self.assertIn({"kind": "city", "names": ["Bengaluru"]}, musts)
+        self.assertIn({"kind": "skill", "any_of": ["Go", "Java", "C#", "Python"]}, musts)
+        self.assertIn({"kind": "skill", "name": "Docker"}, musts)  # "containers" maps to a verifiable skill
+        self.assertEqual(out["status"], "ready")  # optional questions do not block a clear brief
+
+    def test_product_company_preference_is_accepted(self):
+        # real Gemini reply to B1 was rejected by an over-strict validator before this fix
+        reply = json.dumps({"must_haves": [{"kind": "skill", "name": "Java"}],
+                            "preferences": [{"kind": "product_company"}],
+                            "inferred": [], "unknowns": [], "questions": []})
+        self.assertEqual(self._svc(reply).start(BRIEFS[0]["text"])["requirements"]["source"], "llm")
+
+    def test_unverifiable_skill_is_not_a_must_have(self):
+        reply = json.dumps({"must_haves": [{"kind": "skill", "name": "Synergy Mindset"}], "preferences": [],
+                            "inferred": [], "unknowns": [], "questions": []})
+        out = self._svc(reply).start("anything")
+        self.assertEqual(out["requirements"]["must_haves"], [])
+        self.assertEqual(out["status"], "needs_clarification")
+        self.assertTrue(any("Synergy" in u for u in out["requirements"]["unknowns"]))
+
     def test_malformed_llm_output_falls_back_to_rules(self):
         sv = self._svc("not json at all")
         out = sv.start(BRIEFS[0]["text"])
         self.assertEqual(out["requirements"]["source"], "rules")
         self.assertEqual(out["status"], "ready")
-        self.assertEqual(sv.traces(out["session_id"])[0]["decision"], "parser=rules_fallback")
+        self.assertTrue(sv.traces(out["session_id"])[0]["decision"].startswith("parser=rules_fallback ("))
 
     def test_wrong_schema_falls_back(self):
         out = self._svc(json.dumps({"must_haves": "Java"})).start(BRIEFS[0]["text"])

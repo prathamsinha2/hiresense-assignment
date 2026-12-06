@@ -1,0 +1,1181 @@
+{
+  "brief": {
+    "id": "B5",
+    "kind": "transferable-skills",
+    "text": "Platform engineer for a Go and Kubernetes stack in Bengaluru, 4+ years. No Go experience needed if the person has built comparable backend services in Java, C# or Python and has run containers in production."
+  },
+  "final": {
+    "status": "saved",
+    "requirements": {
+      "must_haves": [
+        {
+          "kind": "years",
+          "min": 4,
+          "max": null
+        },
+        {
+          "kind": "city",
+          "names": [
+            "Bengaluru"
+          ]
+        },
+        {
+          "kind": "skill",
+          "name": "Kubernetes"
+        },
+        {
+          "kind": "skill",
+          "any_of": [
+            "Go",
+            "Java",
+            "C#",
+            "Python"
+          ]
+        }
+      ],
+      "preferences": [
+        {
+          "kind": "skill",
+          "name": "Go"
+        }
+      ],
+      "inferred": [
+        "Experience running containerized workloads in production",
+        "Backend service development experience"
+      ],
+      "unknowns": [
+        "Company name and industry",
+        "Compensation and benefits",
+        "Remote or hybrid work policy",
+        "Specific cloud provider (AWS, GCP, Azure)"
+      ],
+      "questions": [
+        "Is there a preferred cloud platform (AWS, GCP, Azure) for the Kubernetes infrastructure?",
+        "What is the remote work policy (onsite in Bengaluru, hybrid, or remote)?"
+      ],
+      "source": "llm"
+    },
+    "pending_changes": {},
+    "shortlist": {
+      "ranked": [
+        {
+          "id": "P265",
+          "name": "Rahul Rao",
+          "title": "SRE",
+          "score": 1.9003,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 13,
+                "from_jobs": 13.0
+              },
+              "reason": "13.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Managed Kubernetes deployments and Helm charts",
+                "job_index": 1,
+                "company": "Metaline Solutions"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Go services for internal platform tooling",
+                "job_index": 1,
+                "company": "Metaline Solutions"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [],
+          "injection_flagged": false
+        },
+        {
+          "id": "P279",
+          "name": "Vivaan Rao",
+          "title": "Platform Engineer",
+          "score": 1.8775,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 11,
+                "from_jobs": 11.0
+              },
+              "reason": "11.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Go services for internal platform tooling",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [],
+          "injection_flagged": false
+        },
+        {
+          "id": "P115",
+          "name": "Aditya Menon",
+          "title": "Platform Engineer",
+          "score": 1.838,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 4,
+                "from_jobs": 4.0
+              },
+              "reason": "4.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Managed Kubernetes deployments and Helm charts",
+                "job_index": 0,
+                "company": "Quanta Pay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Wrote high-throughput Go services with gRPC",
+                "job_index": 0,
+                "company": "Quanta Pay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [],
+          "injection_flagged": false
+        },
+        {
+          "id": "P270",
+          "name": "Aarav Patel",
+          "title": "Senior Platform Engineer",
+          "score": 1.838,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 8,
+                "from_jobs": 8.0
+              },
+              "reason": "8.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Managed Kubernetes deployments and Helm charts.",
+                "job_index": 0,
+                "company": "Metaline Solutions"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Wrote high-throughput Go services with gRPC",
+                "job_index": 0,
+                "company": "Metaline Solutions"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [],
+          "injection_flagged": false
+        },
+        {
+          "id": "P159",
+          "name": "Amit Patel",
+          "title": "SRE",
+          "score": 1.8151,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 11,
+                "from_jobs": 11.0
+              },
+              "reason": "11.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
+                "job_index": 1,
+                "company": "Kiraya Tech"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Wrote high-throughput Go services with gRPC",
+                "job_index": 1,
+                "company": "Kiraya Tech"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [],
+          "injection_flagged": false
+        }
+      ],
+      "provisional": [
+        {
+          "id": "P218",
+          "name": "Amit Nair",
+          "title": "Platform Engineer",
+          "score": 1.9706,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 7,
+                "from_jobs": 7.0
+              },
+              "reason": "7.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
+                "job_index": 0,
+                "company": "Kiraya Tech"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Go services for internal platform tooling",
+                "job_index": 1,
+                "company": "Corelogic Consulting"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes unknown; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [
+            "Kubernetes: last hands-on use is older than 5 years"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P167",
+          "name": "Riya Joshi",
+          "title": "Platform Engineer",
+          "score": 1.8775,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": null,
+                "from_jobs": 5.0
+              },
+              "reason": "5.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "city missing",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
+                "job_index": 0,
+                "company": "Brightcart"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Go services for internal platform tooling",
+                "job_index": 0,
+                "company": "Brightcart"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city unknown; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [
+            "city: city missing"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P299",
+          "name": "Kabir Menon",
+          "title": "Senior Platform Engineer",
+          "score": 0.7843,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 9,
+                "from_jobs": 9.0
+              },
+              "reason": "9.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
+                "job_index": 2,
+                "company": "TechNova Outsourcing"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python unknown",
+          "uncertainty": [
+            "Go/Java/C#/Python: listed in skills but no job shows it",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P300",
+          "name": "Arjun Menon",
+          "title": "SRE",
+          "score": 0.83,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "declared": 10,
+                "from_jobs": 3.0
+              },
+              "reason": "declared years contradict job dates",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Managed Kubernetes deployments and Helm charts.",
+                "job_index": 0,
+                "company": "Ledgerly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years unknown; city met; Kubernetes met; Go/Java/C#/Python unknown",
+          "uncertainty": [
+            "years: declared years contradict job dates",
+            "Go/Java/C#/Python: listed in skills but no job shows it",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P004",
+          "name": "Sneha Reddy",
+          "title": "Data Engineer",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": null
+              },
+              "reason": "6 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes unknown; Go/Java/C#/Python unknown",
+          "uncertainty": [
+            "Kubernetes: no work history to check",
+            "Go/Java/C#/Python: no work history to check",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P044",
+          "name": "Meera Menon",
+          "title": "SRE",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 16,
+                "from_jobs": null
+              },
+              "reason": "16 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes unknown; Go/Java/C#/Python unknown",
+          "uncertainty": [
+            "Kubernetes: no work history to check",
+            "Go/Java/C#/Python: listed in skills but no job shows it",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P117",
+          "name": "Saanvi Menon",
+          "title": "Software Engineer",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes unknown; Go/Java/C#/Python unknown",
+          "uncertainty": [
+            "Kubernetes: listed in skills but no job shows it",
+            "Go/Java/C#/Python: listed in skills but no job shows it",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P266",
+          "name": "Rohan Iyer",
+          "title": "Backend Engineer",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes unknown; Go/Java/C#/Python unknown",
+          "uncertainty": [
+            "Kubernetes: listed in skills but no job shows it",
+            "Go/Java/C#/Python: listed in skills but no job shows it",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P281",
+          "name": "Meera Bose",
+          "title": "Lead Engineer",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 16,
+                "from_jobs": null
+              },
+              "reason": "16 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes unknown; Go/Java/C#/Python unknown",
+          "uncertainty": [
+            "Kubernetes: no work history to check",
+            "Go/Java/C#/Python: no work history to check",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        }
+      ],
+      "excluded_failures": 37,
+      "excluded_examples": [
+        {
+          "id": "P252",
+          "failed": [
+            "Kubernetes: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P047",
+          "failed": [
+            "Kubernetes: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P023",
+          "failed": [
+            "Kubernetes: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P146",
+          "failed": [
+            "Kubernetes: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P246",
+          "failed": [
+            "Kubernetes: no evidence of the skill in work history"
+          ]
+        }
+      ],
+      "strategies_tried": [
+        "SEARCH"
+      ]
+    }
+  },
+  "events": [
+    {
+      "step": "interpretation",
+      "note": "'Go' is a preference, one of Java/Python/C# satisfies the language must-have, 'stack' skills are preferences"
+    },
+    {
+      "step": "save_before_approval",
+      "blocked": "shortlist must be approved by a human before saving"
+    },
+    {
+      "step": "human_approved",
+      "saved": {
+        "saved": true
+      }
+    }
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1796522058.6594481,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 429",
+          "gemini-3.7-flash: HTTP 429"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 2,
+      "ts": 1796522058.662734,
+      "action": "llm_call",
+      "input": {
+        "purpose": "parse_brief",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 936
+      },
+      "decision": null,
+      "tokens": 591,
+      "cost": 0.0,
+      "seconds": 1.9186649322509766
+    },
+    {
+      "seq": 3,
+      "ts": 1796522058.664725,
+      "action": "understand_brief",
+      "input": {
+        "chars": 207
+      },
+      "output": {
+        "must_haves": 4,
+        "questions": 2
+      },
+      "decision": "parser=llm",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 1.9221601486206055
+    },
+    {
+      "seq": 4,
+      "ts": 1796522058.677902,
+      "action": "search",
+      "input": {
+        "terms": [
+          "Kubernetes",
+          "Go",
+          "Java",
+          "C#",
+          "Python"
+        ],
+        "filters": {
+          "city": "Bengaluru",
+          "min_years": 4,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 60,
+        "qualified": 14,
+        "provisional": 9
+      },
+      "decision": "initial search on all must-have skills with filters",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 5,
+      "ts": 1796522058.678976,
+      "action": "stop",
+      "input": {
+        "reason": "enough qualified candidates (14)"
+      },
+      "output": null,
+      "decision": "enough qualified candidates (14)",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 6,
+      "ts": 1796522058.683821,
+      "action": "run_complete",
+      "input": null,
+      "output": {
+        "qualified": 14,
+        "provisional": 9
+      },
+      "decision": "shortlist ready for human approval",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.018151044845581055
+    },
+    {
+      "seq": 7,
+      "ts": 1796522058.6874769,
+      "action": "decide_shortlist",
+      "input": null,
+      "output": null,
+      "decision": "approved",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 8,
+      "ts": 1796522058.690021,
+      "action": "save_shortlist",
+      "input": null,
+      "output": null,
+      "decision": "saved_after_approval",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    }
+  ]
+}

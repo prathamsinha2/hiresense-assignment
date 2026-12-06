@@ -45,18 +45,24 @@ class LLM:
                 return hit
         if self.calls >= self.s.max_llm_calls or self.tokens >= self.s.max_tokens:
             raise BudgetExceeded("LLM budget exhausted (%d calls, %d tokens)" % (self.calls, self.tokens))
-        body = json.dumps({"model": self.s.model, "messages": messages,
-                           "temperature": temperature}).encode()
-        req = urllib.request.Request(
-            self.s.base_url.rstrip("/") + "/chat/completions", data=body,
-            headers={"Content-Type": "application/json",
-                     "Authorization": "Bearer " + self.s.api_key})
         t0 = time.time()
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                data = json.load(r)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
-            raise LLMError("LLM request failed: %s" % e)
+        data, used, failures = None, None, []
+        for model in [self.s.model] + list(self.s.fallback_models):
+            try:
+                data = self._post(model, messages, temperature)
+                used = model
+                break
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 503, 404):  # quota, overload, retired: try the next model
+                    failures.append("%s: HTTP %d" % (model, e.code))
+                    continue
+                raise LLMError("LLM request failed: HTTP %d" % e.code)
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+                raise LLMError("LLM request failed: %s" % e)
+        if data is None:
+            raise LLMError("all models unavailable (%s)" % "; ".join(failures))
+        if failures and self.tracer:
+            self.tracer("llm_failover", {"failed": failures}, {"used": used}, decision="switched model")
         dt = time.time() - t0
         try:
             text = data["choices"][0]["message"]["content"]
@@ -72,6 +78,14 @@ class LLM:
             self.cache.cache_set(key, text)
         self._trace(purpose, messages, text, tin, tout, cost, dt, cached=False)
         return text
+
+    def _post(self, model, messages, temperature):
+        body = json.dumps({"model": model, "messages": messages, "temperature": temperature}).encode()
+        req = urllib.request.Request(
+            self.s.base_url.rstrip("/") + "/chat/completions", data=body,
+            headers={"Content-Type": "application/json", "Authorization": "Bearer " + self.s.api_key})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
 
     def json_chat(self, messages, validate, purpose="json", retries=1):
         """Ask for JSON; on malformed or invalid output retry once with the error."""
