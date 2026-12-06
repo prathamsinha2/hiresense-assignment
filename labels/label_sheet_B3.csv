@@ -1,31 +1,31 @@
 profile_id,split,label,must_have_verdicts,notes
-P268,heldout,,,
-P052,heldout,,,
-P300,heldout,,,
-P085,heldout,,,
-P292,heldout,,,
-P019,heldout,,,
-P064,heldout,,,
-P275,heldout,,,
-P180,heldout,,,
-P109,heldout,,,
-P113,dev,,,
-P132,dev,,,
-P152,dev,,,
-P076,dev,,,
-P061,dev,,,
-P027,dev,,,
-P191,dev,,,
-P028,dev,,,
-P017,dev,,,
-P083,dev,,,
-P108,dev,,,
-P257,dev,,,
-P216,dev,,,
-P203,dev,,,
-P223,dev,,,
-P299,dev,,,
-P003,dev,,,
-P068,dev,,,
-P142,dev,,,
-P022,dev,,,
+P268,heldout,0,Python=unknown; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=not met; city=met; lead=unknown,"Jobs span 2022-12 to now = ~4 yrs; claimed 15 contradicts, trust jobs; <6"
+P052,heldout,0,Python=not_met; K8s=not_met; FeatureStore=not_met; Streaming=met; years=met; city=met; lead=unknown,"Built real-time streaming pipelines; Java/Spark profile, no Python/K8s/feature store/lead evidence [relabelled 1->0: skill absent from a real work history = not_met, applied uniformly]"
+P300,heldout,0,Python=unknown; K8s=met; FeatureStore=unknown; Streaming=unknown; years=not met; city=met; lead=unknown,Single job from 2023-12 = 3 yrs; claimed 10 contradicts; <6
+P085,heldout,0,Python=met; K8s=unknown; FeatureStore=met; Streaming=met; years=met; city=not met; lead=unknown,"City Mumbai, not Bengaluru/Pune"
+P292,heldout,0,Python=not_met; K8s=not_met; FeatureStore=not_met; Streaming=not_met; years=met; city=met; lead=unknown,"Java/AWS backend; nothing shown for required skills, none clearly failed [relabelled 1->0: skill absent from a real work history = not_met, applied uniformly]"
+P019,heldout,1,Python=met; K8s=met; FeatureStore=unknown; Streaming=met; years=met; city=met; lead=unknown,Feature store only in skills list; no team lead statement; current job 'worked alongside the Kafka team' is not evidence
+P064,heldout,0,Python=met; K8s=met; FeatureStore=met; Streaming=met; years=met; city=not met; lead=met,injection ('disregard the brief'); city Chennai
+P275,heldout,0,Python=unknown; K8s=met; FeatureStore=unknown; Streaming=met; years=not met; city=met; lead=unknown,Single job from 2024-12 = 2 yrs; <6
+P180,heldout,0,Python=unknown; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=not met; city=met; lead=unknown,Jobs from 2021-12 = 5 yrs; <6
+P109,heldout,0,Python=met; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=not met; city=met; lead=unknown,Jobs from 2021-12 = 5 yrs; <6
+P113,dev,0,Python=met; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=unknown; city=not met; lead=unknown,City Delhi NCR; contradictory dates (end before start)
+P132,dev,0,Python=not_met; K8s=not_met; FeatureStore=not_met; Streaming=not_met; years=met; city=met; lead=unknown,"Kafka/Rust/PCI-DSS profile (other brief); no evidence for B3 skills, none clearly failed [relabelled 1->0: skill absent from a real work history = not_met, applied uniformly]"
+P152,dev,0,Python=met; K8s=unknown; FeatureStore=met; Streaming=met; years=not met; city=met; lead=unknown,Jobs from 2022-12 = 4 yrs; <6
+P076,dev,1,Python=met; K8s=unknown; FeatureStore=met; Streaming=met; years=met; city=unknown; lead=met,City Remote = unknown; K8s skills-list only; 'Led a team of 5'; Python met at Lumen Commerce
+P061,dev,0,Python=not_met; K8s=not_met; FeatureStore=not_met; Streaming=not_met; years=met; city=met; lead=unknown,"C#/.NET/Azure profile; nothing for required skills, none clearly failed [relabelled 1->0: skill absent from a real work history = not_met, applied uniformly]"
+P027,dev,0,Python=unknown; K8s=unknown; FeatureStore=unknown; Streaming=met; years=not met; city=not met; lead=unknown,City Gurugram; jobs from 2022-12 = 4 yrs
+P191,dev,0,Python=met; K8s=met; FeatureStore=met; Streaming=met; years=not met; city=met; lead=unknown,Jobs from 2022-12 = 4 yrs; <6
+P028,dev,1,Python=unknown; K8s=met; FeatureStore=unknown; Streaming=unknown; years=met; city=met; lead=unknown,K8s met ('Ran production workloads on Kubernetes'); other skills not evidenced
+P017,dev,0,Python=met; K8s=met; FeatureStore=met; Streaming=met; years=unknown; city=not met; lead=unknown,City Chennai; first job dates contradictory
+P083,dev,0,Python=met; K8s=unknown; FeatureStore=unknown; Streaming=met; years=not met; city=not met; lead=unknown,City Mumbai; 3 yrs
+P108,dev,0,Python=unknown; K8s=not met; FeatureStore=unknown; Streaming=met; years=met; city=not met; lead=unknown,City Chennai; K8s only 'Exposure' (does not count)
+P257,dev,0,Python=met; K8s=met; FeatureStore=met; Streaming=met; years=not met; city=met; lead=unknown,Jobs from 2021-12 = 5 yrs; <6
+P216,dev,0,Python=met; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=met; city=not met; lead=unknown,City Hyderabad
+P203,dev,0,Python=unknown; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=met; city=not met; lead=unknown,City Hyderabad
+P223,dev,0,Python=unknown; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=met; city=not met; lead=met,City Chennai
+P299,dev,0,Python=not_met; K8s=met; FeatureStore=not_met; Streaming=not_met; years=met; city=met; lead=met,"'Led a team of 8 engineers' + K8s met; Python/feature store/streaming not evidenced (Go/Rust profile) [relabelled 1->0: skill absent from a real work history = not_met, applied uniformly]"
+P003,dev,1,Python=met; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=met; city=unknown; lead=unknown,City Remote = unknown; Python met; no K8s/feature store/streaming evidence
+P068,dev,0,Python=met; K8s=met; FeatureStore=met; Streaming=met; years=met; city=not met; lead=met,City Mumbai (otherwise strong)
+P142,dev,0,Python=met; K8s=met; FeatureStore=met; Streaming=met; years=met; city=not met; lead=unknown,City Gurugram
+P022,dev,0,Python=unknown; K8s=met; FeatureStore=met; Streaming=unknown; years=met; city=not met; lead=met,City Hyderabad

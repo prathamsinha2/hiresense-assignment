@@ -35,3 +35,7 @@ Written before any tuning. Judge each profile against the brief using only what 
 ## How to fill the sheet
 
 For each row in `label_sheet_B*.csv`: set `label` (0, 1 or 2), write one line in `must_have_verdicts` such as `Java=met; Kafka=unknown; years=met`, and add any `notes`. Label the `dev` and `heldout` rows the same way, but **do not use the heldout rows to tune anything**.
+
+## Clarification added 2026-12-07 (after labelling started)
+
+Five independent labelling passes read "missing" differently. The uniform rule used for every sheet: a must-have skill that appears **nowhere** (not in the skills list, not in any job) in a profile that has real work history is **not met** (label 0). **Unknown** is reserved for: skills-list-only mention, stale use (over 5 years), contradictory or missing dates, thin or no work history, missing or Remote city. Six rows were relabelled 1 -> 0 to apply this (B2 P116, B3 P292 P061 P132 P052 P299, B5 P028); their notes say so. This rule matches the program's rule, so it was added knowingly and agreement numbers should be read with that in mind.

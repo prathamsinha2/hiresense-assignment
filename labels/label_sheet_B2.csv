@@ -1,31 +1,31 @@
 profile_id,split,label,must_have_verdicts,notes
-P040,heldout,,,
-P076,heldout,,,
-P222,heldout,,,
-P023,heldout,,,
-P005,heldout,,,
-P136,heldout,,,
-P138,heldout,,,
-P250,heldout,,,
-P258,heldout,,,
-P259,heldout,,,
-P172,dev,,,
-P047,dev,,,
-P210,dev,,,
-P004,dev,,,
-P265,dev,,,
-P173,dev,,,
-P021,dev,,,
-P179,dev,,,
-P110,dev,,,
-P003,dev,,,
-P108,dev,,,
-P219,dev,,,
-P216,dev,,,
-P013,dev,,,
-P165,dev,,,
-P112,dev,,,
-P118,dev,,,
-P292,dev,,,
-P085,dev,,,
-P116,dev,,,
+P040,heldout,0,SQL=unknown; Python=met; years=met; city=not_met; role=met,"Hyderabad, not Bengaluru"
+P076,heldout,0,SQL=unknown; Python=met; years=met; city=unknown; role=not_met,"ML engineer, Remote; not data engineering role"
+P222,heldout,0,SQL=unknown; Python=unknown; years=met; city=met; role=not_met,"ML engineer; current job only ""alongside the Kafka team"""
+P023,heldout,0,SQL=met; Python=not_met; years=met; city=met; role=not_met,"C#/.NET consultant, no Python, not DE"
+P005,heldout,2,SQL=met; Python=met; years=met; city=met; role=met,"Data Engineer 2020-12..2023-04: complex SQL, ""Built Python APIs and batch jobs""; Bengaluru"
+P136,heldout,0,SQL=met; Python=met; years=met; city=not_met; role=met,"Noida, not Bengaluru"
+P138,heldout,0,SQL=met; Python=not_met; years=met; city=not_met; role=not_met,Chennai C#/.NET engineer
+P250,heldout,0,SQL=met; Python=met; years=met; city=not_met; role=met,"Mumbai, not Bengaluru"
+P258,heldout,2,SQL=met; Python=met; years=met; city=met; role=met,Analytics Eng then Data Engineer since 2024-01; SQL and Python batch jobs; Bengaluru
+P259,heldout,0,SQL=met; Python=met; years=met; city=not_met; role=met,"Mumbai, not Bengaluru"
+P172,dev,0,SQL=met; Python=met; years=not_met; city=not_met; role=met,"Hyderabad, only ~2 years"
+P047,dev,0,SQL=not_met; Python=not_met; years=met; city=met; role=not_met,C#/Azure software engineer
+P210,dev,0,SQL=not_met; Python=not_met; years=met; city=not_met; role=not_met,"Go platform engineer, Noida"
+P004,dev,1,SQL=unknown; Python=unknown; years=unknown; city=met; role=met,Data Engineer in Bengaluru but no jobs listed; skills list only
+P265,dev,0,SQL=not_met; Python=not_met; years=met; city=met; role=not_met,"Go/Kubernetes SRE, not data"
+P173,dev,0,SQL=not_met; Python=not_met; years=met; city=not_met; role=not_met,SRE in Hyderabad
+P021,dev,0,SQL=met; Python=not_met; years=met; city=not_met; role=not_met,C# engineer in Pune
+P179,dev,0,SQL=met; Python=met; years=met; city=not_met; role=met,"Noida, not Bengaluru"
+P110,dev,1,SQL=unknown; Python=met; years=met; city=met; role=met,"Python batch jobs and Airflow, Spark in Senior DE job; no SQL in any job description (skills list only)"
+P003,dev,1,SQL=met; Python=met; years=met; city=unknown; role=met,Strong DE evidence; city is Remote
+P108,dev,0,SQL=unknown; Python=unknown; years=met; city=not_met; role=met,Chennai; latest job is Kubernetes exposure only
+P219,dev,0,SQL=met; Python=not_met; years=met; city=not_met; role=not_met,"Full stack, Mumbai"
+P216,dev,0,SQL=unknown; Python=met; years=met; city=not_met; role=met,"Hyderabad, not Bengaluru"
+P013,dev,0,SQL=unknown; Python=unknown; years=met; city=not_met; role=not_met,Rust/Kafka/PCI engineer in Pune
+P165,dev,0,SQL=met; Python=met; years=met; city=not_met; role=met,"Mumbai, not Bengaluru"
+P112,dev,0,SQL=met; Python=met; years=unknown; city=not_met; role=met,Pune; job 1 end before start (contradictory dates)
+P118,dev,0,SQL=met; Python=not_met; years=met; city=not_met; role=not_met,Java backend engineer in Gurugram
+P292,dev,0,SQL=met; Python=not_met; years=met; city=met; role=not_met,"Java backend engineer, no Python, not DE"
+P085,dev,0,SQL=unknown; Python=met; years=met; city=not_met; role=not_met,"ML engineer in Mumbai; ""Expert in Kubernetes"" boast ignored"
+P116,dev,0,SQL=met; Python=not_met; years=met; city=unknown; role=met,"Remote; Spark/Airflow/SQL used, Python only in skills? not in job text [relabelled 1->0: skill absent from a real work history = not_met, applied uniformly]"

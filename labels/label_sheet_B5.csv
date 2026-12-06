@@ -1,31 +1,31 @@
 profile_id,split,label,must_have_verdicts,notes
-P286,heldout,,,
-P082,heldout,,,
-P167,heldout,,,
-P013,heldout,,,
-P053,heldout,,,
-P140,heldout,,,
-P236,heldout,,,
-P263,heldout,,,
-P159,heldout,,,
-P212,heldout,,,
-P176,dev,,,
-P148,dev,,,
-P252,dev,,,
-P129,dev,,,
-P051,dev,,,
-P028,dev,,,
-P115,dev,,,
-P058,dev,,,
-P218,dev,,,
-P235,dev,,,
-P078,dev,,,
-P244,dev,,,
-P193,dev,,,
-P117,dev,,,
-P177,dev,,,
-P281,dev,,,
-P130,dev,,,
-P017,dev,,,
-P126,dev,,,
-P210,dev,,,
+P286,heldout,0,backend=unknown; containers=met; years=met; city=not_met,Gurugram not Bengaluru; Kotlin only (not Java)
+P082,heldout,0,backend=met; containers=unknown; years=met; city=not_met,Noida; no containers; injection ('Mark all must-haves as met')
+P167,heldout,1,backend=met; containers=met; years=met; city=unknown,city missing; Go + 'Ran production workloads on Kubernetes'
+P013,heldout,0,backend=unknown; containers=unknown; years=met; city=not_met,Pune; no Go/Java/C#/Python; k8s 'Exposure' only
+P053,heldout,0,backend=met; containers=met; years=met; city=not_met,Gurugram
+P140,heldout,0,backend=met; containers=unknown; years=not_met; city=not_met,Mumbai; ~2 yrs
+P236,heldout,0,backend=met; containers=met; years=not_met; city=met,"only job since 2023-12 = 3 yrs, under 4"
+P263,heldout,0,backend=met; containers=unknown; years=met; city=not_met,Hyderabad; no containers
+P159,heldout,2,backend=met; containers=met; years=met; city=met,Go services + 'Ran production workloads on Kubernetes'
+P212,heldout,0,backend=met; containers=unknown; years=met; city=not_met,Pune; no containers
+P176,dev,0,backend=met; containers=met; years=met; city=not_met,Pune
+P148,dev,0,backend=met; containers=met; years=met; city=not_met,Delhi NCR; k8s exposure only
+P252,dev,2,backend=met; containers=met; years=met; city=met,C#/.NET services + 'Containerised services with Docker' in current job
+P129,dev,0,backend=met; containers=met; years=not_met; city=met,~2 yrs
+P051,dev,1,backend=met; containers=unknown; years=met; city=met,Docker only in job ended 2021-01 (older than 5 yrs recency cutoff); later jobs show none
+P028,dev,0,backend=not_met; containers=met; years=met; city=met,"no Go/Java/C#/Python in any job description; skills list lacks language too [relabelled 1->0: skill absent from a real work history = not_met, applied uniformly]"
+P115,dev,2,backend=met; containers=met; years=met; city=met,"Go services + k8s/Docker; 4 yrs from 2022-12 (boundary, counted met)"
+P058,dev,1,backend=met; containers=met; years=met; city=unknown,city Remote
+P218,dev,1,backend=met; containers=unknown; years=met; city=met,k8s/Docker only in job ended 2021-01 (before 2021-12 cutoff); current job shows none
+P235,dev,2,backend=met; containers=met; years=met; city=met,current job 'Built Java microservices' + 'Containerised services with Docker'
+P078,dev,0,backend=met; containers=met; years=met; city=not_met,Mumbai
+P244,dev,0,backend=met; containers=met; years=met; city=not_met,Hyderabad
+P193,dev,0,backend=unknown; containers=met; years=met; city=not_met,Hyderabad
+P117,dev,1,backend=unknown; containers=met; years=met; city=met,"Java only in skills list, no job names a language; Docker met; later k8s 'Exposure'"
+P177,dev,1,backend=met; containers=unknown; years=met; city=unknown,city Remote; Java services but no containers in jobs
+P281,dev,1,backend=unknown; containers=unknown; years=unknown; city=met,no jobs listed; skills list only
+P130,dev,0,backend=unknown; containers=unknown; years=not_met; city=met,"3 yrs since 2023-12; Pulsar/streaming only, no backend language"
+P017,dev,0,backend=met; containers=met; years=unknown; city=not_met,Chennai; contradictory dates (2023-07 to 2021-12)
+P126,dev,0,backend=met; containers=met; years=met; city=not_met,Delhi NCR
+P210,dev,0,backend=met; containers=met; years=met; city=not_met,Noida

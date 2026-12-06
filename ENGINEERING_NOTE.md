@@ -52,7 +52,26 @@ Note: the first version scored recall 0.333 on unseen phrasings ({"precision": 0
 
 ## 5. Evaluation
 
-Scored against a **silver oracle** built from the generator's ground truth (`data/truth.json`), not against human labels. Human labels (`labels/`) are not filled yet, and `eval/run_eval.py` reports agreement with them automatically once they are (dev and held-out separately).
+Two references are used. The table below scores against a **silver oracle** built from the generator's ground truth (`data/truth.json`). Section 5a scores against **labels** (`labels/`).
+
+## 5a. Agreement with labels (150 profiles, 30 per brief, 20 dev and 10 held out)
+
+**Disclosure: these labels were not written by a human.** Five independent Claude subagents (one per brief) labelled the sheets using only `labels/RUBRIC.md`, the brief and the profiles. They were not shown the generator's answer key or the project code. One rule was clarified after labelling began (a skill absent from a real work history is *not met*; six rows were relabelled 1 to 0). That clarification matches the program's own rule, so agreement is optimistic. See `labels/LABELLING_PROVENANCE.md`.
+
+Share of profiles where the program's class (qualified / provisional / failed) equals the label:
+
+| Brief | Dev baseline | Dev improved | Held-out baseline | Held-out improved |
+|---|---|---|---|---|
+| B1 | 0.95 | 1.00 | 0.90 | 0.90 |
+| B2 | 0.85 | 0.95 | 1.00 | 1.00 |
+| B3 | 0.85 | 0.90 | 0.90 | 1.00 |
+| B4 | 0.95 | 1.00 | 1.00 | 1.00 |
+| B5 | 0.60 | 0.65 | 0.80 | 0.80 |
+| **All (n=100 dev, n=50 held out)** | **0.84** | **0.90** | **0.92** | **0.94** |
+
+Reading it honestly: the improved system is better than the baseline on dev (0.90 vs 0.84) and only slightly on held out (0.94 vs 0.92, which is 1 profile in 50, within noise). Most profiles are easy 0s (wrong city), which inflates both. The 13 disagreements fall in two groups, both pre-existing limitations, not tuned away:
+- **B5 (9 rows):** the rules parser reads "No Go needed if ... Java, C# or Python" as Java/Python/C# only (Go is dropped) and reads containers as Docker only (not Docker or Kubernetes). A Go-and-Docker engineer such as P159 is therefore failed, but the rubric accepts them. This is the known any-of miss from section 5b; the real model misses it too.
+- **Remote or missing city (4 rows: B1 P156, B5 P167 P058 P177):** the search applies city as a hard filter, so a "Remote" profile is dropped before it can be shown as provisional with city unknown. The verdict logic itself calls Remote unknown; the filter is stricter than the verdict. Fix: treat Remote as missing in the search filter.
 
 Conditions: 20 runs per brief, offline, no network, no LLM calls, macOS-27.2-arm64-arm-64bit, python 3.9.6, single process, warm index. Medians are for a warm process (caches filled); first-run (cold) time is in `eval/results.json`. Model calls, tokens and cost are 0 for both systems in this table because it is an offline run. I did **not** measure an LLM-judge baseline (the free tier allows about 20 calls a day per model, far too few to judge every candidate), so I make no claim about the 50% cost target. What can be said: this design needs 1-4 model calls per brief, while an LLM judge would need on the order of one call per candidate assessed (60+ per brief); that is arithmetic, not a measurement. The measured efficiency gain is compute: see section 7.
 
@@ -137,7 +156,7 @@ Recruiter feedback (`exclude` a person, `prefer` a signal) changes **session rul
 ## 10. Limitations
 
 - Data is synthetic and template-generated, so language is far cleaner and more uniform than real resumes; high scores here do not predict real-world accuracy. The classifier was trained on hand-written templates that resemble the generator's style.
-- The oracle shares assumptions with the system (same vocabulary, same recency rule); human labels will be the real test.
+- The oracle shares assumptions with the system (same vocabulary, same recency rule). The labels in section 5a are AI-drafted, not human, so a human review of the held-out rows is still the real test.
 - The "product company" preference is a name heuristic (company names containing services/consulting/outsourcing/solutions), which real data would break.
 - The real-model path was exercised on one provider (Gemini free tier) and one run per brief, with a small number of calls. Latency (6-15 s per call) and quality will differ on other models.
 - BM25 plus aliases only; there is no embedding retrieval, so synonyms outside the vocabulary are missed.

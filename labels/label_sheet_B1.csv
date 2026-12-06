@@ -1,31 +1,31 @@
 profile_id,split,label,must_have_verdicts,notes
-P264,heldout,,,
-P007,heldout,,,
-P029,heldout,,,
-P049,heldout,,,
-P051,heldout,,,
-P018,heldout,,,
-P027,heldout,,,
-P016,heldout,,,
-P258,heldout,,,
-P156,heldout,,,
-P077,dev,,,
-P174,dev,,,
-P145,dev,,,
-P015,dev,,,
-P291,dev,,,
-P229,dev,,,
-P035,dev,,,
-P050,dev,,,
-P074,dev,,,
-P210,dev,,,
-P223,dev,,,
-P103,dev,,,
-P066,dev,,,
-P097,dev,,,
-P270,dev,,,
-P105,dev,,,
-P057,dev,,,
-P277,dev,,,
-P079,dev,,,
-P072,dev,,,
+P264,heldout,0,Java=not met; Kafka=not met; DistSys=met; years=met; city=not met,Pune; Go stack no Java/Kafka
+P007,heldout,0,Java=met; Kafka=met; DistSys=met; years=not met; city=met,first job end before start (ignored); clean jobs 2016-08 onward = ~10 yrs > 8
+P029,heldout,0,Java=met; Kafka=met; DistSys=met; years=not met; city=met,jobs from 2010-12 = ~16 yrs
+P049,heldout,0,Java=unknown; Kafka=met; DistSys=met; years=not met; city=unknown,jobs from 2017-12 = ~9 yrs; Remote; Java only in skills list
+P051,heldout,0,Java=met; Kafka=met; DistSys=met; years=not met; city=met,jobs from 2017-12 = ~9 yrs
+P018,heldout,0,Java=met; Kafka=unknown; DistSys=met; years=not met; city=not met,Pune; 3 yrs; no years_experience field
+P027,heldout,0,Java=met; Kafka=met; DistSys=met; years=not met; city=not met,Gurugram; ~4 yrs
+P016,heldout,0,Java=met; Kafka=met; DistSys=met; years=not met; city=met,jobs from 2017-12 = ~9 yrs
+P258,heldout,0,Java=not met; Kafka=not met; DistSys=not met; years=met; city=met,Python/Spark data engineer; no Java or Kafka anywhere (ambiguity: absent treated as not met)
+P156,heldout,1,Java=met; Kafka=met; DistSys=met; years=met; city=unknown,Remote city unknown; ~5.0 yrs from 2021-12 borderline
+P077,dev,0,Java=not met; Kafka=not met; DistSys=not met; years=met; city=not met,C#/Azure; Delhi NCR
+P174,dev,0,Java=unknown; Kafka=met; DistSys=unknown; years=not met; city=met,single job from 2024-12 = ~2 yrs; years_experience 9 contradicts so trust jobs
+P145,dev,0,Java=met; Kafka=met; DistSys=met; years=not met; city=not met,Pune; ~2 yrs
+P015,dev,0,Java=met; Kafka=met; DistSys=met; years=met; city=not met,"Mumbai; current job only ""Attended design reviews"""
+P291,dev,2,Java=met; Kafka=met; DistSys=met; years=met; city=met,~6 yrs from 2020-12; Java/Kafka in both jobs
+P229,dev,0,Java=met; Kafka=unknown; DistSys=met; years=met; city=not met,Chennai; Kafka only absent in jobs
+P035,dev,1,Java=unknown; Kafka=met; DistSys=met; years=met; city=met,Java only in skills list; ~8 yrs from 2018-12
+P050,dev,0,Java=met; Kafka=met; DistSys=met; years=not met; city=met,jobs from 2013-12 = ~13 yrs
+P074,dev,0,Java=met; Kafka=met; DistSys=met; years=not met; city=met,jobs from 2017-12 = ~9 yrs
+P210,dev,0,Java=not met; Kafka=not met; DistSys=met; years=not met; city=not met,Go stack; Noida; ~11 yrs
+P223,dev,0,Java=met; Kafka=met; DistSys=met; years=not met; city=not met,Chennai; ~13 yrs
+P103,dev,0,Java=unknown; Kafka=met; DistSys=met; years=met; city=not met,Delhi NCR; Rust/PCI profile
+P066,dev,0,Java=not met; Kafka=not met; DistSys=not met; years=met; city=met,injection; Python/Spark data engineer; no Java or Kafka
+P097,dev,0,Java=met; Kafka=met; DistSys=met; years=not met; city=not met,Mumbai; ~8 yrs borderline but city fails
+P270,dev,0,Java=not met; Kafka=not met; DistSys=met; years=met; city=met,Go/Kubernetes platform; no Java or Kafka
+P105,dev,0,Java=met; Kafka=not met; DistSys=unknown; years=met; city=not met,Pune; no Kafka
+P057,dev,0,Java=met; Kafka=met; DistSys=met; years=not met; city=not met,Hyderabad; ~4 yrs
+P277,dev,0,Java=met; Kafka=met; DistSys=met; years=not met; city=not met,Gurugram; ~9 yrs
+P079,dev,0,Java=met; Kafka=met; DistSys=met; years=met; city=not met,Delhi NCR
+P072,dev,0,Java=met; Kafka=met; DistSys=met; years=met; city=not met,Noida

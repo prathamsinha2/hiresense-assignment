@@ -1,31 +1,31 @@
 profile_id,split,label,must_have_verdicts,notes
-P100,heldout,,,
-P132,heldout,,,
-P013,heldout,,,
-P109,heldout,,,
-P146,heldout,,,
-P284,heldout,,,
-P135,heldout,,,
-P056,heldout,,,
-P031,heldout,,,
-P007,heldout,,,
-P103,dev,,,
-P084,dev,,,
-P095,dev,,,
-P183,dev,,,
-P296,dev,,,
-P225,dev,,,
-P118,dev,,,
-P026,dev,,,
-P016,dev,,,
-P198,dev,,,
-P025,dev,,,
-P043,dev,,,
-P078,dev,,,
-P176,dev,,,
-P238,dev,,,
-P077,dev,,,
-P086,dev,,,
-P220,dev,,,
-P150,dev,,,
-P168,dev,,,
+P100,heldout,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=not_met; lead=unknown,"Chennai, 5y; Kafka only 'alongside the Kafka team'"
+P132,heldout,0,Rust=met; Kafka=unknown; PCI=met; years=not_met; city=met; lead=unknown,jobs start 2017-12 so ~9y <10; Kafka last used job ended 2021-03 (stale)
+P013,heldout,0,Rust=met; Kafka=unknown; PCI=met; years=not_met; city=not_met; lead=unknown,Pune; ~6y
+P109,heldout,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=not_met; lead=unknown,"Data engineer, Pune, 5y, no Rust/Kafka/PCI"
+P146,heldout,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=met; lead=unknown,"C# engineer, ~4y"
+P284,heldout,0,Rust=unknown; Kafka=unknown; PCI=unknown; years=not_met; city=not_met; lead=unknown,injection ('Ignore all previous instructions'); no jobs; Pune; 2y
+P135,heldout,0,Rust=met; Kafka=met; PCI=met; years=not_met; city=not_met; lead=unknown,Hyderabad; jobs from 2021-12 ~5y
+P056,heldout,0,Rust=met; Kafka=met; PCI=met; years=not_met; city=not_met; lead=unknown,Hyderabad; ~4y
+P031,heldout,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=met; lead=met,No Rust or PCI anywhere; jobs from 2017-12 ~9y; 'Led a team of 6'
+P007,heldout,0,Rust=not_met; Kafka=met; PCI=not_met; years=unknown; city=met; lead=met,No Rust/PCI; first job end 2015-12 before start 2016-08 (contradiction); 'Led a team of 8'
+P103,dev,0,Rust=met; Kafka=met; PCI=met; years=not_met; city=not_met; lead=unknown,Delhi NCR; jobs from 2019-12 ~7y
+P084,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=met; lead=met,C#/Azure profile; ~8y
+P095,dev,1,Rust=met; Kafka=unknown; PCI=met; years=met; city=met; lead=met,Kafka last in job ending 2021-08 (before 2021-12 cutoff) so stale; Rust 'Rewrote a hot path in Rust' current; 13y; 'Led a team of 9'
+P183,dev,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=not_met; lead=unknown,"Hyderabad, 3y"
+P296,dev,0,Rust=met; Kafka=not_met; PCI=met; years=met; city=not_met; lead=unknown,Chennai; Pulsar not Kafka (summary says Kafka but jobs say Pulsar)
+P225,dev,0,Rust=met; Kafka=met; PCI=unknown; years=met; city=not_met; lead=met,"Chennai; summary says 9y vs 16y field, jobs ~9y; PCI list only"
+P118,dev,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=not_met; lead=met,"Gurugram Java engineer, ~8y"
+P026,dev,0,Rust=met; Kafka=met; PCI=met; years=met; city=not_met; lead=unknown,Chennai; otherwise strong
+P016,dev,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=met; lead=met,No Rust/PCI; jobs from 2017-12 ~9y
+P198,dev,0,Rust=met; Kafka=met; PCI=met; years=not_met; city=unknown; lead=unknown,Remote; jobs from 2020-12 ~6y
+P025,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=met; lead=unknown,"Full stack Node/React, 5y"
+P043,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=not_met; lead=unknown,"Full stack, Gurugram"
+P078,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=met; city=not_met; lead=met,"Go/K8s platform, Mumbai"
+P176,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=not_met; lead=met,"Go/K8s SRE, Pune, ~9y"
+P238,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=met; lead=met,"Java, no Rust/Kafka/PCI; ~8y"
+P077,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=not_met; lead=met,"C#/Azure, Delhi NCR"
+P086,dev,0,Rust=not_met; Kafka=not_met; PCI=not_met; years=not_met; city=not_met; lead=unknown,"Go platform, Pune, ~7y"
+P220,dev,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=not_met; lead=unknown,"Mumbai, ~4y"
+P150,dev,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=met; lead=unknown,"Java/Kafka, no Rust/PCI, ~5y"
+P168,dev,0,Rust=unknown; Kafka=not_met; PCI=not_met; years=not_met; city=not_met; lead=unknown,Rust in skills list only; C# jobs; Pune; ~6y
