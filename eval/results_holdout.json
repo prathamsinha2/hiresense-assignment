@@ -1,0 +1,32 @@
+{
+  "B1": {
+    "n": 10,
+    "baseline": 1.0,
+    "improved": 1.0
+  },
+  "B2": {
+    "n": 10,
+    "baseline": 1.0,
+    "improved": 0.8
+  },
+  "B3": {
+    "n": 10,
+    "baseline": 1.0,
+    "improved": 1.0
+  },
+  "B4": {
+    "n": 10,
+    "baseline": 1.0,
+    "improved": 1.0
+  },
+  "B5": {
+    "n": 10,
+    "baseline": 0.6,
+    "improved": 0.7
+  },
+  "all": {
+    "baseline": 0.92,
+    "improved": 0.9,
+    "n": 50
+  }
+}

@@ -1,11 +1,11 @@
 profile_id,split,label,must_have_verdicts,notes
-P297,fresh_holdout,,,
-P098,fresh_holdout,,,
-P177,fresh_holdout,,,
-P004,fresh_holdout,,,
-P099,fresh_holdout,,,
-P057,fresh_holdout,,,
-P286,fresh_holdout,,,
-P020,fresh_holdout,,,
-P100,fresh_holdout,,,
-P043,fresh_holdout,,,
+P297,fresh_holdout,0,Python=met; K8s=not_met; FeatureStore=not_met; Streaming=not_met; years=met; city=not_met; lead=unknown,Hyderabad; no K8s/feature store/streaming anywhere in real work history
+P098,fresh_holdout,0,Python=not_met; K8s=not_met; FeatureStore=not_met; Streaming=not_met; years=not_met; city=met; lead=unknown,"Jobs give ~4 yrs; Python/K8s/feature store absent; Kafka only (streaming-adjacent, no ML)"
+P177,fresh_holdout,0,Python=not_met; K8s=not_met; FeatureStore=not_met; Streaming=not_met; years=not_met; city=met; lead=unknown,"Jobs ~5 yrs; Docker only, no Python/K8s/feature store/streaming; Lead title but no team size stated"
+P004,fresh_holdout,0,Python=not_met; K8s=met; FeatureStore=not_met; Streaming=not_met; years=not_met; city=not_met; lead=unknown,Mumbai; ~5 yrs; Go not Python; no feature store/streaming
+P099,fresh_holdout,0,Python=met; K8s=unknown; FeatureStore=unknown; Streaming=unknown; years=met; city=not_met; lead=unknown,Gurugram not Bengaluru/Pune; K8s/feature store/streaming used only 2010-2013 (stale); current job Kafka alongside only
+P057,fresh_holdout,0,Python=not_met; K8s=met; FeatureStore=not_met; Streaming=not_met; years=not_met; city=met; lead=unknown,Jobs ~5 yrs; Go not Python; no feature store/streaming
+P286,fresh_holdout,0,Python=not_met; K8s=not_met; FeatureStore=not_met; Streaming=not_met; years=met; city=unknown; lead=met,Remote city unknown; team of 9 and 3 led; but no Python/K8s/feature store/streaming in work history
+P020,fresh_holdout,0,Python=met; K8s=met; FeatureStore=unknown; Streaming=met; years=not_met; city=met; lead=unknown,Jobs 2022-12 to now ~4 yrs < 6; feature store skills-list only
+P100,fresh_holdout,0,Python=unknown; K8s=unknown; FeatureStore=met; Streaming=met; years=not_met; city=met; lead=unknown,Single job from 2023-12 ~3 yrs < 6; Python/K8s skills-list only
+P043,fresh_holdout,0,Python=unknown; K8s=not_met; FeatureStore=unknown; Streaming=unknown; years=not_met; city=met; lead=unknown,~2 yrs; K8s exposure only (runbooks by others); other skills list-only

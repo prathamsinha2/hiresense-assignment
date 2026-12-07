@@ -90,6 +90,26 @@ Conditions: 20 runs per brief, offline, no network, no LLM calls, macOS-27.2-arm
 
 Reading it: the improved system never puts an unqualified person in a shortlist; the baseline does on B1, B2 and B4 (on B4 it shortlists someone when nobody truly qualifies). Where both are perfect (B3, B5) the briefs are easy for keywords; the gain there is evidence accuracy (B3 0.896 vs 0.906, B5 0.917 vs 1.0). The baseline is faster in absolute terms (0.5 ms vs 1-11 ms); both are negligible next to an LLM call. All numbers use the same synthetic data the system was developed on, so treat them as optimistic until the held-out human labels are scored.
 
+## 5a-2. Fresh held-out set (50 new profiles, run once)
+
+Built after the code was frozen (git tag `frozen-before-holdout`): 300 new profiles from a new seed (2027), 10 per brief sampled by keyword overlap independent of the agent. **Labelled by five fresh Claude subagents, not a human**, using the same rubric. The system was never tuned on these profiles and was run on them exactly once (`eval/run_holdout.py`, which refuses to run until all labels exist).
+
+| Brief | Baseline | Improved |
+|---|---|---|
+| B1 | 1.00 | 1.00 |
+| B2 | 1.00 | 0.80 |
+| B3 | 1.00 | 1.00 |
+| B4 | 1.00 | 1.00 |
+| B5 | 0.60 | 0.70 |
+| **All (n=50)** | **0.92** | **0.90** |
+
+**The improved system did not beat the baseline here** (0.90 vs 0.92; a 1-profile difference, so no real difference). Most of these 50 are easy 0s (wrong city), which both systems get right. The 5 misses, and what they are:
+- **B2 P221, P246 (real):** the labeller counted "designed relational schemas and optimised slow queries" as SQL use. The program only recognises the word SQL, so it says unknown. Same kind of gap as the distributed-systems aliases fixed earlier; not fixed here because the set is held out.
+- **B5 P003 (real):** the rules parser drops Go from "Go, or Java, C# or Python" (known parser miss, section 5b).
+- **B5 P269, P002 (measurement artifact):** the program found 27 qualified people for B5 and shortlists only the top 5. The harness scored qualified people outside the top 5 as "failed". Excluding this artifact the improved score is 47/50 = 0.94. This harness flaw also lowered the earlier B5 numbers in 5a. I did not change the harness before reporting the frozen number above; the corrected figure is post-hoc.
+
+Take-away: on this small, mostly easy set the improved system is about as good as the baseline on class agreement. Its benefits show elsewhere: it never shortlists an unqualified person (section 5), and it gives exact quotes and uncertainty notes, which the baseline cannot.
+
 ## 5b. Real-model run (Gemini, free tier)
 
 Brief understanding was scored against the must-haves written in `labels/RUBRIC.md` (`eval/llm_parse_eval.py`, model `%s`). Cost is $0 because it is a free tier; no price was measured.

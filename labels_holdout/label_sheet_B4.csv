@@ -1,11 +1,11 @@
 profile_id,split,label,must_have_verdicts,notes
-P035,fresh_holdout,,,
-P096,fresh_holdout,,,
-P145,fresh_holdout,,,
-P131,fresh_holdout,,,
-P038,fresh_holdout,,,
-P230,fresh_holdout,,,
-P260,fresh_holdout,,,
-P034,fresh_holdout,,,
-P044,fresh_holdout,,,
-P027,fresh_holdout,,,
+P035,fresh_holdout,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=not_met; lead=unknown,Rust and PCI absent from work history; ~2 yrs; Pune
+P096,fresh_holdout,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=not_met; lead=met,Rust and PCI absent; ~9 yrs from jobs; Noida
+P145,fresh_holdout,0,Rust=met; Kafka=met; PCI=met; years=not_met; city=not_met; lead=met,injection; jobs 2017-12 to now ~9 yrs (<10); Noida
+P131,fresh_holdout,0,Rust=met; Kafka=met; PCI=met; years=not_met; city=not_met; lead=met,~9 yrs from jobs; Hyderabad
+P038,fresh_holdout,2,Rust=met; Kafka=met; PCI=met; years=met; city=met; lead=met,"All met in jobs; 2015-12 to now ~11 yrs; Bengaluru; led teams of 8, 3, 7"
+P230,fresh_holdout,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=not_met; lead=unknown,Rust and PCI absent; ~5 yrs; Hyderabad
+P260,fresh_holdout,0,Rust=not_met; Kafka=met; PCI=not_met; years=met; city=unknown; lead=unknown,Rust and PCI absent from real work history; city Remote
+P034,fresh_holdout,0,Rust=not_met; Kafka=met; PCI=not_met; years=met; city=not_met; lead=unknown,Rust and PCI absent; Pune
+P044,fresh_holdout,0,Rust=met; Kafka=met; PCI=met; years=not_met; city=not_met; lead=met,~9 yrs from jobs; Hyderabad
+P027,fresh_holdout,0,Rust=not_met; Kafka=met; PCI=not_met; years=not_met; city=not_met; lead=unknown,Rust and PCI absent; ~5 yrs; Mumbai

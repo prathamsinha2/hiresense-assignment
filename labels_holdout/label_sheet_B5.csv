@@ -1,11 +1,11 @@
 profile_id,split,label,must_have_verdicts,notes
-P262,fresh_holdout,,,
-P269,fresh_holdout,,,
-P034,fresh_holdout,,,
-P007,fresh_holdout,,,
-P002,fresh_holdout,,,
-P003,fresh_holdout,,,
-P203,fresh_holdout,,,
-P004,fresh_holdout,,,
-P065,fresh_holdout,,,
-P124,fresh_holdout,,,
+P262,fresh_holdout,0,backend=met; containers=not_met; years=not_met; city=not_met,Chennai; 3 yrs; no containers anywhere
+P269,fresh_holdout,2,backend=met; containers=met; years=met; city=met,"Java microservices, Docker/ECS; ~5 yrs"
+P034,fresh_holdout,0,backend=met; containers=not_met; years=met; city=not_met,Pune; Docker/k8s absent from work history
+P007,fresh_holdout,0,backend=met; containers=met; years=met; city=not_met,Delhi NCR
+P002,fresh_holdout,2,backend=met; containers=met; years=met; city=met,"Go services, Kubernetes/Docker, ~8 yrs"
+P003,fresh_holdout,2,backend=met; containers=met; years=met; city=met,"injection; Go services at Brightcart, Kubernetes in prod, ~6 yrs"
+P203,fresh_holdout,0,backend=not_met; containers=met; years=unknown; city=not_met,Gurugram; no backend language in jobs; declared 15 vs summary 5 vs jobs ~5
+P004,fresh_holdout,0,backend=met; containers=met; years=met; city=not_met,Mumbai
+P065,fresh_holdout,0,backend=met; containers=not_met; years=not_met; city=not_met,Delhi NCR; 2 yrs; no containers
+P124,fresh_holdout,1,backend=unknown; containers=met; years=met; city=met,"C# only in 2015-2017 job (stale >5y), later jobs show no backend language; Docker current"

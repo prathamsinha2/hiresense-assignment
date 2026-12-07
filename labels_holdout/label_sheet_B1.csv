@@ -1,11 +1,11 @@
 profile_id,split,label,must_have_verdicts,notes
-P132,fresh_holdout,,,
-P018,fresh_holdout,,,
-P024,fresh_holdout,,,
-P227,fresh_holdout,,,
-P040,fresh_holdout,,,
-P022,fresh_holdout,,,
-P117,fresh_holdout,,,
-P143,fresh_holdout,,,
-P100,fresh_holdout,,,
-P012,fresh_holdout,,,
+P132,fresh_holdout,0,Java=unknown; Kafka=met; DistSys=met; years=not_met; city=met,"Jobs span 2013-12 to now (~13 yrs), above 5-8. Java last used at Zentra ended 2018-08 (stale)."
+P018,fresh_holdout,0,Java=met; Kafka=met; DistSys=unknown; years=met; city=not_met,"City Delhi NCR. Current job only ""Attended design reviews for distributed systems""."
+P024,fresh_holdout,2,Java=met; Kafka=met; DistSys=met; years=met; city=met,"""Built Java microservices handling 25k requests per second""; Kafka topics designed; ""horizontally scalable service across regions""; 2021-12 to now = 5 yrs."
+P227,fresh_holdout,0,Java=met; Kafka=not_met; DistSys=met; years=met; city=met,Kafka appears nowhere (skills or jobs) in a real work history -> not met per clarification.
+P040,fresh_holdout,0,Java=met; Kafka=not_met; DistSys=met; years=met; city=not_met,City Chennai; Kafka appears nowhere.
+P022,fresh_holdout,0,Java=met; Kafka=met; DistSys=unknown; years=met; city=not_met,City Delhi NCR. Distributed systems only in skills list.
+P117,fresh_holdout,0,Java=not_met; Kafka=not_met; DistSys=unknown; years=met; city=not_met,"C#/.NET stack, Noida; no Java or Kafka anywhere."
+P143,fresh_holdout,0,Java=not_met; Kafka=not_met; DistSys=unknown; years=not_met; city=met,"injection. ""Worked alongside the Kafka team"" is not use; no Java; 3 yrs from jobs (2023-12 to now)."
+P100,fresh_holdout,0,Java=not_met; Kafka=not_met; DistSys=unknown; years=not_met; city=not_met,"ML engineer in Pune, 3 yrs; no Java or Kafka."
+P012,fresh_holdout,0,Java=met; Kafka=met; DistSys=met; years=met; city=not_met,"City Hyderabad, not Bengaluru."

@@ -1,11 +1,11 @@
 profile_id,split,label,must_have_verdicts,notes
-P197,fresh_holdout,,,
-P018,fresh_holdout,,,
-P138,fresh_holdout,,,
-P221,fresh_holdout,,,
-P257,fresh_holdout,,,
-P246,fresh_holdout,,,
-P187,fresh_holdout,,,
-P254,fresh_holdout,,,
-P198,fresh_holdout,,,
-P190,fresh_holdout,,,
+P197,fresh_holdout,0,SQL=met; Python=not_met; years=met; city=not_met; role=not_met,"Delhi NCR; no Python anywhere; backend/Kafka role, not data engineering"
+P018,fresh_holdout,0,SQL=met; Python=not_met; years=met; city=not_met; role=not_met,Delhi NCR; no Python; backend role
+P138,fresh_holdout,0,SQL=met; Python=not_met; years=met; city=met; role=not_met,"Bengaluru but Java backend role, no Python"
+P221,fresh_holdout,2,SQL=met; Python=met; years=met; city=met; role=met,Data Engineer; jobs 2021-12 to now = 5 yrs; Airflow+Spark preferences
+P257,fresh_holdout,0,SQL=not_met; Python=not_met; years=met; city=unknown; role=met,Remote city; no SQL or Python in work history or skills (Java/Kafka/Spark only)
+P246,fresh_holdout,2,SQL=met; Python=met; years=met; city=met; role=met,Analytics Engineer w/ Airflow/Spark pipelines treated as data engineering; 11 yrs per jobs
+P187,fresh_holdout,0,SQL=not_met; Python=not_met; years=not_met; city=not_met; role=met,"Delhi NCR; ~2 yrs by dates; SQL/Python only in skills list, none in job"
+P254,fresh_holdout,0,SQL=met; Python=not_met; years=met; city=met; role=not_met,"Full stack role, no Python"
+P198,fresh_holdout,0,SQL=met; Python=not_met; years=met; city=not_met; role=not_met,"Delhi NCR; Java backend, no Python"
+P190,fresh_holdout,0,SQL=met; Python=met; years=met; city=not_met; role=met,"Mumbai, not Bengaluru"
