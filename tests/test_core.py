@@ -93,7 +93,7 @@ class TestSearch(unittest.TestCase):
     def test_city_filter(self):
         for r in self.idx.search(["Java"], city="Pune", k=50):
             # a missing city is unknown, not a failure, so it is kept on purpose
-            self.assertIn(self.idx.profiles[r["id"]].get("city"), ("Pune", None))
+            self.assertIn(self.idx.profiles[r["id"]].get("city"), ("Pune", "Remote", None))
 
     def test_injection_does_not_boost(self):
         for pid in self.idx.flagged:
@@ -292,3 +292,15 @@ class TestB5Parsing(unittest.TestCase):
         from hiresense.brief import parse_rules
         groups = [m["any_of"] for m in parse_rules(self.TEXT)["must_haves"] if m.get("any_of")]
         self.assertIn({"Docker", "Kubernetes"}, [set(g) for g in groups])
+
+
+class TestRemoteCity(unittest.TestCase):
+    def test_remote_profiles_survive_the_city_filter(self):
+        from hiresense.search import Index
+        base = {"title": "Engineer", "skills": ["Java"], "summary": "Java services", "jobs": []}
+        idx = Index([dict(base, id="A", city="Bengaluru"), dict(base, id="B", city="Remote"),
+                     dict(base, id="C", city="Pune")])
+        ids = [r["id"] for r in idx.search(["Java"], city="Bengaluru")]
+        self.assertIn("A", ids)
+        self.assertIn("B", ids)
+        self.assertNotIn("C", ids)

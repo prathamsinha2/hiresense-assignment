@@ -31,17 +31,16 @@
       "preferences": [],
       "inferred": [
         "Experience with data warehousing",
-        "Ability to collaborate with business stakeholders",
-        "ETL pipeline development"
+        "Ability to collaborate with business stakeholders"
       ],
       "unknowns": [
-        "Specific cloud platform (AWS, GCP, Azure)",
-        "Specific data stack or tools (Airflow, Spark, Snowflake)",
-        "Domain experience requirements"
+        "Specific database or cloud technologies used",
+        "Company industry or domain",
+        "Team size"
       ],
       "questions": [
-        "What specific cloud platforms and data tools are currently in your stack?",
-        "Will this role focus more on data engineering infrastructure or analytics engineering?"
+        "What cloud platforms (AWS, GCP, Azure) or data warehouses (Snowflake, BigQuery) do you use?",
+        "Are there specific orchestration tools (Airflow, dbt) required?"
       ],
       "source": "llm"
     },
@@ -52,7 +51,7 @@
           "id": "P005",
           "name": "Arjun Mehta",
           "title": "Analytics Engineer",
-          "score": 0.9619,
+          "score": 0.9383,
           "verdicts": [
             {
               "verdict": "met",
@@ -115,7 +114,7 @@
           "id": "P062",
           "name": "Vivaan Bose",
           "title": "Senior Data Engineer",
-          "score": 0.9619,
+          "score": 0.9383,
           "verdicts": [
             {
               "verdict": "met",
@@ -178,14 +177,14 @@
           "id": "P258",
           "name": "Ishaan Sharma",
           "title": "Data Engineer",
-          "score": 0.9619,
+          "score": 0.9317,
           "verdicts": [
             {
               "verdict": "met",
               "evidence": {
-                "quote": "Wrote complex SQL for reporting and data models",
-                "job_index": 1,
-                "company": "Rupeeflow"
+                "quote": "Designed relational schemas and optimised slow queries",
+                "job_index": 0,
+                "company": "Finora"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -243,7 +242,7 @@
           "id": "P066",
           "name": "Tara Rao",
           "title": "Data Engineer",
-          "score": 0.9898,
+          "score": 0.9963,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -304,6 +303,136 @@
             "profile text contained instruction-like content, which was removed and ignored"
           ],
           "injection_flagged": true
+        },
+        {
+          "id": "P288",
+          "name": "Suresh Singh",
+          "title": "Analytics Engineer",
+          "score": 0.9668,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Wrote complex SQL for reporting and data models",
+                "job_index": 0,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "SQL"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Wrote Python services and data tooling used across teams.",
+                "job_index": 0,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Python"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 5,
+                "from_jobs": 5.0
+              },
+              "reason": "5.0 years vs required 3-+",
+              "requirement": {
+                "kind": "years",
+                "min": 3,
+                "max": null
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "SQL met; Python met; years met; city unknown",
+          "uncertainty": [
+            "city: remote, location flexibility not stated"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P003",
+          "name": "Rohan Sharma",
+          "title": "Senior Data Engineer",
+          "score": 0.9317,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Designed relational schemas and optimised slow queries",
+                "job_index": 1,
+                "company": "Metaline Solutions"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "SQL"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Python APIs and batch jobs for analytics",
+                "job_index": 1,
+                "company": "Metaline Solutions"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Python"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 7,
+                "from_jobs": 7.0
+              },
+              "reason": "7.0 years vs required 3-+",
+              "requirement": {
+                "kind": "years",
+                "min": 3,
+                "max": null
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "SQL met; Python met; years met; city unknown",
+          "uncertainty": [
+            "city: remote, location flexibility not stated"
+          ],
+          "injection_flagged": false
         },
         {
           "id": "P004",
@@ -420,67 +549,9 @@
             "Python: no work history to check"
           ],
           "injection_flagged": false
-        },
-        {
-          "id": "P281",
-          "name": "Meera Bose",
-          "title": "Lead Engineer",
-          "score": 0.0,
-          "verdicts": [
-            {
-              "verdict": "unknown",
-              "evidence": null,
-              "reason": "listed in skills but no job shows it",
-              "requirement": {
-                "kind": "skill",
-                "name": "SQL"
-              }
-            },
-            {
-              "verdict": "unknown",
-              "evidence": null,
-              "reason": "no work history to check",
-              "requirement": {
-                "kind": "skill",
-                "name": "Python"
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 16,
-                "from_jobs": null
-              },
-              "reason": "16 years vs required 3-+",
-              "requirement": {
-                "kind": "years",
-                "min": 3,
-                "max": null
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "city": "Bengaluru"
-              },
-              "reason": "city matches",
-              "requirement": {
-                "kind": "city",
-                "names": [
-                  "Bengaluru"
-                ]
-              }
-            }
-          ],
-          "rationale": "SQL unknown; Python unknown; years met; city met",
-          "uncertainty": [
-            "SQL: listed in skills but no job shows it",
-            "Python: no work history to check"
-          ],
-          "injection_flagged": false
         }
       ],
-      "excluded_failures": 53,
+      "excluded_failures": 97,
       "excluded_examples": [
         {
           "id": "P110",
@@ -515,8 +586,10 @@
       ],
       "strategies_tried": [
         "SEARCH",
-        "WIDEN",
-        "REORDER"
+        "REORDER",
+        "EXPAND_TERMS",
+        "RELAX_FILTERS",
+        "WIDEN"
       ]
     }
   },
@@ -524,9 +597,10 @@
     {
       "step": "questions",
       "asked": [
-        "What specific technical tools and languages does the team currently use?",
-        "How many years of experience are required for this role?",
-        "Is this role focused more on data engineering, data analytics, or data science?"
+        "Which specific data role are you hiring for (e.g., Data Analyst, BI Developer, Data Scientist)?",
+        "What core tools and technologies does your team currently use?",
+        "What level of seniority or years of experience are you targeting?",
+        "Where is the role based, and is remote work an option?"
       ]
     },
     {
@@ -547,57 +621,39 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796522040.327283,
-      "action": "llm_failover",
-      "input": {
-        "failed": [
-          "gemini-3.8-flash: HTTP 429",
-          "gemini-3.7-flash: HTTP 429"
-        ]
-      },
-      "output": {
-        "used": "gemini-3.5-flash-lite"
-      },
-      "decision": "switched model",
-      "tokens": 0,
-      "cost": 0.0,
-      "seconds": 0.0
-    },
-    {
-      "seq": 2,
-      "ts": 1796522040.330701,
+      "ts": 1796608433.510745,
       "action": "llm_call",
       "input": {
         "purpose": "parse_brief",
         "cached": false
       },
       "output": {
-        "chars_out": 648
+        "chars_out": 949
       },
       "decision": null,
-      "tokens": 449,
+      "tokens": 519,
       "cost": 0.0,
-      "seconds": 1.8229072093963623
+      "seconds": 10.836863994598389
     },
     {
-      "seq": 3,
-      "ts": 1796522040.3340569,
+      "seq": 2,
+      "ts": 1796608433.513809,
       "action": "understand_brief",
       "input": {
         "chars": 110
       },
       "output": {
         "must_haves": 0,
-        "questions": 3
+        "questions": 4
       },
       "decision": "parser=llm",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 1.8281419277191162
+      "seconds": 10.843824863433838
     },
     {
-      "seq": 4,
-      "ts": 1796522040.3356009,
+      "seq": 3,
+      "ts": 1796608433.5158489,
       "action": "clarify",
       "input": {
         "answer": "Data engineer in Bengaluru with SQL and Python, 3+ years."
@@ -609,13 +665,13 @@
       "seconds": 0.0
     },
     {
-      "seq": 5,
-      "ts": 1796522042.200139,
+      "seq": 4,
+      "ts": 1796608444.874712,
       "action": "llm_failover",
       "input": {
         "failed": [
-          "gemini-3.8-flash: HTTP 429",
-          "gemini-3.7-flash: HTTP 429"
+          "gemini-3.8-flash: HTTP 503",
+          "gemini-3.7-flash: HTTP 503"
         ]
       },
       "output": {
@@ -627,24 +683,24 @@
       "seconds": 0.0
     },
     {
-      "seq": 6,
-      "ts": 1796522042.203163,
+      "seq": 5,
+      "ts": 1796608444.8788779,
       "action": "llm_call",
       "input": {
         "purpose": "parse_brief",
         "cached": false
       },
       "output": {
-        "chars_out": 732
+        "chars_out": 647
       },
       "decision": null,
-      "tokens": 495,
+      "tokens": 487,
       "cost": 0.0,
-      "seconds": 1.864670991897583
+      "seconds": 11.359324932098389
     },
     {
-      "seq": 7,
-      "ts": 1796522042.205772,
+      "seq": 6,
+      "ts": 1796608444.8820841,
       "action": "understand_brief",
       "input": {
         "chars": 168
@@ -656,11 +712,11 @@
       "decision": "parser=llm",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 1.8689782619476318
+      "seconds": 11.365066051483154
     },
     {
-      "seq": 8,
-      "ts": 1796522042.221003,
+      "seq": 7,
+      "ts": 1796608444.901233,
       "action": "search",
       "input": {
         "terms": [
@@ -677,7 +733,7 @@
         "retrieved": 60,
         "new": 60,
         "qualified": 3,
-        "provisional": 4
+        "provisional": 5
       },
       "decision": "initial search on all must-have skills with filters",
       "tokens": 0,
@@ -685,102 +741,24 @@
       "seconds": 0.0
     },
     {
+      "seq": 8,
+      "ts": 1796608450.764813,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 200
+      },
+      "decision": null,
+      "tokens": 313,
+      "cost": 0.0,
+      "seconds": 5.8600709438323975
+    },
+    {
       "seq": 9,
-      "ts": 1796522043.78168,
-      "action": "llm_failover",
-      "input": {
-        "failed": [
-          "gemini-3.8-flash: HTTP 429",
-          "gemini-3.7-flash: HTTP 429"
-        ]
-      },
-      "output": {
-        "used": "gemini-3.5-flash-lite"
-      },
-      "decision": "switched model",
-      "tokens": 0,
-      "cost": 0.0,
-      "seconds": 0.0
-    },
-    {
-      "seq": 10,
-      "ts": 1796522043.785418,
-      "action": "llm_call",
-      "input": {
-        "purpose": "advise_strategy",
-        "cached": false
-      },
-      "output": {
-        "chars_out": 147
-      },
-      "decision": null,
-      "tokens": 120,
-      "cost": 0.0,
-      "seconds": 1.5627360343933105
-    },
-    {
-      "seq": 11,
-      "ts": 1796522043.786937,
-      "action": "widen",
-      "input": {
-        "terms": [
-          "SQL",
-          "Python"
-        ],
-        "filters": {
-          "city": "Bengaluru",
-          "min_years": 3,
-          "max_years": null
-        }
-      },
-      "output": {
-        "retrieved": 60,
-        "new": 0,
-        "qualified": 3,
-        "provisional": 4
-      },
-      "decision": "too few qualified (3): add adjacent skills as search terms to reach hidden candidates",
-      "tokens": 0,
-      "cost": 0.0,
-      "seconds": 0.0
-    },
-    {
-      "seq": 12,
-      "ts": 1796522045.4294841,
-      "action": "llm_failover",
-      "input": {
-        "failed": [
-          "gemini-3.8-flash: HTTP 429",
-          "gemini-3.7-flash: HTTP 429"
-        ]
-      },
-      "output": {
-        "used": "gemini-3.5-flash-lite"
-      },
-      "decision": "switched model",
-      "tokens": 0,
-      "cost": 0.0,
-      "seconds": 0.0
-    },
-    {
-      "seq": 13,
-      "ts": 1796522045.431693,
-      "action": "llm_call",
-      "input": {
-        "purpose": "advise_strategy",
-        "cached": false
-      },
-      "output": {
-        "chars_out": 242
-      },
-      "decision": null,
-      "tokens": 133,
-      "cost": 0.0,
-      "seconds": 1.643251895904541
-    },
-    {
-      "seq": 14,
-      "ts": 1796522045.4343512,
+      "ts": 1796608450.7675872,
       "action": "reorder",
       "input": {
         "terms": [
@@ -797,7 +775,7 @@
         "retrieved": 60,
         "new": 0,
         "qualified": 3,
-        "provisional": 4
+        "provisional": 5
       },
       "decision": "too few qualified (3): search by rarest must-have first",
       "tokens": 0,
@@ -805,35 +783,209 @@
       "seconds": 0.0
     },
     {
-      "seq": 15,
-      "ts": 1796522045.4349818,
-      "action": "stop",
+      "seq": 10,
+      "ts": 1796608456.757087,
+      "action": "llm_call",
       "input": {
-        "reason": "two rounds with no new candidates"
+        "purpose": "advise_strategy",
+        "cached": false
       },
-      "output": null,
-      "decision": "two rounds with no new candidates",
+      "output": {
+        "chars_out": 242
+      },
+      "decision": null,
+      "tokens": 307,
+      "cost": 0.0,
+      "seconds": 5.985728025436401
+    },
+    {
+      "seq": 11,
+      "ts": 1796608456.763742,
+      "action": "expand_terms",
+      "input": {
+        "terms": [
+          "Python",
+          "SQL",
+          "pandas",
+          "numpy",
+          "pyspark",
+          "django"
+        ],
+        "filters": {
+          "city": "Bengaluru",
+          "min_years": 3,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 6,
+        "qualified": 3,
+        "provisional": 5
+      },
+      "decision": "too few qualified (3): planner added search words pandas, numpy, pyspark, django",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 12,
+      "ts": 1796608461.771126,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 503",
+          "gemini-3.7-flash: HTTP 503"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 13,
+      "ts": 1796608461.775878,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 204
+      },
+      "decision": null,
+      "tokens": 278,
+      "cost": 0.0,
+      "seconds": 5.007626056671143
+    },
+    {
+      "seq": 14,
+      "ts": 1796608461.786425,
+      "action": "relax_filters",
+      "input": {
+        "terms": [
+          "Python",
+          "SQL",
+          "pandas",
+          "numpy",
+          "pyspark",
+          "django"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 39,
+        "qualified": 3,
+        "provisional": 5
+      },
+      "decision": "too few qualified (3): retry search without city/years filters (verdicts still enforce them)",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 15,
+      "ts": 1796608464.016995,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 503",
+          "gemini-3.7-flash: HTTP 429"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
       "tokens": 0,
       "cost": 0.0,
       "seconds": 0.0
     },
     {
       "seq": 16,
-      "ts": 1796522045.4378722,
+      "ts": 1796608464.020735,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 163
+      },
+      "decision": null,
+      "tokens": 264,
+      "cost": 0.0,
+      "seconds": 2.2313430309295654
+    },
+    {
+      "seq": 17,
+      "ts": 1796608464.02479,
+      "action": "widen",
+      "input": {
+        "terms": [
+          "Python",
+          "SQL",
+          "pandas",
+          "numpy",
+          "pyspark",
+          "django"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": null,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 0,
+        "qualified": 3,
+        "provisional": 5
+      },
+      "decision": "too few qualified (3): add adjacent skills as search terms to reach hidden candidates",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 18,
+      "ts": 1796608464.026436,
+      "action": "stop",
+      "input": {
+        "reason": "all strategies tried"
+      },
+      "output": null,
+      "decision": "all strategies tried",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 19,
+      "ts": 1796608464.0323951,
       "action": "run_complete",
       "input": null,
       "output": {
         "qualified": 3,
-        "provisional": 4
+        "provisional": 5
       },
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 3.231153964996338
+      "seconds": 19.148845911026
     },
     {
-      "seq": 17,
-      "ts": 1796522045.440845,
+      "seq": 20,
+      "ts": 1796608464.0372028,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -843,8 +995,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 18,
-      "ts": 1796522045.442951,
+      "seq": 21,
+      "ts": 1796608464.039948,
       "action": "save_shortlist",
       "input": null,
       "output": null,

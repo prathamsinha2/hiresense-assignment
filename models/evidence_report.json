@@ -1,5 +1,53 @@
 {
-  "final_heldout": {
+  "v4_clean_heldout": {
+    "baseline": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "accuracy": 0.5,
+      "n": 72
+    },
+    "model": {
+      "precision": 0.786,
+      "recall": 0.917,
+      "f1": 0.846,
+      "accuracy": 0.833,
+      "n": 72
+    }
+  },
+  "v3_not_clean_for_cue": {
+    "baseline": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "accuracy": 0.5,
+      "n": 72
+    },
+    "model": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "accuracy": 0.833,
+      "n": 72
+    }
+  },
+  "v2_not_clean": {
+    "baseline": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "accuracy": 0.5,
+      "n": 72
+    },
+    "model": {
+      "precision": 0.857,
+      "recall": 1.0,
+      "f1": 0.923,
+      "accuracy": 0.917,
+      "n": 72
+    }
+  },
+  "final_heldout_v1_reused": {
     "baseline": {
       "precision": 0.5,
       "recall": 1.0,
@@ -8,10 +56,10 @@
       "n": 64
     },
     "model": {
-      "precision": 0.727,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1": 0.842,
-      "accuracy": 0.812,
+      "f1": 1.0,
+      "accuracy": 1.0,
       "n": 64
     }
   },
@@ -37,14 +85,14 @@
       "recall": 1.0,
       "f1": 0.994,
       "accuracy": 0.989,
-      "n": 1940
+      "n": 2218
     },
     "model": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "accuracy": 1.0,
-      "n": 1940
+      "precision": 0.999,
+      "recall": 0.95,
+      "f1": 0.974,
+      "accuracy": 0.95,
+      "n": 2218
     }
   }
 }

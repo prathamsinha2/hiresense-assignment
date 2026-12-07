@@ -7,18 +7,8 @@
   "final": {
     "status": "saved",
     "requirements": {
+      "source": "rules",
       "must_haves": [
-        {
-          "kind": "city",
-          "names": [
-            "Bengaluru"
-          ]
-        },
-        {
-          "kind": "years",
-          "min": 5,
-          "max": 8
-        },
         {
           "kind": "skill",
           "name": "Java"
@@ -30,6 +20,17 @@
         {
           "kind": "skill",
           "name": "Distributed Systems"
+        },
+        {
+          "kind": "years",
+          "min": 5,
+          "max": 8
+        },
+        {
+          "kind": "city",
+          "names": [
+            "Bengaluru"
+          ]
         }
       ],
       "preferences": [
@@ -38,23 +39,11 @@
         }
       ],
       "inferred": [
-        "Microservices architecture",
-        "High-level system design",
-        "SQL and NoSQL database experience",
-        "Cloud infrastructure experience (e.g., AWS, GCP)"
+        "Streaming"
       ],
-      "unknowns": [
-        "Work model (remote, hybrid, or on-site)",
-        "Specific frameworks required (e.g., Spring Boot)",
-        "Target compensation band",
-        "Specific domain or industry focus"
-      ],
-      "questions": [
-        "Is this an on-site, hybrid, or remote position in Bengaluru?",
-        "Are specific Java frameworks like Spring Boot required?",
-        "What is the target budget or salary range for this role?"
-      ],
-      "source": "llm"
+      "unknowns": [],
+      "questions": [],
+      "fallback_reason": "timeout: The read operation timed out"
     },
     "pending_changes": {},
     "shortlist": {
@@ -63,34 +52,8 @@
           "id": "P091",
           "name": "Meera Sharma",
           "title": "Platform Engineer",
-          "score": 0.9706,
+          "score": 0.9679,
           "verdicts": [
-            {
-              "verdict": "met",
-              "evidence": {
-                "city": "Bengaluru"
-              },
-              "reason": "city matches",
-              "requirement": {
-                "kind": "city",
-                "names": [
-                  "Bengaluru"
-                ]
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 6,
-                "from_jobs": 6.0
-              },
-              "reason": "6.0 years vs required 5-8",
-              "requirement": {
-                "kind": "years",
-                "min": 5,
-                "max": 8
-              }
-            },
             {
               "verdict": "met",
               "evidence": {
@@ -129,20 +92,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java met; Kafka met; Distributed Systems met",
-          "uncertainty": [
-            "preference not evidenced: product_company"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P055",
-          "name": "Ishaan Iyer",
-          "title": "Senior Software Engineer",
-          "score": 0.9453,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -155,20 +118,20 @@
                   "Bengaluru"
                 ]
               }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 7,
-                "from_jobs": 7.0
-              },
-              "reason": "7.0 years vs required 5-8",
-              "requirement": {
-                "kind": "years",
-                "min": 5,
-                "max": 8
-              }
-            },
+            }
+          ],
+          "rationale": "Java met; Kafka met; Distributed Systems met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P055",
+          "name": "Ishaan Iyer",
+          "title": "Senior Software Engineer",
+          "score": 0.8984,
+          "verdicts": [
             {
               "verdict": "met",
               "evidence": {
@@ -207,20 +170,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java met; Kafka met; Distributed Systems met",
-          "uncertainty": [
-            "preference not evidenced: product_company"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P291",
-          "name": "Ananya Kapoor",
-          "title": "Software Engineer",
-          "score": 0.9453,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 7,
+                "from_jobs": 7.0
+              },
+              "reason": "7.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -233,20 +196,20 @@
                   "Bengaluru"
                 ]
               }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 6,
-                "from_jobs": 6.0
-              },
-              "reason": "6.0 years vs required 5-8",
-              "requirement": {
-                "kind": "years",
-                "min": 5,
-                "max": 8
-              }
-            },
+            }
+          ],
+          "rationale": "Java met; Kafka met; Distributed Systems met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P291",
+          "name": "Ananya Kapoor",
+          "title": "Software Engineer",
+          "score": 0.898,
+          "verdicts": [
             {
               "verdict": "met",
               "evidence": {
@@ -285,20 +248,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java met; Kafka met; Distributed Systems met",
-          "uncertainty": [
-            "preference not evidenced: product_company"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P150",
-          "name": "Meera Nair",
-          "title": "Software Engineer",
-          "score": 0.9275,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -311,20 +274,20 @@
                   "Bengaluru"
                 ]
               }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 5,
-                "from_jobs": 5.0
-              },
-              "reason": "5.0 years vs required 5-8",
-              "requirement": {
-                "kind": "years",
-                "min": 5,
-                "max": 8
-              }
-            },
+            }
+          ],
+          "rationale": "Java met; Kafka met; Distributed Systems met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P150",
+          "name": "Meera Nair",
+          "title": "Software Engineer",
+          "score": 0.8692,
+          "verdicts": [
             {
               "verdict": "met",
               "evidence": {
@@ -363,20 +326,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java met; Kafka met; Distributed Systems met",
-          "uncertainty": [
-            "preference not evidenced: product_company"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P133",
-          "name": "Suresh Singh",
-          "title": "Backend Engineer",
-          "score": 0.8994,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 5,
+                "from_jobs": 5.0
+              },
+              "reason": "5.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -389,20 +352,20 @@
                   "Bengaluru"
                 ]
               }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 6,
-                "from_jobs": 6.0
-              },
-              "reason": "6.0 years vs required 5-8",
-              "requirement": {
-                "kind": "years",
-                "min": 5,
-                "max": 8
-              }
-            },
+            }
+          ],
+          "rationale": "Java met; Kafka met; Distributed Systems met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P133",
+          "name": "Suresh Singh",
+          "title": "Backend Engineer",
+          "score": 0.8245,
+          "verdicts": [
             {
               "verdict": "met",
               "evidence": {
@@ -441,22 +404,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java met; Kafka met; Distributed Systems met",
-          "uncertainty": [
-            "preference not evidenced: product_company"
-          ],
-          "injection_flagged": false
-        }
-      ],
-      "provisional": [
-        {
-          "id": "P266",
-          "name": "Rohan Iyer",
-          "title": "Backend Engineer",
-          "score": 2.8964,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -468,6 +429,60 @@
                 "names": [
                   "Bengaluru"
                 ]
+              }
+            }
+          ],
+          "rationale": "Java met; Kafka met; Distributed Systems met; years met; city met",
+          "uncertainty": [
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        }
+      ],
+      "provisional": [
+        {
+          "id": "P177",
+          "name": "Meera Das",
+          "title": "Backend Engineer",
+          "score": 2.8245,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Java microservices handling 23k requests per second",
+                "job_index": 0,
+                "company": "Rupeeflow"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Java"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Designed Kafka topics and consumer groups for an event-driven pipeline",
+                "job_index": 1,
+                "company": "Quanta Pay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kafka"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Designed distributed services with replication and failover",
+                "job_index": 0,
+                "company": "Rupeeflow"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Distributed Systems"
               }
             },
             {
@@ -483,6 +498,32 @@
                 "max": 8
               }
             },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Java met; Kafka met; Distributed Systems met; years met; city unknown. Also matches preferences: product_company",
+          "uncertainty": [
+            "city: remote, location flexibility not stated"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P266",
+          "name": "Rohan Iyer",
+          "title": "Backend Engineer",
+          "score": 2.8053,
+          "verdicts": [
             {
               "verdict": "unknown",
               "evidence": null,
@@ -517,20 +558,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java unknown; Kafka met; Distributed Systems met. Also matches preferences: product_company",
-          "uncertainty": [
-            "Java: listed in skills but no job shows it"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P035",
-          "name": "Sneha Patel",
-          "title": "Senior Backend Engineer",
-          "score": 0.9344,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -543,20 +584,20 @@
                   "Bengaluru"
                 ]
               }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 8,
-                "from_jobs": 8.0
-              },
-              "reason": "8.0 years vs required 5-8",
-              "requirement": {
-                "kind": "years",
-                "min": 5,
-                "max": 8
-              }
-            },
+            }
+          ],
+          "rationale": "Java unknown; Kafka met; Distributed Systems met; years met; city met. Also matches preferences: product_company",
+          "uncertainty": [
+            "Java: listed in skills but no job shows it"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P035",
+          "name": "Sneha Patel",
+          "title": "Senior Backend Engineer",
+          "score": 0.9102,
+          "verdicts": [
             {
               "verdict": "unknown",
               "evidence": null,
@@ -591,21 +632,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java unknown; Kafka met; Distributed Systems met",
-          "uncertainty": [
-            "Java: listed in skills but no job shows it",
-            "preference not evidenced: product_company"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P117",
-          "name": "Saanvi Menon",
-          "title": "Software Engineer",
-          "score": 0.9232,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 8,
+                "from_jobs": 8.0
+              },
+              "reason": "8.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -618,20 +658,100 @@
                   "Bengaluru"
                 ]
               }
+            }
+          ],
+          "rationale": "Java unknown; Kafka met; Distributed Systems met; years met; city met",
+          "uncertainty": [
+            "Java: listed in skills but no job shows it",
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P156",
+          "name": "Priya Bose",
+          "title": "Senior Backend Engineer",
+          "score": 0.8945,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Java microservices handling 32k requests per second",
+                "job_index": 0,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Java"
+              }
             },
             {
               "verdict": "met",
               "evidence": {
-                "declared": 6,
-                "from_jobs": 6.0
+                "quote": "Operated a Kafka cluster and tuned partitions for throughput",
+                "job_index": 1,
+                "company": "TechNova Outsourcing"
               },
-              "reason": "6.0 years vs required 5-8",
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kafka"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Designed distributed services with replication and failover.",
+                "job_index": 0,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Distributed Systems"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 5,
+                "from_jobs": 5.0
+              },
+              "reason": "5.0 years vs required 5-8",
               "requirement": {
                 "kind": "years",
                 "min": 5,
                 "max": 8
               }
             },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Java met; Kafka met; Distributed Systems met; years met; city unknown",
+          "uncertainty": [
+            "city: remote, location flexibility not stated",
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P117",
+          "name": "Saanvi Menon",
+          "title": "Software Engineer",
+          "score": 0.8486,
+          "verdicts": [
             {
               "verdict": "unknown",
               "evidence": null,
@@ -666,21 +786,20 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
-            }
-          ],
-          "rationale": "city met; years met; Java unknown; Kafka met; Distributed Systems met",
-          "uncertainty": [
-            "Java: listed in skills but no job shows it",
-            "preference not evidenced: product_company"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P178",
-          "name": "Sneha Iyer",
-          "title": "Senior Software Engineer",
-          "score": 0.0,
-          "verdicts": [
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 6,
+                "from_jobs": 6.0
+              },
+              "reason": "6.0 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
             {
               "verdict": "met",
               "evidence": {
@@ -693,20 +812,98 @@
                   "Bengaluru"
                 ]
               }
+            }
+          ],
+          "rationale": "Java unknown; Kafka met; Distributed Systems met; years met; city met",
+          "uncertainty": [
+            "Java: listed in skills but no job shows it",
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P143",
+          "name": "Saanvi Rao",
+          "title": "Senior Backend Engineer",
+          "score": 0.9346,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "quote": "Owned core Java services and reduced p99 latency by 15%",
+                "job_index": 0,
+                "company": "Paywave"
+              },
+              "reason": "last hands-on use is older than 5 years",
+              "requirement": {
+                "kind": "skill",
+                "name": "Java"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kafka"
+              }
             },
             {
               "verdict": "met",
               "evidence": {
-                "declared": 5,
-                "from_jobs": null
+                "quote": "Led design of a horizontally scalable service across regions",
+                "job_index": 1,
+                "company": "Metaline Solutions"
               },
-              "reason": "5 years vs required 5-8",
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Distributed Systems"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 8,
+                "from_jobs": 8.0
+              },
+              "reason": "8.0 years vs required 5-8",
               "requirement": {
                 "kind": "years",
                 "min": 5,
                 "max": 8
               }
             },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Java unknown; Kafka unknown; Distributed Systems met; years met; city unknown",
+          "uncertainty": [
+            "Java: last hands-on use is older than 5 years",
+            "Kafka: listed in skills but no job shows it",
+            "city: remote, location flexibility not stated",
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
+        },
+        {
+          "id": "P178",
+          "name": "Sneha Iyer",
+          "title": "Senior Software Engineer",
+          "score": 0.0,
+          "verdicts": [
             {
               "verdict": "unknown",
               "evidence": null,
@@ -733,9 +930,35 @@
                 "kind": "skill",
                 "name": "Distributed Systems"
               }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 5,
+                "from_jobs": null
+              },
+              "reason": "5 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
             }
           ],
-          "rationale": "city met; years met; Java unknown; Kafka unknown; Distributed Systems unknown",
+          "rationale": "Java unknown; Kafka unknown; Distributed Systems unknown; years met; city met",
           "uncertainty": [
             "Java: no work history to check",
             "Kafka: no work history to check",
@@ -743,14 +966,90 @@
             "preference not evidenced: product_company"
           ],
           "injection_flagged": false
+        },
+        {
+          "id": "P207",
+          "name": "Sneha Rao",
+          "title": "Software Engineer",
+          "score": 0.0,
+          "verdicts": [
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Java"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kafka"
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "no work history to check",
+              "requirement": {
+                "kind": "skill",
+                "name": "Distributed Systems"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 5,
+                "from_jobs": null
+              },
+              "reason": "5 years vs required 5-8",
+              "requirement": {
+                "kind": "years",
+                "min": 5,
+                "max": 8
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Java unknown; Kafka unknown; Distributed Systems unknown; years met; city unknown",
+          "uncertainty": [
+            "Java: no work history to check",
+            "Kafka: no work history to check",
+            "Distributed Systems: no work history to check",
+            "city: remote, location flexibility not stated",
+            "preference not evidenced: product_company"
+          ],
+          "injection_flagged": false
         }
       ],
-      "excluded_failures": 21,
+      "excluded_failures": 27,
       "excluded_examples": [
         {
           "id": "P124",
           "failed": [
             "Distributed Systems: no evidence of the skill in work history"
+          ]
+        },
+        {
+          "id": "P039",
+          "failed": [
+            "Java: no evidence of the skill in work history"
           ]
         },
         {
@@ -760,21 +1059,16 @@
           ]
         },
         {
-          "id": "P052",
+          "id": "P204",
           "failed": [
+            "Java: no evidence of the skill in work history",
             "Kafka: no evidence of the skill in work history"
           ]
         },
         {
-          "id": "P180",
+          "id": "P198",
           "failed": [
-            "Kafka: no evidence of the skill in work history"
-          ]
-        },
-        {
-          "id": "P114",
-          "failed": [
-            "Kafka: no evidence of the skill in work history"
+            "Java: no evidence of the skill in work history"
           ]
         }
       ],
@@ -826,39 +1120,23 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796522038.2904608,
-      "action": "llm_call",
-      "input": {
-        "purpose": "parse_brief",
-        "cached": false
-      },
-      "output": {
-        "chars_out": 897
-      },
-      "decision": null,
-      "tokens": 551,
-      "cost": 0.0,
-      "seconds": 8.931073904037476
-    },
-    {
-      "seq": 2,
-      "ts": 1796522038.292062,
+      "ts": 1796608422.4303591,
       "action": "understand_brief",
       "input": {
         "chars": 169
       },
       "output": {
         "must_haves": 5,
-        "questions": 3
+        "questions": 0
       },
-      "decision": "parser=llm",
+      "decision": "parser=rules_fallback (timeout: The read operation timed out)",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 8.935540914535522
+      "seconds": 60.08465361595154
     },
     {
-      "seq": 3,
-      "ts": 1796522038.3080199,
+      "seq": 2,
+      "ts": 1796608422.458808,
       "action": "search",
       "input": {
         "terms": [
@@ -873,10 +1151,10 @@
         }
       },
       "output": {
-        "retrieved": 31,
-        "new": 31,
+        "retrieved": 41,
+        "new": 41,
         "qualified": 6,
-        "provisional": 4
+        "provisional": 8
       },
       "decision": "initial search on all must-have skills with filters",
       "tokens": 0,
@@ -884,8 +1162,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 4,
-      "ts": 1796522038.308649,
+      "seq": 3,
+      "ts": 1796608422.460028,
       "action": "stop",
       "input": {
         "reason": "enough qualified candidates (6)"
@@ -897,22 +1175,22 @@
       "seconds": 0.0
     },
     {
-      "seq": 5,
-      "ts": 1796522038.3112252,
+      "seq": 4,
+      "ts": 1796608422.4649541,
       "action": "run_complete",
       "input": null,
       "output": {
         "qualified": 6,
-        "provisional": 4
+        "provisional": 8
       },
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.018385887145996094
+      "seconds": 0.03303027153015137
     },
     {
-      "seq": 6,
-      "ts": 1796522038.3137028,
+      "seq": 5,
+      "ts": 1796608422.4680269,
       "action": "feedback",
       "input": [
         {
@@ -932,8 +1210,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 7,
-      "ts": 1796522038.3162491,
+      "seq": 6,
+      "ts": 1796608422.471206,
       "action": "search",
       "input": {
         "terms": [
@@ -948,10 +1226,10 @@
         }
       },
       "output": {
-        "retrieved": 30,
-        "new": 30,
+        "retrieved": 40,
+        "new": 40,
         "qualified": 5,
-        "provisional": 4
+        "provisional": 8
       },
       "decision": "initial search on all must-have skills with filters",
       "tokens": 0,
@@ -959,8 +1237,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 8,
-      "ts": 1796522038.3166022,
+      "seq": 7,
+      "ts": 1796608422.4716349,
       "action": "stop",
       "input": {
         "reason": "enough qualified candidates (5)"
@@ -972,22 +1250,22 @@
       "seconds": 0.0
     },
     {
-      "seq": 9,
-      "ts": 1796522038.317867,
+      "seq": 8,
+      "ts": 1796608422.4730382,
       "action": "run_complete",
       "input": null,
       "output": {
         "qualified": 5,
-        "provisional": 4
+        "provisional": 8
       },
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.003590822219848633
+      "seconds": 0.004368305206298828
     },
     {
-      "seq": 10,
-      "ts": 1796522038.319638,
+      "seq": 9,
+      "ts": 1796608422.47488,
       "action": "feedback_effect",
       "input": {
         "before": [
@@ -1013,8 +1291,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 11,
-      "ts": 1796522038.320999,
+      "seq": 10,
+      "ts": 1796608422.476473,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -1024,8 +1302,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 12,
-      "ts": 1796522038.322598,
+      "seq": 11,
+      "ts": 1796608422.478369,
       "action": "save_shortlist",
       "input": null,
       "output": null,

@@ -63,7 +63,7 @@
           "id": "P279",
           "name": "Vivaan Rao",
           "title": "Platform Engineer",
-          "score": 2.8924,
+          "score": 2.7385,
           "verdicts": [
             {
               "verdict": "met",
@@ -131,81 +131,10 @@
           "injection_flagged": false
         },
         {
-          "id": "P265",
-          "name": "Rahul Rao",
-          "title": "SRE",
-          "score": 2.8515,
-          "verdicts": [
-            {
-              "verdict": "met",
-              "evidence": {
-                "quote": "Built Go services for internal platform tooling",
-                "job_index": 1,
-                "company": "Metaline Solutions"
-              },
-              "reason": "hands-on use in a recent job",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
-                  "Java",
-                  "Python",
-                  "C#",
-                  "Go"
-                ]
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "quote": "Containerised services with Docker and CI pipelines",
-                "job_index": 2,
-                "company": "Globex IT Services"
-              },
-              "reason": "hands-on use in a recent job",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
-                  "Docker",
-                  "Kubernetes"
-                ]
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 13,
-                "from_jobs": 13.0
-              },
-              "reason": "13.0 years vs required 4-+",
-              "requirement": {
-                "kind": "years",
-                "min": 4,
-                "max": null
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "city": "Bengaluru"
-              },
-              "reason": "city matches",
-              "requirement": {
-                "kind": "city",
-                "names": [
-                  "Bengaluru"
-                ]
-              }
-            }
-          ],
-          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes met; years met; city met. Also matches preferences: Kubernetes, Go",
-          "uncertainty": [],
-          "injection_flagged": false
-        },
-        {
           "id": "P289",
           "name": "Nikhil Patel",
           "title": "Platform Engineer",
-          "score": 2.8175,
+          "score": 2.7282,
           "verdicts": [
             {
               "verdict": "met",
@@ -273,10 +202,81 @@
           "injection_flagged": false
         },
         {
+          "id": "P265",
+          "name": "Rahul Rao",
+          "title": "SRE",
+          "score": 2.6899,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Go services for internal platform tooling",
+                "job_index": 1,
+                "company": "Metaline Solutions"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#",
+                  "Go"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 2,
+                "company": "Globex IT Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 13,
+                "from_jobs": 13.0
+              },
+              "reason": "13.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes met; years met; city met. Also matches preferences: Kubernetes, Go",
+          "uncertainty": [],
+          "injection_flagged": false
+        },
+        {
           "id": "P115",
           "name": "Aditya Menon",
           "title": "Platform Engineer",
-          "score": 2.7765,
+          "score": 2.6795,
           "verdicts": [
             {
               "verdict": "met",
@@ -347,7 +347,7 @@
           "id": "P159",
           "name": "Amit Patel",
           "title": "SRE",
-          "score": 2.7765,
+          "score": 2.6795,
           "verdicts": [
             {
               "verdict": "met",
@@ -420,7 +420,7 @@
           "id": "P167",
           "name": "Riya Joshi",
           "title": "Platform Engineer",
-          "score": 2.8515,
+          "score": 2.6899,
           "verdicts": [
             {
               "verdict": "met",
@@ -488,10 +488,84 @@
           "injection_flagged": false
         },
         {
+          "id": "P200",
+          "name": "Rahul Reddy",
+          "title": "Senior Platform Engineer",
+          "score": 1.6899,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Go services for internal platform tooling.",
+                "job_index": 1,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#",
+                  "Go"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 1,
+                "company": "Orbitly"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 9,
+                "from_jobs": 9.0
+              },
+              "reason": "9.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes met; years met; city unknown. Also matches preferences: Go",
+          "uncertainty": [
+            "city: remote, location flexibility not stated",
+            "preference not evidenced: Kubernetes"
+          ],
+          "injection_flagged": false
+        },
+        {
           "id": "P218",
           "name": "Amit Nair",
           "title": "Platform Engineer",
-          "score": 1.9348,
+          "score": 1.6899,
           "verdicts": [
             {
               "verdict": "met",
@@ -565,7 +639,7 @@
           "id": "P299",
           "name": "Kabir Menon",
           "title": "Senior Platform Engineer",
-          "score": 1.7681,
+          "score": 1.6899,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -632,92 +706,17 @@
           "injection_flagged": false
         },
         {
-          "id": "P268",
-          "name": "Arjun Sharma",
-          "title": "Software Engineer",
-          "score": 0.8788,
+          "id": "P156",
+          "name": "Priya Bose",
+          "title": "Senior Backend Engineer",
+          "score": 0.7764,
           "verdicts": [
             {
               "verdict": "met",
               "evidence": {
-                "quote": "Owned core Java services and reduced p99 latency by 23%",
+                "quote": "Built Java microservices handling 32k requests per second",
                 "job_index": 0,
-                "company": "Nimbus Apps"
-              },
-              "reason": "hands-on use in a recent job",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
-                  "Java",
-                  "Python",
-                  "C#",
-                  "Go"
-                ]
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "quote": "Containerised services with Docker and CI pipelines.",
-                "job_index": 1,
-                "company": "Rupeeflow"
-              },
-              "reason": "hands-on use in a recent job",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
-                  "Docker",
-                  "Kubernetes"
-                ]
-              }
-            },
-            {
-              "verdict": "unknown",
-              "evidence": {
-                "declared": 15,
-                "from_jobs": 4.0
-              },
-              "reason": "declared years contradict job dates",
-              "requirement": {
-                "kind": "years",
-                "min": 4,
-                "max": null
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "city": "Bengaluru"
-              },
-              "reason": "city matches",
-              "requirement": {
-                "kind": "city",
-                "names": [
-                  "Bengaluru"
-                ]
-              }
-            }
-          ],
-          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes met; years unknown; city met",
-          "uncertainty": [
-            "years: declared years contradict job dates",
-            "preference not evidenced: Kubernetes",
-            "preference not evidenced: Go"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P166",
-          "name": "Saanvi Mehta",
-          "title": "Senior Software Engineer",
-          "score": 0.8368,
-          "verdicts": [
-            {
-              "verdict": "met",
-              "evidence": {
-                "quote": "Built Java microservices handling 28k requests per second",
-                "job_index": 1,
-                "company": "Brightcart"
+                "company": "Orbitly"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -734,8 +733,8 @@
               "verdict": "met",
               "evidence": {
                 "quote": "Containerised services with Docker and CI pipelines",
-                "job_index": 1,
-                "company": "Brightcart"
+                "job_index": 0,
+                "company": "Orbitly"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -747,12 +746,12 @@
               }
             },
             {
-              "verdict": "unknown",
+              "verdict": "met",
               "evidence": {
-                "declared": 20,
-                "from_jobs": 8.0
+                "declared": 5,
+                "from_jobs": 5.0
               },
-              "reason": "declared years contradict job dates",
+              "reason": "5.0 years vs required 4-+",
               "requirement": {
                 "kind": "years",
                 "min": 4,
@@ -760,11 +759,11 @@
               }
             },
             {
-              "verdict": "met",
+              "verdict": "unknown",
               "evidence": {
-                "city": "Bengaluru"
+                "city": "Remote"
               },
-              "reason": "city matches",
+              "reason": "remote, location flexibility not stated",
               "requirement": {
                 "kind": "city",
                 "names": [
@@ -773,20 +772,94 @@
               }
             }
           ],
-          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes met; years unknown; city met",
+          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes met; years met; city unknown",
           "uncertainty": [
-            "years: declared years contradict job dates",
-            "profile text contained instruction-like content, which was removed and ignored",
+            "city: remote, location flexibility not stated",
             "preference not evidenced: Kubernetes",
             "preference not evidenced: Go"
           ],
-          "injection_flagged": true
+          "injection_flagged": false
+        },
+        {
+          "id": "P161",
+          "name": "Deepak Rao",
+          "title": "Software Engineer",
+          "score": 0.7559,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built C# and .NET services for enterprise clients.",
+                "job_index": 2,
+                "company": "Trustpay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#",
+                  "Go"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Containerised services with Docker and CI pipelines",
+                "job_index": 2,
+                "company": "Trustpay"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 16,
+                "from_jobs": 16.0
+              },
+              "reason": "16.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            }
+          ],
+          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes met; years met; city unknown",
+          "uncertainty": [
+            "city: remote, location flexibility not stated",
+            "preference not evidenced: Kubernetes",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
         },
         {
           "id": "P117",
           "name": "Saanvi Menon",
           "title": "Software Engineer",
-          "score": 0.7681,
+          "score": 0.6899,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -857,7 +930,7 @@
           "id": "P266",
           "name": "Rohan Iyer",
           "title": "Backend Engineer",
-          "score": 0.7681,
+          "score": 0.6899,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -928,7 +1001,7 @@
           "id": "P300",
           "name": "Arjun Menon",
           "title": "SRE",
-          "score": 1.7681,
+          "score": 1.6899,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -996,11 +1069,29 @@
           "injection_flagged": false
         },
         {
-          "id": "P174",
-          "name": "Ananya Singh",
-          "title": "Senior Backend Engineer",
-          "score": 0.7681,
+          "id": "P076",
+          "name": "Deepak Das",
+          "title": "Senior ML Engineer",
+          "score": 0.9069,
           "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Python APIs and batch jobs for analytics.",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Java",
+                  "Python",
+                  "C#",
+                  "Go"
+                ]
+              }
+            },
             {
               "verdict": "unknown",
               "evidence": null,
@@ -1008,92 +1099,6 @@
               "requirement": {
                 "kind": "skill",
                 "any_of": [
-                  "Java",
-                  "Python",
-                  "C#",
-                  "Go"
-                ]
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "quote": "Containerised services with Docker and CI pipelines",
-                "job_index": 0,
-                "company": "Kiraya Tech"
-              },
-              "reason": "hands-on use in a recent job",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
-                  "Docker",
-                  "Kubernetes"
-                ]
-              }
-            },
-            {
-              "verdict": "unknown",
-              "evidence": {
-                "declared": 9,
-                "from_jobs": 2.0
-              },
-              "reason": "declared years contradict job dates",
-              "requirement": {
-                "kind": "years",
-                "min": 4,
-                "max": null
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "city": "Bengaluru"
-              },
-              "reason": "city matches",
-              "requirement": {
-                "kind": "city",
-                "names": [
-                  "Bengaluru"
-                ]
-              }
-            }
-          ],
-          "rationale": "Java/Python/C#/Go unknown; Docker/Kubernetes met; years unknown; city met",
-          "uncertainty": [
-            "Java/Python/C#/Go: listed in skills but no job shows it",
-            "years: declared years contradict job dates",
-            "preference not evidenced: Kubernetes",
-            "preference not evidenced: Go"
-          ],
-          "injection_flagged": false
-        },
-        {
-          "id": "P004",
-          "name": "Sneha Reddy",
-          "title": "Data Engineer",
-          "score": 0.0,
-          "verdicts": [
-            {
-              "verdict": "unknown",
-              "evidence": null,
-              "reason": "no work history to check",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
-                  "Java",
-                  "Python",
-                  "C#",
-                  "Go"
-                ]
-              }
-            },
-            {
-              "verdict": "unknown",
-              "evidence": null,
-              "reason": "no work history to check",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
                   "Docker",
                   "Kubernetes"
                 ]
@@ -1102,10 +1107,10 @@
             {
               "verdict": "met",
               "evidence": {
-                "declared": 6,
-                "from_jobs": null
+                "declared": 16,
+                "from_jobs": 16.0
               },
-              "reason": "6 years vs required 4-+",
+              "reason": "16.0 years vs required 4-+",
               "requirement": {
                 "kind": "years",
                 "min": 4,
@@ -1113,11 +1118,11 @@
               }
             },
             {
-              "verdict": "met",
+              "verdict": "unknown",
               "evidence": {
-                "city": "Bengaluru"
+                "city": "Remote"
               },
-              "reason": "city matches",
+              "reason": "remote, location flexibility not stated",
               "requirement": {
                 "kind": "city",
                 "names": [
@@ -1126,17 +1131,17 @@
               }
             }
           ],
-          "rationale": "Java/Python/C#/Go unknown; Docker/Kubernetes unknown; years met; city met",
+          "rationale": "Java/Python/C#/Go met; Docker/Kubernetes unknown; years met; city unknown",
           "uncertainty": [
-            "Java/Python/C#/Go: no work history to check",
-            "Docker/Kubernetes: no work history to check",
+            "Docker/Kubernetes: listed in skills but no job shows it",
+            "city: remote, location flexibility not stated",
             "preference not evidenced: Kubernetes",
             "preference not evidenced: Go"
           ],
           "injection_flagged": false
         }
       ],
-      "excluded_failures": 13,
+      "excluded_failures": 15,
       "excluded_examples": [
         {
           "id": "P060",
@@ -1163,7 +1168,7 @@
           ]
         },
         {
-          "id": "P111",
+          "id": "P034",
           "failed": [
             "Java/Python/C#/Go: no evidence of the skill in work history"
           ]
@@ -1193,7 +1198,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796607548.618321,
+      "ts": 1796608604.115156,
       "action": "understand_brief",
       "input": {
         "chars": 207
@@ -1205,11 +1210,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0009100437164306641
+      "seconds": 0.0008947849273681641
     },
     {
       "seq": 2,
-      "ts": 1796607548.6238122,
+      "ts": 1796608604.121143,
       "action": "search",
       "input": {
         "terms": [
@@ -1229,8 +1234,8 @@
       "output": {
         "retrieved": 60,
         "new": 60,
-        "qualified": 35,
-        "provisional": 12
+        "qualified": 30,
+        "provisional": 15
       },
       "decision": "initial search on all must-have skills with filters",
       "tokens": 0,
@@ -1239,34 +1244,34 @@
     },
     {
       "seq": 3,
-      "ts": 1796607548.624151,
+      "ts": 1796608604.121574,
       "action": "stop",
       "input": {
-        "reason": "enough qualified candidates (35)"
+        "reason": "enough qualified candidates (30)"
       },
       "output": null,
-      "decision": "enough qualified candidates (35)",
+      "decision": "enough qualified candidates (30)",
       "tokens": 0,
       "cost": 0.0,
       "seconds": 0.0
     },
     {
       "seq": 4,
-      "ts": 1796607548.62724,
+      "ts": 1796608604.125026,
       "action": "run_complete",
       "input": null,
       "output": {
-        "qualified": 35,
-        "provisional": 12
+        "qualified": 30,
+        "provisional": 15
       },
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.008471965789794922
+      "seconds": 0.009404182434082031
     },
     {
       "seq": 5,
-      "ts": 1796607548.629607,
+      "ts": 1796608604.127073,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -1277,7 +1282,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796607548.631072,
+      "ts": 1796608604.128684,
       "action": "save_shortlist",
       "input": null,
       "output": null,

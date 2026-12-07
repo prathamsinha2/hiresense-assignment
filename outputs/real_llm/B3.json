@@ -66,7 +66,7 @@
           "id": "P087",
           "name": "Meera Sharma",
           "title": "Senior ML Engineer",
-          "score": 0.8957,
+          "score": 0.8226,
           "verdicts": [
             {
               "verdict": "met",
@@ -185,7 +185,7 @@
           "id": "P076",
           "name": "Deepak Das",
           "title": "Senior ML Engineer",
-          "score": 0.9084,
+          "score": 0.799,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -297,7 +297,7 @@
           "id": "P019",
           "name": "Rahul Reddy",
           "title": "Senior ML Engineer",
-          "score": 0.8459,
+          "score": 0.729,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -542,6 +542,7 @@
       ],
       "strategies_tried": [
         "SEARCH",
+        "EXPAND_TERMS",
         "RELAX_FILTERS",
         "REORDER",
         "WIDEN"
@@ -571,7 +572,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796522045.637841,
+      "ts": 1796608464.25295,
       "action": "understand_brief",
       "input": {
         "chars": 241
@@ -583,11 +584,11 @@
       "decision": "parser=rules_fallback (LLMError: could not get valid JSON: no JSON object found)",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0010309219360351562
+      "seconds": 0.0010380744934082031
     },
     {
       "seq": 2,
-      "ts": 1796522045.645416,
+      "ts": 1796608464.260162,
       "action": "search",
       "input": {
         "terms": [
@@ -616,7 +617,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796522046.662069,
+      "ts": 1796608465.7634718,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -634,23 +635,89 @@
     },
     {
       "seq": 4,
-      "ts": 1796522046.666543,
+      "ts": 1796608465.766984,
       "action": "llm_call",
       "input": {
         "purpose": "advise_strategy",
         "cached": false
       },
       "output": {
-        "chars_out": 178
+        "chars_out": 296
       },
       "decision": null,
-      "tokens": 127,
+      "tokens": 450,
       "cost": 0.0,
-      "seconds": 1.0190062522888184
+      "seconds": 1.5050749778747559
     },
     {
       "seq": 5,
-      "ts": 1796522046.6767411,
+      "ts": 1796608465.7697148,
+      "action": "expand_terms",
+      "input": {
+        "terms": [
+          "Machine Learning",
+          "Python",
+          "Kubernetes",
+          "Feature Store",
+          "Streaming",
+          "Feast",
+          "Hopsworks",
+          "ML Feature Store"
+        ],
+        "filters": {
+          "city": null,
+          "min_years": 6,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 60,
+        "new": 0,
+        "qualified": 1,
+        "provisional": 3
+      },
+      "decision": "too few qualified (1): planner added search words Feature Store, Feast, Hopsworks, ML Feature Store",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 6,
+      "ts": 1796608467.115834,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 429",
+          "gemini-3.7-flash: HTTP 429"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 7,
+      "ts": 1796608467.119186,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 252
+      },
+      "decision": null,
+      "tokens": 401,
+      "cost": 0.0,
+      "seconds": 1.3461220264434814
+    },
+    {
+      "seq": 8,
+      "ts": 1796608467.126865,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -658,7 +725,10 @@
           "Python",
           "Kubernetes",
           "Feature Store",
-          "Streaming"
+          "Streaming",
+          "Feast",
+          "Hopsworks",
+          "ML Feature Store"
         ],
         "filters": {
           "city": null,
@@ -678,8 +748,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 6,
-      "ts": 1796522048.189501,
+      "seq": 9,
+      "ts": 1796608468.619829,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -696,24 +766,24 @@
       "seconds": 0.0
     },
     {
-      "seq": 7,
-      "ts": 1796522048.191696,
+      "seq": 10,
+      "ts": 1796608468.62379,
       "action": "llm_call",
       "input": {
         "purpose": "advise_strategy",
         "cached": false
       },
       "output": {
-        "chars_out": 192
+        "chars_out": 223
       },
       "decision": null,
-      "tokens": 121,
+      "tokens": 391,
       "cost": 0.0,
-      "seconds": 1.512721061706543
+      "seconds": 1.4943180084228516
     },
     {
-      "seq": 8,
-      "ts": 1796522048.19584,
+      "seq": 11,
+      "ts": 1796608468.629056,
       "action": "reorder",
       "input": {
         "terms": [
@@ -741,8 +811,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 9,
-      "ts": 1796522049.833643,
+      "seq": 12,
+      "ts": 1796608470.006639,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -759,24 +829,24 @@
       "seconds": 0.0
     },
     {
-      "seq": 10,
-      "ts": 1796522049.835886,
+      "seq": 13,
+      "ts": 1796608470.0093088,
       "action": "llm_call",
       "input": {
         "purpose": "advise_strategy",
         "cached": false
       },
       "output": {
-        "chars_out": 135
+        "chars_out": 155
       },
       "decision": null,
-      "tokens": 97,
+      "tokens": 363,
       "cost": 0.0,
-      "seconds": 1.638597011566162
+      "seconds": 1.377549171447754
     },
     {
-      "seq": 11,
-      "ts": 1796522049.8394501,
+      "seq": 14,
+      "ts": 1796608470.012608,
       "action": "widen",
       "input": {
         "terms": [
@@ -805,8 +875,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 12,
-      "ts": 1796522049.840215,
+      "seq": 15,
+      "ts": 1796608470.013601,
       "action": "stop",
       "input": {
         "reason": "all strategies tried"
@@ -818,8 +888,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 13,
-      "ts": 1796522049.847879,
+      "seq": 16,
+      "ts": 1796608470.0226712,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -829,11 +899,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 4.2095630168914795
+      "seconds": 5.769245147705078
     },
     {
-      "seq": 14,
-      "ts": 1796522049.850755,
+      "seq": 17,
+      "ts": 1796608470.025277,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -843,8 +913,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 15,
-      "ts": 1796522049.852669,
+      "seq": 18,
+      "ts": 1796608470.027265,
       "action": "save_shortlist",
       "input": null,
       "output": null,

@@ -32,6 +32,16 @@ EXPOSURE = ("attend", "exposure", "alongside", "familiar", "course", "tutorial",
             "interested", "certification", "related to")
 
 
+# Activity that mentions a skill but is not engineering work (admin, procurement, events, reporting).
+# Verbs like "wrote" or "built" are not enough on their own: a deck or a glossary can be "built".
+NONWORK = ("slide", "deck", "invoice", "budget", "vendor", "supplier", "contract", "licen", "purchase",
+           "procure", "quotation", "meetup", "conference", "workshop", "webinar", "talk", "present",
+           "documentation", "glossary", "release note", "hackathon", "bootcamp", "calendar", "agenda",
+           "minutes", "pricing", "feedback", "summar", "newsletter", "wiki", "onboarding", "recruit",
+           "interview", "stakeholder", "steering", "correspondence", "forum", "moderat", "venue",
+           "catering", "interests", "complaint", "booked", "scheduled", "sourced")
+
+
 def mask(sentence, skill):
     pat = re.escape(skill)
     return re.sub(pat, " <S> ", sentence, flags=re.I)
@@ -50,6 +60,8 @@ def features(sentence, skill):
         f["cue:action"] = 1.0
     if any(re.search(r"\b" + e, low) for e in EXPOSURE):
         f["cue:exposure"] = 1.0
+    if any(re.search(r"\b" + n, low) for n in NONWORK):
+        f["cue:nonwork"] = 1.0
     return f
 
 
@@ -58,6 +70,7 @@ class EvidenceModel:
         self.w = w or {}
         self.b = b
         self._cache = {}  # same sentence+skill recurs across search rounds and ranking
+        self.ff = None  # optional feature filter, used only for ablation experiments
 
     def score(self, sentence, skill):
         key = (sentence, skill)
@@ -69,7 +82,9 @@ class EvidenceModel:
         return val
 
     def _score(self, sentence, skill):
-        z = self.b + sum(self.w.get(k, 0.0) * v for k, v in features(sentence, skill).items())
+        f = features(sentence, skill)
+        f = self.ff(f) if self.ff else f
+        z = self.b + sum(self.w.get(k, 0.0) * v for k, v in f.items())
         return 1.0 / (1.0 + math.exp(-max(min(z, 30), -30)))
 
     def predict(self, sentence, skill, threshold=0.5):
@@ -77,7 +92,7 @@ class EvidenceModel:
 
     def fit(self, data, epochs=60, lr=0.3, l2=1e-3, seed=0):
         rng = random.Random(seed)
-        rows = [(features(s, sk), y) for sk, s, y in data]
+        rows = [((self.ff(features(s, sk)) if self.ff else features(s, sk)), y) for sk, s, y in data]
         for _ in range(epochs):
             rng.shuffle(rows)
             for f, y in rows:

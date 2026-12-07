@@ -82,7 +82,8 @@ class Index:
             if pid in exclude:
                 continue
             p = self.profiles[pid]
-            if city and p.get("city") and p["city"].lower() != city.lower():
+            # Remote or missing city is unknown, not a failure: keep it so it can be shown as provisional.
+            if city and p.get("city") and p["city"].lower() not in (city.lower(), "remote"):
                 continue
             y = p.get("years_experience")
             if y is not None and ((min_years is not None and y < min_years) or

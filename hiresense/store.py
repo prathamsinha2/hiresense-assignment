@@ -19,7 +19,15 @@ CREATE TABLE IF NOT EXISTS shortlists(session_id TEXT, saved REAL, payload TEXT)
 """
 
 
-class Store:
+
+class StorePort:
+    """The only persistence surface the Service uses. SQLite implements it here; a Postgres
+    implementation only has to provide these methods, so no other module changes (see the
+    10M-profile design in ENGINEERING_NOTE.md). Methods: new_session, get_state, set_state, trace,
+    get_traces, cache_get, cache_set, idem_get, idem_set, save_shortlist, get_shortlist."""
+
+
+class Store(StorePort):
     def __init__(self, path):
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.executescript(SCHEMA)

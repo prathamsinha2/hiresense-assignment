@@ -43,9 +43,12 @@ def report(name, pairs, model):
 
 
 if __name__ == "__main__":
-    model = EvidenceModel().fit(D.train_set())
+    model = EvidenceModel().fit(D.train_set_v2())
     model.save()
-    res = {"final_heldout": report("final held-out (used once)", D.final_set(), model),
+    res = {"v4_clean_heldout": report("V4 held-out (clean, used once)", D.v4_test_set(), model),
+           "v3_not_clean_for_cue": report("V3 (words overlap the cue lexicon)", D.v3_test_set(), model),
+           "v2_not_clean": report("V2 (looked at before retraining)", D.v2_test_set(), model),
+           "final_heldout_v1_reused": report("V1 final (reused)", D.final_set(), model),
            "unseen_templates": report("unseen templates", D.test_set(), model),
            "generated_profiles": report("generated profile sentences", corpus_pairs(), model)}
     json.dump(res, open(os.path.join(ROOT, "models", "evidence_report.json"), "w"), indent=2)

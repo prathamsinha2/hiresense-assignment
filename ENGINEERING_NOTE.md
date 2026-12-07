@@ -4,6 +4,10 @@ Agentic shortlist service for HireSense. Python 3.9+, standard library only (no 
 
 ## 1. Architecture
 
+![Architecture diagram](docs/architecture.svg)
+
+Text version:
+
 ```
  recruiter / test script                    independent MCP client
         |  HTTP (hiresense/api.py)                 |  JSON-RPC stdio (hiresense/mcp_server.py)
@@ -49,6 +53,21 @@ If there is no key, or the model returns junk, the rules parser and the determin
 Honest reading: the classifier clearly beats keyword presence, but 81% is not high. Its mistakes are false positives on exposure phrasing it has not seen (for example "Sent weekly updates about X"). The assess step still limits damage, because a skill is `met` only with recent dates and a quote that exists verbatim in the profile.
 
 Note: the first version scored recall 0.333 on unseen phrasings ({"precision": 0.667, "recall": 0.333, "f1": 0.444, "accuracy": 0.583, "n": 48}) because it only learned the training words. Adding cue features fixed that. The cue lists were written after seeing those dev sentences, so the dev numbers are optimistic; only the final held-out number above is clean.
+
+### Classifier v2 (retrained, cross-validated, ablated)
+
+What changed: 24 more training templates in different wording (including hard negatives that contain action verbs, such as "wrote documentation about X"), and a third cue feature for non-engineering activity (slides, invoices, procurement, meetups, reporting). Evaluation uses template-grouped 5-fold cross-validation (whole templates held out, because ordinary cross-validation leaks: the same template appears in train and test folds and scored a meaningless 1.0), plus fresh held-out sets written before each change.
+
+| Check | Result |
+|---|---|
+| Template-grouped CV, before the non-work cue | 0.75 (no cues 0.732, no bigrams 0.803, unigrams only 0.732) |
+| Template-grouped CV, with the non-work cue | 0.894 (optimistic: the cue words were shaped by the training templates) |
+| **V4 held-out, written after the cue was frozen, used once** | **old model 0.792, new model 0.833, mention-only baseline 0.500 (n=72)** |
+| V3 (its words overlap the cue lexicon, so not clean for it) | 0.750 before, 0.833 after |
+| V2 (looked at before retraining, not clean) | 0.750 before, 0.917 after |
+| Real sentences in the generated profiles (n=2,218) | recall 0.95 (mention-only 0.989: those sentences are almost all hands-on, so a classifier can only lose here) |
+
+Honest reading: on the one clean set the gain is 4 points (about 3 sentences of 72), so it is small. The measured result of the ablation is that bigrams do not help; they were kept because dropping them gave no gain once the new cue was in. Generated-profile recall dropped because sentences like "Worked with X in day-to-day delivery" now score below 0.5; training on the generator's own wording would fix that but would leak the test, so it was not done. End-to-end results (unqualified shortlisted, NDCG, label agreement) did not change.
 
 ## 5. Evaluation
 
@@ -128,6 +147,25 @@ Results after both fixes (SQL aliases from 5a-2 included), share of profiles whe
 
 Silver-oracle results are unchanged: 0 unqualified people shortlisted, NDCG@5 1.0 on all five briefs. Tests: 67 pass. The dev-row gain (0.85 to 0.93) is the most meaningful comparison; the held-out gains are 1 to 2 profiles and are not evidence of a real difference. Remaining known limits are the ones in section 10.
 
+## 5d. Cost and quality against an "LLM judges every candidate" baseline (real model, measured)
+
+`eval/llm_judge_baseline.py` asks the real model (Gemini free tier) to classify one candidate per call with the same rubric wording, on 20 labelled dev profiles (12 from B1, 8 from B5), and compares the labels:
+
+| System | Agreement with labels (n=20) | LLM calls per candidate | Tokens per candidate |
+|---|---|---|---|
+| LLM judges every candidate | 0.75 | 1 | 421 (median 2.0 s per call) |
+| Hybrid (this system) | 0.90 | 0 | 0 |
+
+Scaling (an **estimate**, not a measurement): the agent assessed 41 to 102 candidates per brief, so judging each with the model would cost about 17,000 to 43,000 tokens per brief (166,000 for all five). The hybrid system's real-model run used 6,295 tokens in total for all five briefs (16 calls: brief parsing and planning). That is roughly 96% fewer tokens, well past the 50% stretch goal, with higher agreement. Limits: n=20 is small; the judge prompt was not tuned; the AI-drafted labels are shared by both systems; a smarter LLM-only design (judge only the top 20 BM25 hits) would cost about 8,400 tokens per brief, still about 4 to 5 times the hybrid's; free-tier dollar cost is 0 for both.
+
+## 5e. Semantic reranker (tried, not adopted)
+
+`hiresense/rerank.py` fuses BM25 with character-trigram TF-IDF cosine by reciprocal rank fusion. `eval/rerank_eval.py` measures recall of silver-oracle relevant candidates (qualified or provisional) in the top 10 and top 20: BM25 0.147 and 0.255, fused 0.118 and 0.235. It does not beat BM25 on this data, so the agent does not use it. A neural embedding model would be the production choice; this is the stdlib stand-in and the negative result is reported.
+
+## 5f. LLM planner on the real model
+
+The agent has a fourth action, `EXPAND_TERMS`, available only when a model advisor is present. The planner sees only counts of met / unknown / not-met per requirement and the action names (never profile text), then may pick the next action and propose up to four extra search words. Code validates the action and each word (letters, digits, up to three words; anything else is dropped); the words only widen retrieval, and evidence is still judged by code. Real run (`outputs/real_llm/`): B2 planner added "pandas, numpy, pyspark, django", B3 "Feature Store, Feast, Hopsworks, ML Feature Store", B4 "PCI, PCI DSS compliance, PCI-DSS security, payment card industry"; the run used 16 model calls and 6,295 tokens, with model failover on quota errors and two safe rules fallbacks (B1 timeout, B3 invalid JSON). The offline default policy is unchanged, so offline results do not depend on a model.
+
 ## 5b. Real-model run (Gemini, free tier)
 
 Brief understanding was scored against the must-haves written in `labels/RUBRIC.md` (`eval/llm_parse_eval.py`, model `%s`). Cost is $0 because it is a free tier; no price was measured.
@@ -197,7 +235,8 @@ Recruiter feedback (`exclude` a person, `prefer` a signal) changes **session rul
 - The oracle shares assumptions with the system (same vocabulary, same recency rule). The labels in section 5a are AI-drafted, not human, so a human review of the held-out rows is still the real test.
 - The "product company" preference is a name heuristic (company names containing services/consulting/outsourcing/solutions), which real data would break.
 - The real-model path was exercised on one provider (Gemini free tier) and one run per brief, with a small number of calls. Latency (6-15 s per call) and quality will differ on other models.
-- BM25 plus aliases only; there is no embedding retrieval, so synonyms outside the vocabulary are missed.
+- BM25 plus aliases; no neural embedding retrieval (a char-trigram reranker was tried and did not help, section 5e), so synonyms outside the vocabulary are missed unless the model planner suggests them.
+- Remote or missing city is now kept by the search filter and judged unknown, instead of being dropped.
 
 ## 11. Design for 10M profiles and 1,000 concurrent users
 

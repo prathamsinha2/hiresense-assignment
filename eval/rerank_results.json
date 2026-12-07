@@ -1,0 +1,47 @@
+{
+  "B1": {
+    "relevant": 16,
+    "bm25_recall@10": 0.125,
+    "bm25_recall@20": 0.312,
+    "fused_recall@10": 0.125,
+    "fused_recall@20": 0.375
+  },
+  "B2": {
+    "relevant": 11,
+    "bm25_recall@10": 0.273,
+    "bm25_recall@20": 0.636,
+    "fused_recall@10": 0.182,
+    "fused_recall@20": 0.364
+  },
+  "B3": {
+    "relevant": 5,
+    "bm25_recall@10": 0.2,
+    "bm25_recall@20": 0.4,
+    "fused_recall@10": 0.2,
+    "fused_recall@20": 0.4
+  },
+  "B4": {
+    "relevant": 3,
+    "bm25_recall@10": 0.333,
+    "bm25_recall@20": 0.333,
+    "fused_recall@10": 0.333,
+    "fused_recall@20": 0.667
+  },
+  "B5": {
+    "relevant": 67,
+    "bm25_recall@10": 0.119,
+    "bm25_recall@20": 0.164,
+    "fused_recall@10": 0.09,
+    "fused_recall@20": 0.149
+  },
+  "all": {
+    "bm25": {
+      "recall@10": 0.147,
+      "recall@20": 0.255
+    },
+    "fused": {
+      "recall@10": 0.118,
+      "recall@20": 0.235
+    }
+  }
+}

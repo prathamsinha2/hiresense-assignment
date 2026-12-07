@@ -40,18 +40,17 @@
         }
       ],
       "inferred": [
-        "Experience running containerized workloads in production",
-        "Backend service development experience"
+        "Experience with containerized production environments",
+        "Backend service development expertise"
       ],
       "unknowns": [
-        "Company name and industry",
-        "Compensation and benefits",
-        "Remote or hybrid work policy",
+        "Company industry and size",
+        "Exact compensation range",
         "Specific cloud provider (AWS, GCP, Azure)"
       ],
       "questions": [
-        "Is there a preferred cloud platform (AWS, GCP, Azure) for the Kubernetes infrastructure?",
-        "What is the remote work policy (onsite in Bengaluru, hybrid, or remote)?"
+        "Is there a preferred cloud platform (AWS, GCP, Azure)?",
+        "Is remote work an option or is this strictly on-site in Bengaluru?"
       ],
       "source": "llm"
     },
@@ -59,10 +58,78 @@
     "shortlist": {
       "ranked": [
         {
+          "id": "P279",
+          "name": "Vivaan Rao",
+          "title": "Platform Engineer",
+          "score": 1.7852,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 11,
+                "from_jobs": 11.0
+              },
+              "reason": "11.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "city": "Bengaluru"
+              },
+              "reason": "city matches",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Go services for internal platform tooling",
+                "job_index": 0,
+                "company": "InfoBridge Services"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
+          "uncertainty": [],
+          "injection_flagged": false
+        },
+        {
           "id": "P265",
           "name": "Rahul Rao",
           "title": "SRE",
-          "score": 1.9003,
+          "score": 1.7693,
           "verdicts": [
             {
               "verdict": "met",
@@ -127,10 +194,10 @@
           "injection_flagged": false
         },
         {
-          "id": "P279",
-          "name": "Vivaan Rao",
-          "title": "Platform Engineer",
-          "score": 1.8775,
+          "id": "P159",
+          "name": "Amit Patel",
+          "title": "SRE",
+          "score": 1.7432,
           "verdicts": [
             {
               "verdict": "met",
@@ -162,8 +229,8 @@
               "verdict": "met",
               "evidence": {
                 "quote": "Ran production workloads on Kubernetes with autoscaling",
-                "job_index": 0,
-                "company": "InfoBridge Services"
+                "job_index": 1,
+                "company": "Kiraya Tech"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -174,9 +241,9 @@
             {
               "verdict": "met",
               "evidence": {
-                "quote": "Built Go services for internal platform tooling",
-                "job_index": 0,
-                "company": "InfoBridge Services"
+                "quote": "Wrote high-throughput Go services with gRPC",
+                "job_index": 1,
+                "company": "Kiraya Tech"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -195,18 +262,18 @@
           "injection_flagged": false
         },
         {
-          "id": "P115",
-          "name": "Aditya Menon",
-          "title": "Platform Engineer",
-          "score": 1.838,
+          "id": "P282",
+          "name": "Priya Menon",
+          "title": "SRE",
+          "score": 1.7432,
           "verdicts": [
             {
               "verdict": "met",
               "evidence": {
-                "declared": 4,
-                "from_jobs": 4.0
+                "declared": 5,
+                "from_jobs": 5.0
               },
-              "reason": "4.0 years vs required 4-+",
+              "reason": "5.0 years vs required 4-+",
               "requirement": {
                 "kind": "years",
                 "min": 4,
@@ -229,9 +296,9 @@
             {
               "verdict": "met",
               "evidence": {
-                "quote": "Managed Kubernetes deployments and Helm charts",
+                "quote": "Ran production workloads on Kubernetes with autoscaling",
                 "job_index": 0,
-                "company": "Quanta Pay"
+                "company": "TechNova Outsourcing"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -244,7 +311,7 @@
               "evidence": {
                 "quote": "Wrote high-throughput Go services with gRPC",
                 "job_index": 0,
-                "company": "Quanta Pay"
+                "company": "TechNova Outsourcing"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -263,10 +330,10 @@
           "injection_flagged": false
         },
         {
-          "id": "P270",
-          "name": "Aarav Patel",
-          "title": "Senior Platform Engineer",
-          "score": 1.838,
+          "id": "P289",
+          "name": "Nikhil Patel",
+          "title": "Platform Engineer",
+          "score": 1.7432,
           "verdicts": [
             {
               "verdict": "met",
@@ -297,77 +364,9 @@
             {
               "verdict": "met",
               "evidence": {
-                "quote": "Managed Kubernetes deployments and Helm charts.",
-                "job_index": 0,
-                "company": "Metaline Solutions"
-              },
-              "reason": "hands-on use in a recent job",
-              "requirement": {
-                "kind": "skill",
-                "name": "Kubernetes"
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "quote": "Wrote high-throughput Go services with gRPC",
-                "job_index": 0,
-                "company": "Metaline Solutions"
-              },
-              "reason": "hands-on use in a recent job",
-              "requirement": {
-                "kind": "skill",
-                "any_of": [
-                  "Go",
-                  "Java",
-                  "C#",
-                  "Python"
-                ]
-              }
-            }
-          ],
-          "rationale": "years met; city met; Kubernetes met; Go/Java/C#/Python met. Also matches preferences: Go",
-          "uncertainty": [],
-          "injection_flagged": false
-        },
-        {
-          "id": "P159",
-          "name": "Amit Patel",
-          "title": "SRE",
-          "score": 1.8151,
-          "verdicts": [
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 11,
-                "from_jobs": 11.0
-              },
-              "reason": "11.0 years vs required 4-+",
-              "requirement": {
-                "kind": "years",
-                "min": 4,
-                "max": null
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "city": "Bengaluru"
-              },
-              "reason": "city matches",
-              "requirement": {
-                "kind": "city",
-                "names": [
-                  "Bengaluru"
-                ]
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
                 "quote": "Ran production workloads on Kubernetes with autoscaling",
-                "job_index": 1,
-                "company": "Kiraya Tech"
+                "job_index": 0,
+                "company": "Corelogic Consulting"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -380,7 +379,7 @@
               "evidence": {
                 "quote": "Wrote high-throughput Go services with gRPC",
                 "job_index": 1,
-                "company": "Kiraya Tech"
+                "company": "Rupeeflow"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -404,7 +403,7 @@
           "id": "P218",
           "name": "Amit Nair",
           "title": "Platform Engineer",
-          "score": 1.9706,
+          "score": 1.8467,
           "verdicts": [
             {
               "verdict": "met",
@@ -474,7 +473,7 @@
           "id": "P167",
           "name": "Riya Joshi",
           "title": "Platform Engineer",
-          "score": 1.8775,
+          "score": 1.7852,
           "verdicts": [
             {
               "verdict": "met",
@@ -542,7 +541,7 @@
           "id": "P299",
           "name": "Kabir Menon",
           "title": "Senior Platform Engineer",
-          "score": 0.7843,
+          "score": 0.7237,
           "verdicts": [
             {
               "verdict": "met",
@@ -606,10 +605,78 @@
           "injection_flagged": false
         },
         {
+          "id": "P076",
+          "name": "Deepak Das",
+          "title": "Senior ML Engineer",
+          "score": 0.9069,
+          "verdicts": [
+            {
+              "verdict": "met",
+              "evidence": {
+                "declared": 16,
+                "from_jobs": 16.0
+              },
+              "reason": "16.0 years vs required 4-+",
+              "requirement": {
+                "kind": "years",
+                "min": 4,
+                "max": null
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": {
+                "city": "Remote"
+              },
+              "reason": "remote, location flexibility not stated",
+              "requirement": {
+                "kind": "city",
+                "names": [
+                  "Bengaluru"
+                ]
+              }
+            },
+            {
+              "verdict": "unknown",
+              "evidence": null,
+              "reason": "listed in skills but no job shows it",
+              "requirement": {
+                "kind": "skill",
+                "name": "Kubernetes"
+              }
+            },
+            {
+              "verdict": "met",
+              "evidence": {
+                "quote": "Built Python APIs and batch jobs for analytics.",
+                "job_index": 2,
+                "company": "Lumen Commerce"
+              },
+              "reason": "hands-on use in a recent job",
+              "requirement": {
+                "kind": "skill",
+                "any_of": [
+                  "Go",
+                  "Java",
+                  "C#",
+                  "Python"
+                ]
+              }
+            }
+          ],
+          "rationale": "years met; city unknown; Kubernetes unknown; Go/Java/C#/Python met",
+          "uncertainty": [
+            "city: remote, location flexibility not stated",
+            "Kubernetes: listed in skills but no job shows it",
+            "preference not evidenced: Go"
+          ],
+          "injection_flagged": false
+        },
+        {
           "id": "P300",
           "name": "Arjun Menon",
           "title": "SRE",
-          "score": 0.83,
+          "score": 0.692,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -994,7 +1061,7 @@
           "injection_flagged": false
         }
       ],
-      "excluded_failures": 37,
+      "excluded_failures": 36,
       "excluded_examples": [
         {
           "id": "P252",
@@ -1021,7 +1088,7 @@
           ]
         },
         {
-          "id": "P246",
+          "id": "P161",
           "failed": [
             "Kubernetes: no evidence of the skill in work history"
           ]
@@ -1051,7 +1118,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796522058.6594481,
+      "ts": 1796608479.53656,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -1069,23 +1136,23 @@
     },
     {
       "seq": 2,
-      "ts": 1796522058.662734,
+      "ts": 1796608479.539725,
       "action": "llm_call",
       "input": {
         "purpose": "parse_brief",
         "cached": false
       },
       "output": {
-        "chars_out": 936
+        "chars_out": 855
       },
       "decision": null,
-      "tokens": 591,
+      "tokens": 574,
       "cost": 0.0,
-      "seconds": 1.9186649322509766
+      "seconds": 1.7544870376586914
     },
     {
       "seq": 3,
-      "ts": 1796522058.664725,
+      "ts": 1796608479.541752,
       "action": "understand_brief",
       "input": {
         "chars": 207
@@ -1097,11 +1164,11 @@
       "decision": "parser=llm",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 1.9221601486206055
+      "seconds": 1.7580678462982178
     },
     {
       "seq": 4,
-      "ts": 1796522058.677902,
+      "ts": 1796608479.552754,
       "action": "search",
       "input": {
         "terms": [
@@ -1121,7 +1188,7 @@
         "retrieved": 60,
         "new": 60,
         "qualified": 14,
-        "provisional": 9
+        "provisional": 10
       },
       "decision": "initial search on all must-have skills with filters",
       "tokens": 0,
@@ -1130,7 +1197,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796522058.678976,
+      "ts": 1796608479.553416,
       "action": "stop",
       "input": {
         "reason": "enough qualified candidates (14)"
@@ -1143,21 +1210,21 @@
     },
     {
       "seq": 6,
-      "ts": 1796522058.683821,
+      "ts": 1796608479.557805,
       "action": "run_complete",
       "input": null,
       "output": {
         "qualified": 14,
-        "provisional": 9
+        "provisional": 10
       },
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.018151044845581055
+      "seconds": 0.015383720397949219
     },
     {
       "seq": 7,
-      "ts": 1796522058.6874769,
+      "ts": 1796608479.561225,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -1168,7 +1235,7 @@
     },
     {
       "seq": 8,
-      "ts": 1796522058.690021,
+      "ts": 1796608479.5634718,
       "action": "save_shortlist",
       "input": null,
       "output": null,

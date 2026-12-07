@@ -66,7 +66,7 @@
           "id": "P087",
           "name": "Meera Sharma",
           "title": "Senior ML Engineer",
-          "score": 0.8957,
+          "score": 0.8226,
           "verdicts": [
             {
               "verdict": "met",
@@ -185,7 +185,7 @@
           "id": "P076",
           "name": "Deepak Das",
           "title": "Senior ML Engineer",
-          "score": 0.9084,
+          "score": 0.799,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -297,7 +297,7 @@
           "id": "P019",
           "name": "Rahul Reddy",
           "title": "Senior ML Engineer",
-          "score": 0.8459,
+          "score": 0.729,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -571,7 +571,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796607547.436831,
+      "ts": 1796608602.478858,
       "action": "understand_brief",
       "input": {
         "chars": 241
@@ -583,11 +583,11 @@
       "decision": "parser=rules_fallback (LLMError: could not get valid JSON: no JSON object found)",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0010890960693359375
+      "seconds": 0.0009291172027587891
     },
     {
       "seq": 2,
-      "ts": 1796607547.443935,
+      "ts": 1796608602.486801,
       "action": "search",
       "input": {
         "terms": [
@@ -616,7 +616,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796607547.817111,
+      "ts": 1796608602.816347,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -645,7 +645,7 @@
     },
     {
       "seq": 4,
-      "ts": 1796607547.9921138,
+      "ts": 1796608603.191308,
       "action": "widen",
       "input": {
         "terms": [
@@ -675,7 +675,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796607548.169405,
+      "ts": 1796608603.517844,
       "action": "reorder",
       "input": {
         "terms": [
@@ -704,7 +704,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796607548.170936,
+      "ts": 1796608603.658022,
       "action": "stop",
       "input": {
         "reason": "all strategies tried"
@@ -717,7 +717,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796607548.1799932,
+      "ts": 1796608603.671438,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -727,11 +727,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.7427680492401123
+      "seconds": 1.1922571659088135
     },
     {
       "seq": 8,
-      "ts": 1796607548.183285,
+      "ts": 1796608603.674786,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -742,7 +742,7 @@
     },
     {
       "seq": 9,
-      "ts": 1796607548.1857102,
+      "ts": 1796608603.676963,
       "action": "save_shortlist",
       "input": null,
       "output": null,

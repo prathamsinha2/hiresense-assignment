@@ -37,18 +37,18 @@
       ],
       "preferences": [],
       "inferred": [
-        "Experience designing high-throughput, secure distributed systems",
-        "Background in fintech, payments, or banking domains",
-        "Track record of mentoring engineers and driving technical architecture"
+        "Experience building distributed systems",
+        "Strong architectural and system design skills",
+        "Experience with secure financial transactions and compliance frameworks"
       ],
       "unknowns": [
-        "Exact compensation budget",
-        "Remote, hybrid, or on-site work arrangement",
-        "Team size and reporting structure"
+        "Exact salary budget",
+        "Remote or hybrid work policy",
+        "Industry sector besides payments"
       ],
       "questions": [
-        "Is hybrid work allowed in Bengaluru or is this fully on-site?",
-        "What is the target salary range for this Staff Engineer role?"
+        "Is this role fully remote, hybrid, or on-site in Bengaluru?",
+        "What is the compensation range for this Staff Engineer position?"
       ],
       "source": "llm"
     },
@@ -60,7 +60,7 @@
           "id": "P095",
           "name": "Nikhil Rao",
           "title": "Staff Engineer",
-          "score": 0.7583,
+          "score": 0.546,
           "verdicts": [
             {
               "verdict": "met",
@@ -223,7 +223,7 @@
           "injection_flagged": false
         }
       ],
-      "excluded_failures": 98,
+      "excluded_failures": 100,
       "excluded_examples": [
         {
           "id": "P132",
@@ -245,14 +245,14 @@
           ]
         },
         {
-          "id": "P163",
+          "id": "P011",
           "failed": [
             "Rust: no evidence of the skill in work history",
             "PCI-DSS: no evidence of the skill in work history"
           ]
         },
         {
-          "id": "P007",
+          "id": "P163",
           "failed": [
             "Rust: no evidence of the skill in work history",
             "PCI-DSS: no evidence of the skill in work history"
@@ -261,6 +261,7 @@
       ],
       "strategies_tried": [
         "SEARCH",
+        "EXPAND_TERMS",
         "RELAX_FILTERS",
         "WIDEN",
         "REORDER"
@@ -304,7 +305,7 @@
             }
           ],
           "qualified": 4,
-          "provisional": 9,
+          "provisional": 10,
           "top": [
             {
               "id": "P050",
@@ -347,7 +348,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796522052.158955,
+      "ts": 1796608471.9545841,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -365,23 +366,23 @@
     },
     {
       "seq": 2,
-      "ts": 1796522052.1612742,
+      "ts": 1796608471.957401,
       "action": "llm_call",
       "input": {
         "purpose": "parse_brief",
         "cached": false
       },
       "output": {
-        "chars_out": 820
+        "chars_out": 893
       },
       "decision": null,
-      "tokens": 516,
+      "tokens": 554,
       "cost": 0.0,
-      "seconds": 2.117208957672119
+      "seconds": 1.7231922149658203
     },
     {
       "seq": 3,
-      "ts": 1796522052.1625228,
+      "ts": 1796608471.9592068,
       "action": "understand_brief",
       "input": {
         "chars": 138
@@ -393,11 +394,11 @@
       "decision": "parser=llm",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 2.1195430755615234
+      "seconds": 1.7263407707214355
     },
     {
       "seq": 4,
-      "ts": 1796522052.168334,
+      "ts": 1796608471.9673119,
       "action": "search",
       "input": {
         "terms": [
@@ -412,8 +413,8 @@
         }
       },
       "output": {
-        "retrieved": 13,
-        "new": 13,
+        "retrieved": 15,
+        "new": 15,
         "qualified": 0,
         "provisional": 2
       },
@@ -424,7 +425,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796522053.831788,
+      "ts": 1796608473.297915,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -442,29 +443,98 @@
     },
     {
       "seq": 6,
-      "ts": 1796522053.836002,
+      "ts": 1796608473.300661,
       "action": "llm_call",
       "input": {
         "purpose": "advise_strategy",
         "cached": false
       },
       "output": {
-        "chars_out": 223
+        "chars_out": 281
       },
       "decision": null,
-      "tokens": 139,
+      "tokens": 369,
       "cost": 0.0,
-      "seconds": 1.6653459072113037
+      "seconds": 1.3313210010528564
     },
     {
       "seq": 7,
-      "ts": 1796522053.853943,
+      "ts": 1796608473.302198,
+      "action": "expand_terms",
+      "input": {
+        "terms": [
+          "Rust",
+          "Kafka",
+          "PCI-DSS",
+          "PCI",
+          "PCI DSS compliance",
+          "PCI-DSS security",
+          "payment card industry"
+        ],
+        "filters": {
+          "city": "Bengaluru",
+          "min_years": 10,
+          "max_years": null
+        }
+      },
+      "output": {
+        "retrieved": 15,
+        "new": 0,
+        "qualified": 0,
+        "provisional": 2
+      },
+      "decision": "too few qualified (0): planner added search words PCI, PCI DSS compliance, PCI-DSS security, payment card industry",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 8,
+      "ts": 1796608474.6801212,
+      "action": "llm_failover",
+      "input": {
+        "failed": [
+          "gemini-3.8-flash: HTTP 429",
+          "gemini-3.7-flash: HTTP 429"
+        ]
+      },
+      "output": {
+        "used": "gemini-3.5-flash-lite"
+      },
+      "decision": "switched model",
+      "tokens": 0,
+      "cost": 0.0,
+      "seconds": 0.0
+    },
+    {
+      "seq": 9,
+      "ts": 1796608474.685086,
+      "action": "llm_call",
+      "input": {
+        "purpose": "advise_strategy",
+        "cached": false
+      },
+      "output": {
+        "chars_out": 238
+      },
+      "decision": null,
+      "tokens": 346,
+      "cost": 0.0,
+      "seconds": 1.3792808055877686
+    },
+    {
+      "seq": 10,
+      "ts": 1796608474.704294,
       "action": "relax_filters",
       "input": {
         "terms": [
           "Rust",
           "Kafka",
-          "PCI-DSS"
+          "PCI-DSS",
+          "PCI",
+          "PCI DSS compliance",
+          "PCI-DSS security",
+          "payment card industry"
         ],
         "filters": {
           "city": null,
@@ -484,8 +554,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 8,
-      "ts": 1796522055.057227,
+      "seq": 11,
+      "ts": 1796608476.2079701,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -502,30 +572,34 @@
       "seconds": 0.0
     },
     {
-      "seq": 9,
-      "ts": 1796522055.060171,
+      "seq": 12,
+      "ts": 1796608476.210357,
       "action": "llm_call",
       "input": {
         "purpose": "advise_strategy",
         "cached": false
       },
       "output": {
-        "chars_out": 176
+        "chars_out": 193
       },
       "decision": null,
-      "tokens": 115,
+      "tokens": 340,
       "cost": 0.0,
-      "seconds": 1.203888177871704
+      "seconds": 1.5038928985595703
     },
     {
-      "seq": 10,
-      "ts": 1796522055.069045,
+      "seq": 13,
+      "ts": 1796608476.2173812,
       "action": "widen",
       "input": {
         "terms": [
           "Rust",
           "Kafka",
           "PCI-DSS",
+          "PCI",
+          "PCI DSS compliance",
+          "PCI-DSS security",
+          "payment card industry",
           "RabbitMQ",
           "Pulsar",
           "Streaming"
@@ -548,8 +622,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 11,
-      "ts": 1796522056.4929101,
+      "seq": 14,
+      "ts": 1796608477.526449,
       "action": "llm_failover",
       "input": {
         "failed": [
@@ -566,24 +640,24 @@
       "seconds": 0.0
     },
     {
-      "seq": 12,
-      "ts": 1796522056.4972239,
+      "seq": 15,
+      "ts": 1796608477.529321,
       "action": "llm_call",
       "input": {
         "purpose": "advise_strategy",
         "cached": false
       },
       "output": {
-        "chars_out": 256
+        "chars_out": 219
       },
       "decision": null,
-      "tokens": 126,
+      "tokens": 339,
       "cost": 0.0,
-      "seconds": 1.4257540702819824
+      "seconds": 1.3097710609436035
     },
     {
-      "seq": 13,
-      "ts": 1796522056.50212,
+      "seq": 16,
+      "ts": 1796608477.5333729,
       "action": "reorder",
       "input": {
         "terms": [
@@ -609,8 +683,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 14,
-      "ts": 1796522056.503674,
+      "seq": 17,
+      "ts": 1796608477.534548,
       "action": "stop",
       "input": {
         "reason": "all strategies tried"
@@ -622,8 +696,8 @@
       "seconds": 0.0
     },
     {
-      "seq": 15,
-      "ts": 1796522056.517855,
+      "seq": 18,
+      "ts": 1796608477.5507252,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -633,11 +707,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 4.354696989059448
+      "seconds": 5.590673208236694
     },
     {
-      "seq": 16,
-      "ts": 1796522056.558358,
+      "seq": 19,
+      "ts": 1796608477.5887098,
       "action": "compare_scenarios",
       "input": [
         "A_strict",

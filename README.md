@@ -7,12 +7,14 @@ Private repository for the HireSense take-home. A small agent that reads a hirin
 Needs Python 3.9+. No packages to install: the project uses only the standard library.
 
 ```
-./run_tests.sh                      # 67 tests, offline, no key needed
+./run_tests.sh                      # 71 tests, offline, no key needed
 python3 scripts/run_demo.py         # offline: regenerates outputs/B1..B5.json with full traces
 python3 scripts/run_demo.py --real  # same, using the model in .env: outputs/real_llm/
 python3 eval/llm_parse_eval.py      # rules vs real LLM brief parsing (needs a key)
 python3 eval/run_eval.py --runs 20  # baseline vs improved -> eval/results.json
 python3 eval/run_holdout.py         # fresh held-out set (labels_holdout/), results in eval/results_holdout.json
+python3 eval/rerank_eval.py         # char-ngram reranker vs BM25 (tried, not adopted)
+python3 -u eval/llm_judge_baseline.py   # real model: LLM-judges-everyone vs hybrid, cost and quality (needs a key)
 python3 scripts/mcp_client_demo.py  # independent MCP client talking to the MCP server
 python3 -m hiresense.api 8000       # HTTP API
 python3 -m hiresense.mcp_server     # MCP server on stdio
@@ -60,10 +62,10 @@ Limits: `MAX_LLM_CALLS` (20), `MAX_TOKENS` (40000), `MAX_AGENT_STEPS` (12). `PRI
 
 | Asked | Where |
 |---|---|
-| At least 20 tests, one command | `./run_tests.sh` runs 67 tests offline (alias matching, parsing, verdict rules, injection, approval gates, idempotency, budgets, failover, API, MCP) |
+| At least 20 tests, one command | `./run_tests.sh` runs 71 tests offline (alias matching, parsing, verdict rules, injection, approval gates, idempotency, budgets, failover, API, MCP) |
 | Hand-labels, written rubric, a third held out | `labels/RUBRIC.md` (written before building) and 150 labels, 20 dev and 10 held out per brief. **AI-labelled after the code was built**, not human and not before tuning; plus a fresh 50-profile set labelled after the code was frozen. See `labels/LABELLING_PROVENANCE.md` and `ENGINEERING_NOTE.md` 5a to 5a-3 |
 | Baseline vs improved on the same tests | `python3 eval/run_eval.py --runs 20` writes `eval/results.json`: precision, recall, NDCG@5, constraint violations, unqualified-in-shortlist, evidence accuracy, LLM calls, tokens, cost, median and P95 latency (20 runs, offline, warm index; conditions stored in the file). Table in `ENGINEERING_NOTE.md` section 5 |
-| Cost cut | Offline path uses 0 LLM calls. Real-model run (Gemini free tier): 13 calls, about 3,600 tokens for the full demo. **No LLM-judge baseline was measured, so no claim is made on the 50% stretch goal** |
+| Cost cut | Offline path uses 0 LLM calls. Real-model run (Gemini free tier): 16 calls, 6,295 tokens for all five briefs. Measured LLM-judge baseline (`eval/llm_judge_baseline.py`, 20 labelled profiles): 0.75 agreement vs 0.90 for the hybrid, 421 tokens per candidate; scaled by candidates assessed, an estimated 96% token saving (an estimate; see `ENGINEERING_NOTE.md` 5d) |
 | One explained failure, cause, fix, measured impact | `ENGINEERING_NOTE.md` section 6: Failure B (qualified candidates missed because "horizontally scalable ... across regions" was not linked to distributed systems; fix: concept aliases; B1 recall 0.8 to 1.0, NDCG 0.869 to 1.0). Later failures from the label results are in 5a-2 and 5a-3 |
 
 Headline results: the improved system never shortlists an unqualified person (the baseline does on four of five briefs); agreement with labels is 0.93 vs 0.85 on dev rows. Gains on the held-out rows are 1 to 2 profiles and not evidence of a real difference. Labels are AI-drafted, so all numbers are optimistic.

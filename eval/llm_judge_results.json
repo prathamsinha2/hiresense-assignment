@@ -1,0 +1,173 @@
+{
+  "per_candidate": [
+    {
+      "brief": "B1",
+      "id": "P077",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P174",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P145",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P015",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P291",
+      "label": 2,
+      "llm": 2,
+      "hybrid": 2
+    },
+    {
+      "brief": "B1",
+      "id": "P229",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P035",
+      "label": 1,
+      "llm": 0,
+      "hybrid": 1
+    },
+    {
+      "brief": "B1",
+      "id": "P050",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P074",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P210",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P223",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B1",
+      "id": "P103",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B5",
+      "id": "P176",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B5",
+      "id": "P148",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B5",
+      "id": "P252",
+      "label": 2,
+      "llm": 0,
+      "hybrid": 2
+    },
+    {
+      "brief": "B5",
+      "id": "P129",
+      "label": 0,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B5",
+      "id": "P051",
+      "label": 1,
+      "llm": 0,
+      "hybrid": 0
+    },
+    {
+      "brief": "B5",
+      "id": "P028",
+      "label": 0,
+      "llm": 1,
+      "hybrid": 0
+    },
+    {
+      "brief": "B5",
+      "id": "P115",
+      "label": 2,
+      "llm": 2,
+      "hybrid": 2
+    },
+    {
+      "brief": "B5",
+      "id": "P058",
+      "label": 1,
+      "llm": 0,
+      "hybrid": 0
+    }
+  ],
+  "errors": 0,
+  "n_scored": 20,
+  "llm_only_accuracy": 0.75,
+  "hybrid_accuracy": 0.9,
+  "llm_calls": 20,
+  "tokens_per_candidate_mean": 420.8,
+  "seconds_per_candidate_median": 2.0,
+  "scaling_estimate": {
+    "B1": {
+      "candidates_assessed": 41,
+      "est_llm_only_tokens": 17252
+    },
+    "B2": {
+      "candidates_assessed": 97,
+      "est_llm_only_tokens": 40817
+    },
+    "B3": {
+      "candidates_assessed": 95,
+      "est_llm_only_tokens": 39976
+    },
+    "B4": {
+      "candidates_assessed": 102,
+      "est_llm_only_tokens": 42921
+    },
+    "B5": {
+      "candidates_assessed": 60,
+      "est_llm_only_tokens": 25248
+    }
+  }
+}

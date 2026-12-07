@@ -52,7 +52,7 @@
           "id": "P095",
           "name": "Nikhil Rao",
           "title": "Staff Engineer",
-          "score": 0.8593,
+          "score": 0.7189,
           "verdicts": [
             {
               "verdict": "unknown",
@@ -217,7 +217,7 @@
           "injection_flagged": false
         }
       ],
-      "excluded_failures": 98,
+      "excluded_failures": 100,
       "excluded_examples": [
         {
           "id": "P132",
@@ -239,14 +239,14 @@
           ]
         },
         {
-          "id": "P163",
+          "id": "P011",
           "failed": [
             "Rust: no evidence of the skill in work history",
             "PCI-DSS: no evidence of the skill in work history"
           ]
         },
         {
-          "id": "P007",
+          "id": "P163",
           "failed": [
             "Rust: no evidence of the skill in work history",
             "PCI-DSS: no evidence of the skill in work history"
@@ -298,7 +298,7 @@
             }
           ],
           "qualified": 4,
-          "provisional": 9,
+          "provisional": 10,
           "top": [
             {
               "id": "P050",
@@ -341,7 +341,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796607548.391457,
+      "ts": 1796608603.877217,
       "action": "understand_brief",
       "input": {
         "chars": 138
@@ -353,11 +353,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0007009506225585938
+      "seconds": 0.000743865966796875
     },
     {
       "seq": 2,
-      "ts": 1796607548.394073,
+      "ts": 1796608603.880279,
       "action": "search",
       "input": {
         "terms": [
@@ -372,8 +372,8 @@
         }
       },
       "output": {
-        "retrieved": 13,
-        "new": 13,
+        "retrieved": 15,
+        "new": 15,
         "qualified": 0,
         "provisional": 2
       },
@@ -384,7 +384,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796607548.4002528,
+      "ts": 1796608603.886515,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -411,7 +411,7 @@
     },
     {
       "seq": 4,
-      "ts": 1796607548.403554,
+      "ts": 1796608603.88944,
       "action": "widen",
       "input": {
         "terms": [
@@ -441,7 +441,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796607548.404681,
+      "ts": 1796608603.890665,
       "action": "reorder",
       "input": {
         "terms": [
@@ -468,7 +468,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796607548.404937,
+      "ts": 1796608603.891022,
       "action": "stop",
       "input": {
         "reason": "all strategies tried"
@@ -481,7 +481,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796607548.406733,
+      "ts": 1796608603.893315,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -491,11 +491,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.014905214309692383
+      "seconds": 0.015666961669921875
     },
     {
       "seq": 8,
-      "ts": 1796607548.433573,
+      "ts": 1796608603.91982,
       "action": "compare_scenarios",
       "input": [
         "A_strict",

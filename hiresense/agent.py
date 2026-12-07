@@ -41,6 +41,32 @@ def filters_of(must_haves):
     return f
 
 
+def requirement_stats(seen):
+    """Aggregate view of what the search has found, per requirement: counts of met / unknown / not_met.
+    This is all the planner is shown: counts and names, never profile text."""
+    stats = {}
+    for r in seen.values():
+        for v in r["verdicts"]:
+            req = v["requirement"]
+            name = req.get("name") or "/".join(req.get("any_of", [])) or req["kind"]
+            s = stats.setdefault(name, {"met": 0, "unknown": 0, "not_met": 0})
+            s[v["verdict"]] += 1
+    return stats
+
+
+_TERM_OK = re.compile(r"^[A-Za-z0-9#+.\- ]{2,30}$")
+
+
+def safe_terms(raw, limit=4):
+    """Validate planner-suggested search words. They only widen retrieval; evidence is still judged by code."""
+    out = []
+    for t in raw if isinstance(raw, list) else []:
+        t = str(t).strip()
+        if _TERM_OK.match(t) and len(t.split()) <= 3 and t.lower() not in [o.lower() for o in out]:
+            out.append(t)
+    return out[:limit]
+
+
 def classify(verdicts):
     vs = [v["verdict"] for v in verdicts]
     if not vs:
@@ -154,6 +180,7 @@ class Agent:
         must, prefs = requirements["must_haves"], requirements["preferences"]
         seen, excluded = {}, set(excluded)
         tried, no_new, step = [], 0, 0
+        self._expand = []
         terms = skills_of(must)
         filters = filters_of(must)
         action = ("SEARCH", "initial search on all must-have skills with filters")
@@ -169,6 +196,8 @@ class Agent:
             elif name == "WIDEN":
                 extra = [a for s in skills_of(must) for a in ADJACENT.get(s, []) if a not in terms]
                 terms = terms + extra
+            elif name == "EXPAND_TERMS":
+                terms = terms + [t for t in self._expand if t not in terms]
             elif name == "REORDER":
                 # rarest skill first: a rare must-have is the best discriminator
                 counts = {s: len(self.index.search([s], k=10 ** 6)) for s in skills_of(must)}
@@ -181,29 +210,47 @@ class Agent:
                  decision=action[1])
             tried.append(name)
             no_new = no_new + 1 if not fresh else 0
-            action = self._next(tried, q, no_new, requirements)
+            action = self._next(tried, q, no_new, requirements, requirement_stats(seen))
         return self._finish(seen, prefs, weights, tried, step)
 
-    def _next(self, tried, qualified, no_new, requirements):
+    def _next(self, tried, qualified, no_new, requirements, stats=None):
         if qualified >= self.target:
             return ("STOP", "enough qualified candidates (%d)" % qualified)
         if no_new >= 2:
             return ("STOP", "two rounds with no new candidates")
         order = ["RELAX_FILTERS", "WIDEN", "REORDER"]
+        if self.advisor:  # EXPAND_TERMS is only available when a planner can propose the words
+            order.append("EXPAND_TERMS")
         remaining = [a for a in order if a not in tried]
         if not remaining:
             return ("STOP", "all strategies tried")
-        pick = remaining[0]
+        pick = next(a for a in remaining if a != "EXPAND_TERMS") if any(a != "EXPAND_TERMS" for a in remaining) else remaining[0]
+        extra = []
         if self.advisor:
             try:
-                suggestion = self.advisor(remaining, {"qualified": qualified, "tried": tried})
-                if suggestion in remaining:  # anything else is ignored
-                    pick = suggestion
+                s = self.advisor(remaining, {"qualified": qualified, "tried": tried, "requirements": stats or {}})
+                action, words = (s if isinstance(s, tuple) else (s, []))
+                if action in remaining:  # anything else is ignored
+                    if action == "EXPAND_TERMS":
+                        extra = safe_terms(words)
+                        if extra:
+                            pick = action
+                    else:
+                        pick = action
             except Exception:
                 pass
+        if pick == "EXPAND_TERMS":
+            if not extra:  # nothing valid to add; fall back to a strategy that does something
+                rest = [a for a in remaining if a != "EXPAND_TERMS"]
+                if not rest:
+                    return ("STOP", "all strategies tried")
+                pick = rest[0]
+            else:
+                self._expand = extra
         why = {"RELAX_FILTERS": "too few qualified (%d): retry search without city/years filters (verdicts still enforce them)",
                "WIDEN": "too few qualified (%d): add adjacent skills as search terms to reach hidden candidates",
-               "REORDER": "too few qualified (%d): search by rarest must-have first"}[pick] % qualified
+               "REORDER": "too few qualified (%d): search by rarest must-have first",
+               "EXPAND_TERMS": "too few qualified (%d): planner added search words " + ", ".join(extra)}[pick] % qualified
         return (pick, why)
 
     def _finish(self, seen, prefs, weights, tried, steps):

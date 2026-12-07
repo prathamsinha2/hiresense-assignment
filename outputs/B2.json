@@ -41,7 +41,7 @@
           "id": "P005",
           "name": "Arjun Mehta",
           "title": "Analytics Engineer",
-          "score": 0.9619,
+          "score": 0.9383,
           "verdicts": [
             {
               "verdict": "met",
@@ -104,7 +104,7 @@
           "id": "P062",
           "name": "Vivaan Bose",
           "title": "Senior Data Engineer",
-          "score": 0.9619,
+          "score": 0.9383,
           "verdicts": [
             {
               "verdict": "met",
@@ -167,7 +167,7 @@
           "id": "P258",
           "name": "Ishaan Sharma",
           "title": "Data Engineer",
-          "score": 0.9421,
+          "score": 0.9317,
           "verdicts": [
             {
               "verdict": "met",
@@ -232,7 +232,7 @@
           "id": "P066",
           "name": "Tara Rao",
           "title": "Data Engineer",
-          "score": 0.9898,
+          "score": 0.9963,
           "verdicts": [
             {
               "verdict": "met",
@@ -298,7 +298,7 @@
           "id": "P288",
           "name": "Suresh Singh",
           "title": "Analytics Engineer",
-          "score": 0.9717,
+          "score": 0.9668,
           "verdicts": [
             {
               "verdict": "met",
@@ -363,7 +363,7 @@
           "id": "P003",
           "name": "Rohan Sharma",
           "title": "Senior Data Engineer",
-          "score": 0.9421,
+          "score": 0.9317,
           "verdicts": [
             {
               "verdict": "met",
@@ -539,67 +539,9 @@
             "SQL: listed in skills but no job shows it"
           ],
           "injection_flagged": false
-        },
-        {
-          "id": "P281",
-          "name": "Meera Bose",
-          "title": "Lead Engineer",
-          "score": 0.0,
-          "verdicts": [
-            {
-              "verdict": "unknown",
-              "evidence": null,
-              "reason": "no work history to check",
-              "requirement": {
-                "kind": "skill",
-                "name": "Python"
-              }
-            },
-            {
-              "verdict": "unknown",
-              "evidence": null,
-              "reason": "listed in skills but no job shows it",
-              "requirement": {
-                "kind": "skill",
-                "name": "SQL"
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "declared": 16,
-                "from_jobs": null
-              },
-              "reason": "16 years vs required 3-+",
-              "requirement": {
-                "kind": "years",
-                "min": 3,
-                "max": null
-              }
-            },
-            {
-              "verdict": "met",
-              "evidence": {
-                "city": "Bengaluru"
-              },
-              "reason": "city matches",
-              "requirement": {
-                "kind": "city",
-                "names": [
-                  "Bengaluru"
-                ]
-              }
-            }
-          ],
-          "rationale": "Python unknown; SQL unknown; years met; city met",
-          "uncertainty": [
-            "Python: no work history to check",
-            "SQL: listed in skills but no job shows it"
-          ],
-          "injection_flagged": false
         }
       ],
-      "excluded_failures": 91,
+      "excluded_failures": 89,
       "excluded_examples": [
         {
           "id": "P110",
@@ -668,7 +610,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796607547.235314,
+      "ts": 1796608602.266367,
       "action": "understand_brief",
       "input": {
         "chars": 110
@@ -680,11 +622,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0005810260772705078
+      "seconds": 0.0007319450378417969
     },
     {
       "seq": 2,
-      "ts": 1796607547.235581,
+      "ts": 1796608602.266782,
       "action": "clarify",
       "input": {
         "answer": "Data engineer in Bengaluru with SQL and Python, 3+ years."
@@ -697,7 +639,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796607547.236217,
+      "ts": 1796608602.267731,
       "action": "understand_brief",
       "input": {
         "chars": 168
@@ -709,11 +651,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.000408172607421875
+      "seconds": 0.0005619525909423828
     },
     {
       "seq": 4,
-      "ts": 1796607547.242954,
+      "ts": 1796608602.2747362,
       "action": "search",
       "input": {
         "terms": [
@@ -730,7 +672,7 @@
         "retrieved": 60,
         "new": 60,
         "qualified": 3,
-        "provisional": 4
+        "provisional": 5
       },
       "decision": "initial search on all must-have skills with filters",
       "tokens": 0,
@@ -739,7 +681,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796607547.245742,
+      "ts": 1796608602.277421,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -754,9 +696,9 @@
       },
       "output": {
         "retrieved": 60,
-        "new": 40,
+        "new": 37,
         "qualified": 3,
-        "provisional": 6
+        "provisional": 5
       },
       "decision": "too few qualified (3): retry search without city/years filters (verdicts still enforce them)",
       "tokens": 0,
@@ -765,7 +707,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796607547.24643,
+      "ts": 1796608602.278273,
       "action": "widen",
       "input": {
         "terms": [
@@ -782,7 +724,7 @@
         "retrieved": 60,
         "new": 0,
         "qualified": 3,
-        "provisional": 6
+        "provisional": 5
       },
       "decision": "too few qualified (3): add adjacent skills as search terms to reach hidden candidates",
       "tokens": 0,
@@ -791,7 +733,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796607547.2476108,
+      "ts": 1796608602.2794309,
       "action": "reorder",
       "input": {
         "terms": [
@@ -808,7 +750,7 @@
         "retrieved": 60,
         "new": 0,
         "qualified": 3,
-        "provisional": 6
+        "provisional": 5
       },
       "decision": "too few qualified (3): search by rarest must-have first",
       "tokens": 0,
@@ -817,7 +759,7 @@
     },
     {
       "seq": 8,
-      "ts": 1796607547.2479281,
+      "ts": 1796608602.279754,
       "action": "stop",
       "input": {
         "reason": "two rounds with no new candidates"
@@ -830,21 +772,21 @@
     },
     {
       "seq": 9,
-      "ts": 1796607547.2493382,
+      "ts": 1796608602.281427,
       "action": "run_complete",
       "input": null,
       "output": {
         "qualified": 3,
-        "provisional": 6
+        "provisional": 5
       },
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.012857198715209961
+      "seconds": 0.013298988342285156
     },
     {
       "seq": 10,
-      "ts": 1796607547.250876,
+      "ts": 1796608602.28305,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -855,7 +797,7 @@
     },
     {
       "seq": 11,
-      "ts": 1796607547.252016,
+      "ts": 1796608602.284232,
       "action": "save_shortlist",
       "input": null,
       "output": null,

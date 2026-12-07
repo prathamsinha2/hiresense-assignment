@@ -6,6 +6,7 @@ Human-control rules live here, in code, not in prompts:
   * repeated requests with the same idempotency key return the first result.
 """
 import copy
+import json
 import time
 import uuid
 
@@ -210,11 +211,13 @@ class Service:
 
     @staticmethod
     def _make_advisor(llm):
-        """LLM picks the next search strategy from the allowed set. It sees only counts
-        and action names, never profile text, so profile content cannot steer it."""
+        """LLM planner: picks the next search strategy from the allowed set and may propose extra search
+        words. It sees only counts per requirement and action names, never profile text, so profile
+        content cannot steer it. Code validates both the action and every word."""
         info = {"RELAX_FILTERS": "retry without city/years search filters",
                 "WIDEN": "add adjacent skills as search terms",
-                "REORDER": "search by the rarest must-have skill first"}
+                "REORDER": "search by the rarest must-have skill first",
+                "EXPAND_TERMS": "add up to 4 search words you think candidates would use for the weakest requirement"}
 
         def validate(o):
             if not isinstance(o.get("action"), str):
@@ -222,10 +225,13 @@ class Service:
 
         def advise(remaining, ctx):
             prompt = ("A recruiting search found %d qualified candidates so far (target 5). Strategies already tried: %s. "
-                      "Choose ONE next strategy from: %s. Reply JSON only: {\"action\": \"<name>\", \"why\": \"<short>\"}."
-                      % (ctx["qualified"], ", ".join(ctx["tried"]),
+                      "Per requirement, counts of candidates found so far as met / unknown / not_met: %s. "
+                      "Choose ONE next strategy from: %s. If you choose EXPAND_TERMS, also give \"terms\": a list of up to 4 short "
+                      "search words or phrases. Reply JSON only: {\"action\": \"<name>\", \"terms\": [], \"why\": \"<short>\"}."
+                      % (ctx["qualified"], ", ".join(ctx["tried"]) or "none", json.dumps(ctx.get("requirements", {})),
                          "; ".join("%s (%s)" % (r, info[r]) for r in remaining)))
-            return llm.json_chat([{"role": "user", "content": prompt}], validate, purpose="advise_strategy")["action"]
+            o = llm.json_chat([{"role": "user", "content": prompt}], validate, purpose="advise_strategy")
+            return o["action"], o.get("terms") or []
         return advise
 
     def feedback(self, sid, items):
