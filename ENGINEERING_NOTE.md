@@ -168,15 +168,19 @@ The agent has a fourth action, `EXPAND_TERMS`, available only when a model advis
 
 ## 5b. Real-model run (Gemini, free tier)
 
-Brief understanding was scored against the must-haves written in `labels/RUBRIC.md` (`eval/llm_parse_eval.py`, model `%s`). Cost is $0 because it is a free tier; no price was measured.
+Brief understanding was scored against the must-haves written in `labels/RUBRIC.md` (`eval/llm_parse_eval.py`, model `gemini-3.5-flash`, one run per brief). Cost is $0 because it is a free tier; no price was measured.
 
 | Brief | Rules parser (precision / recall) | LLM parser (precision / recall) | LLM latency | LLM tokens |
 |---|---|---|---|---|
-%s
+| B1 | 1.0 / 1.0 | 1.0 / 1.0 | 5.9 s | 643 |
+| B2+answer | 1.0 / 1.0 | 1.0 / 1.0 | 5.9 s | 589 |
+| B3 | 0.875 / 1.0 | 1.0 / 1.0 | 9.0 s | 715 |
+| B4 | 1.0 / 1.0 | 1.0 / 1.0 | 8.6 s | 616 |
+| B5 | 1.0 / 1.0 (was 0.5 / 0.5 before the B5 parser fix) | 0.75 / 0.75 | 10.0 s | 674 |
 
-Totals: %d model calls, %d tokens, median %ss per brief (max %ss). The LLM wins on B3 (the rules parser adds "Machine Learning" as a must-have from the job title) and B5 (it reads "Go, Java, C# or Python" as one any-of group). It still misses that B5's container requirement could be Docker or Kubernetes. On clear briefs (B1, B2 after clarification, B4) both are equal, so the model is worth its latency only for complex or transferable-skills briefs.
+Totals: 5 model calls, 3,237 tokens, median 8.6 s per brief (max 10.0 s). The LLM columns are from this one run, made before the B5 parser fix; the rules column was recomputed on the final parser. The LLM wins on B3 (the rules parser adds "Machine Learning" as a must-have from the job title). On B5 the model reads "Go, Java, C# or Python" as one any-of group but misses that containers could be Docker or Kubernetes (0.75 / 0.75), while the fixed rules parser now gets both (1.0 / 1.0). On B1, B2 after clarification and B4 both are equal, so the model earns its latency mainly as the more flexible reader of unusual phrasing; the rules parser is the safe fallback.
 
-Full demo on the real model: `outputs/real_llm/` (13 calls, about 3,600 tokens, about 28 s of model time across all five briefs). With the strategy advisor on, the agent chose its own order of strategies (for example B3 tried relax, reorder, then widen; the offline policy uses relax, widen, reorder). This is genuine adaptation, and the code still validates every suggestion.
+Full demo on the real model: `outputs/real_llm/` (latest run: 16 calls, 6,295 tokens, about 56 s of model time across all five briefs, including the planner's extra calls; the earlier run before the planner was 13 calls and about 3,600 tokens). With the strategy advisor on, the agent chose its own order of strategies (for example B3 tried relax, reorder, then widen; the offline policy uses relax, widen, reorder). This is genuine adaptation, and the code still validates every suggestion.
 
 **Free-tier reality:** Google's free tier allows about 20 requests per model per day, and I hit it. The client therefore fails over to backup models (`LLM_FALLBACK_MODELS`) on rate limit (429), overload (503) or retired model (404), and only counts successful calls toward the budget. The run above finished on a backup model after the main ones were exhausted. A paid or per-reviewer key avoids this.
 
