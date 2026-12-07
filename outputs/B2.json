@@ -167,7 +167,7 @@
           "id": "P258",
           "name": "Ishaan Sharma",
           "title": "Data Engineer",
-          "score": 0.9619,
+          "score": 0.9421,
           "verdicts": [
             {
               "verdict": "met",
@@ -185,9 +185,9 @@
             {
               "verdict": "met",
               "evidence": {
-                "quote": "Wrote complex SQL for reporting and data models",
-                "job_index": 1,
-                "company": "Rupeeflow"
+                "quote": "Designed relational schemas and optimised slow queries",
+                "job_index": 0,
+                "company": "Finora"
               },
               "reason": "hands-on use in a recent job",
               "requirement": {
@@ -363,7 +363,7 @@
           "id": "P003",
           "name": "Rohan Sharma",
           "title": "Senior Data Engineer",
-          "score": 0.9701,
+          "score": 0.9421,
           "verdicts": [
             {
               "verdict": "met",
@@ -379,13 +379,13 @@
               }
             },
             {
-              "verdict": "unknown",
+              "verdict": "met",
               "evidence": {
-                "quote": "Wrote complex SQL for reporting and data models.",
-                "job_index": 0,
-                "company": "Nimbus Apps"
+                "quote": "Designed relational schemas and optimised slow queries",
+                "job_index": 1,
+                "company": "Metaline Solutions"
               },
-              "reason": "last hands-on use is older than 5 years",
+              "reason": "hands-on use in a recent job",
               "requirement": {
                 "kind": "skill",
                 "name": "SQL"
@@ -418,9 +418,8 @@
               }
             }
           ],
-          "rationale": "Python met; SQL unknown; years met; city unknown",
+          "rationale": "Python met; SQL met; years met; city unknown",
           "uncertainty": [
-            "SQL: last hands-on use is older than 5 years",
             "city: remote, location flexibility not stated"
           ],
           "injection_flagged": false
@@ -600,7 +599,7 @@
           "injection_flagged": false
         }
       ],
-      "excluded_failures": 94,
+      "excluded_failures": 91,
       "excluded_examples": [
         {
           "id": "P110",
@@ -669,7 +668,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796521707.901376,
+      "ts": 1796607547.235314,
       "action": "understand_brief",
       "input": {
         "chars": 110
@@ -681,11 +680,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0007007122039794922
+      "seconds": 0.0005810260772705078
     },
     {
       "seq": 2,
-      "ts": 1796521707.90178,
+      "ts": 1796607547.235581,
       "action": "clarify",
       "input": {
         "answer": "Data engineer in Bengaluru with SQL and Python, 3+ years."
@@ -698,7 +697,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796521707.902673,
+      "ts": 1796607547.236217,
       "action": "understand_brief",
       "input": {
         "chars": 168
@@ -710,11 +709,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0005359649658203125
+      "seconds": 0.000408172607421875
     },
     {
       "seq": 4,
-      "ts": 1796521707.9095721,
+      "ts": 1796607547.242954,
       "action": "search",
       "input": {
         "terms": [
@@ -740,7 +739,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796521707.911906,
+      "ts": 1796607547.245742,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -755,7 +754,7 @@
       },
       "output": {
         "retrieved": 60,
-        "new": 43,
+        "new": 40,
         "qualified": 3,
         "provisional": 6
       },
@@ -766,7 +765,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796521707.912565,
+      "ts": 1796607547.24643,
       "action": "widen",
       "input": {
         "terms": [
@@ -792,7 +791,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796521707.9136808,
+      "ts": 1796607547.2476108,
       "action": "reorder",
       "input": {
         "terms": [
@@ -818,7 +817,7 @@
     },
     {
       "seq": 8,
-      "ts": 1796521707.9139352,
+      "ts": 1796607547.2479281,
       "action": "stop",
       "input": {
         "reason": "two rounds with no new candidates"
@@ -831,7 +830,7 @@
     },
     {
       "seq": 9,
-      "ts": 1796521707.915221,
+      "ts": 1796607547.2493382,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -841,11 +840,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.012146711349487305
+      "seconds": 0.012857198715209961
     },
     {
       "seq": 10,
-      "ts": 1796521707.916706,
+      "ts": 1796607547.250876,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -856,7 +855,7 @@
     },
     {
       "seq": 11,
-      "ts": 1796521707.917848,
+      "ts": 1796607547.252016,
       "action": "save_shortlist",
       "input": null,
       "output": null,

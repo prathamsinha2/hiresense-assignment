@@ -56,7 +56,8 @@
         "Docker"
       ],
       "unknowns": [],
-      "questions": []
+      "questions": [],
+      "fallback_reason": "LLMError: could not get valid JSON: no JSON object found"
     },
     "pending_changes": {},
     "shortlist": {
@@ -553,7 +554,7 @@
       "model_output": "malformed (not JSON), retried once, still invalid",
       "recovery": "fell back to deterministic rules parser",
       "parser_used": [
-        "parser=rules_fallback"
+        "parser=rules_fallback (LLMError: could not get valid JSON: no JSON object found)"
       ]
     },
     {
@@ -570,7 +571,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796521708.1035478,
+      "ts": 1796607547.436831,
       "action": "understand_brief",
       "input": {
         "chars": 241
@@ -579,14 +580,14 @@
         "must_haves": 8,
         "questions": 0
       },
-      "decision": "parser=rules_fallback",
+      "decision": "parser=rules_fallback (LLMError: could not get valid JSON: no JSON object found)",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0010142326354980469
+      "seconds": 0.0010890960693359375
     },
     {
       "seq": 2,
-      "ts": 1796521708.1110988,
+      "ts": 1796607547.443935,
       "action": "search",
       "input": {
         "terms": [
@@ -615,7 +616,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796521708.267467,
+      "ts": 1796607547.817111,
       "action": "relax_filters",
       "input": {
         "terms": [
@@ -644,7 +645,7 @@
     },
     {
       "seq": 4,
-      "ts": 1796521708.576542,
+      "ts": 1796607547.9921138,
       "action": "widen",
       "input": {
         "terms": [
@@ -674,7 +675,7 @@
     },
     {
       "seq": 5,
-      "ts": 1796521708.74574,
+      "ts": 1796607548.169405,
       "action": "reorder",
       "input": {
         "terms": [
@@ -703,7 +704,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796521708.748374,
+      "ts": 1796607548.170936,
       "action": "stop",
       "input": {
         "reason": "all strategies tried"
@@ -716,7 +717,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796521708.759276,
+      "ts": 1796607548.1799932,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -726,11 +727,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.6552639007568359
+      "seconds": 0.7427680492401123
     },
     {
       "seq": 8,
-      "ts": 1796521708.7626722,
+      "ts": 1796607548.183285,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -741,7 +742,7 @@
     },
     {
       "seq": 9,
-      "ts": 1796521708.7651358,
+      "ts": 1796607548.1857102,
       "action": "save_shortlist",
       "input": null,
       "output": null,

@@ -814,7 +814,7 @@
   "trace": [
     {
       "seq": 1,
-      "ts": 1796521707.699599,
+      "ts": 1796607547.03266,
       "action": "understand_brief",
       "input": {
         "chars": 169
@@ -826,11 +826,11 @@
       "decision": "parser=rules",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0012569427490234375
+      "seconds": 0.0014243125915527344
     },
     {
       "seq": 2,
-      "ts": 1796521707.7073548,
+      "ts": 1796607547.0410838,
       "action": "search",
       "input": {
         "terms": [
@@ -857,7 +857,7 @@
     },
     {
       "seq": 3,
-      "ts": 1796521707.707872,
+      "ts": 1796607547.041378,
       "action": "stop",
       "input": {
         "reason": "enough qualified candidates (6)"
@@ -870,7 +870,7 @@
     },
     {
       "seq": 4,
-      "ts": 1796521707.709449,
+      "ts": 1796607547.042868,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -880,11 +880,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.009250879287719727
+      "seconds": 0.009782075881958008
     },
     {
       "seq": 5,
-      "ts": 1796521707.7111712,
+      "ts": 1796607547.044359,
       "action": "feedback",
       "input": [
         {
@@ -905,7 +905,7 @@
     },
     {
       "seq": 6,
-      "ts": 1796521707.712804,
+      "ts": 1796607547.045967,
       "action": "search",
       "input": {
         "terms": [
@@ -932,7 +932,7 @@
     },
     {
       "seq": 7,
-      "ts": 1796521707.7130618,
+      "ts": 1796607547.046229,
       "action": "stop",
       "input": {
         "reason": "enough qualified candidates (5)"
@@ -945,7 +945,7 @@
     },
     {
       "seq": 8,
-      "ts": 1796521707.713938,
+      "ts": 1796607547.047081,
       "action": "run_complete",
       "input": null,
       "output": {
@@ -955,11 +955,11 @@
       "decision": "shortlist ready for human approval",
       "tokens": 0,
       "cost": 0.0,
-      "seconds": 0.0023927688598632812
+      "seconds": 0.002368927001953125
     },
     {
       "seq": 9,
-      "ts": 1796521707.7150452,
+      "ts": 1796607547.0482829,
       "action": "feedback_effect",
       "input": {
         "before": [
@@ -986,7 +986,7 @@
     },
     {
       "seq": 10,
-      "ts": 1796521707.716011,
+      "ts": 1796607547.049286,
       "action": "decide_shortlist",
       "input": null,
       "output": null,
@@ -997,7 +997,7 @@
     },
     {
       "seq": 11,
-      "ts": 1796521707.7172391,
+      "ts": 1796607547.050615,
       "action": "save_shortlist",
       "input": null,
       "output": null,
