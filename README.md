@@ -56,6 +56,18 @@ Limits: `MAX_LLM_CALLS` (20), `MAX_TOKENS` (40000), `MAX_AGENT_STEPS` (12). `PRI
 - `labels/RUBRIC.md` and `label_sheet_B*.csv`: 150 labelled profiles (30 per brief, 20 dev and 10 held out). **Labelled by AI subagents, not by a human**, after the code was built; see `labels/LABELLING_PROVENANCE.md`.
 - `data_holdout/` and `labels_holdout/`: 50 fresh profiles (seed 2027) generated after the code was frozen (git tag `frozen-before-holdout`), also AI-labelled, scored once by `eval/run_holdout.py`. Fixes made afterwards are disclosed in `ENGINEERING_NOTE.md` section 5a-3.
 
+## Proving it works (assignment section 5)
+
+| Asked | Where |
+|---|---|
+| At least 20 tests, one command | `./run_tests.sh` runs 67 tests offline (alias matching, parsing, verdict rules, injection, approval gates, idempotency, budgets, failover, API, MCP) |
+| Hand-labels, written rubric, a third held out | `labels/RUBRIC.md` (written before building) and 150 labels, 20 dev and 10 held out per brief. **AI-labelled after the code was built**, not human and not before tuning; plus a fresh 50-profile set labelled after the code was frozen. See `labels/LABELLING_PROVENANCE.md` and `ENGINEERING_NOTE.md` 5a to 5a-3 |
+| Baseline vs improved on the same tests | `python3 eval/run_eval.py --runs 20` writes `eval/results.json`: precision, recall, NDCG@5, constraint violations, unqualified-in-shortlist, evidence accuracy, LLM calls, tokens, cost, median and P95 latency (20 runs, offline, warm index; conditions stored in the file). Table in `ENGINEERING_NOTE.md` section 5 |
+| Cost cut | Offline path uses 0 LLM calls. Real-model run (Gemini free tier): 13 calls, about 3,600 tokens for the full demo. **No LLM-judge baseline was measured, so no claim is made on the 50% stretch goal** |
+| One explained failure, cause, fix, measured impact | `ENGINEERING_NOTE.md` section 6: Failure B (qualified candidates missed because "horizontally scalable ... across regions" was not linked to distributed systems; fix: concept aliases; B1 recall 0.8 to 1.0, NDCG 0.869 to 1.0). Later failures from the label results are in 5a-2 and 5a-3 |
+
+Headline results: the improved system never shortlists an unqualified person (the baseline does on four of five briefs); agreement with labels is 0.93 vs 0.85 on dev rows. Gains on the held-out rows are 1 to 2 profiles and not evidence of a real difference. Labels are AI-drafted, so all numbers are optimistic.
+
 ## Layout
 
 `hiresense/` code, `tests/` tests, `eval/` evaluation, `scripts/` data, training and demos, `models/` trained classifier and its reports, `outputs/` demo results and traces for all five briefs.

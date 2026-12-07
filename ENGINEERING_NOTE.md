@@ -77,18 +77,18 @@ Conditions: 20 runs per brief, offline, no network, no LLM calls, macOS-27.2-arm
 
 | Brief | System | P@5 | Recall@5 | NDCG@5 | Unqualified in shortlist | Evidence acc. | Median ms | P95 ms |
 |---|---|---|---|---|---|---|---|---|
-| B1 | baseline | 0.8 | 0.8 | 0.869 | 1 | 0.88 | 0.5 | 0.6 |
-| B1 | improved | 1.0 | 1.0 | 1.0 | 0 | 1.0 | 1.4 | 1.4 |
-| B2 | baseline | 0.6 | 1.0 | 0.712 | 2 | 0.875 | 0.5 | 0.5 |
-| B2 | improved | 1.0 | 1.0 | 1.0 | 0 | 0.972 | 4.6 | 4.8 |
-| B3 | baseline | 1.0 | 1.0 | 1.0 | 0 | 0.896 | 0.6 | 0.6 |
-| B3 | improved | 1.0 | 1.0 | 1.0 | 0 | 0.906 | 10.7 | 10.9 |
-| B4 | baseline | 0.0 | n/a | 1.0 | 1 | 0.903 | 0.5 | 0.5 |
-| B4 | improved | n/a | n/a | 1.0 | 0 | 1.0 | 7.5 | 7.6 |
-| B5 | baseline | 1.0 | 1.0 | 1.0 | 0 | 0.917 | 0.6 | 0.6 |
-| B5 | improved | 1.0 | 1.0 | 1.0 | 0 | 1.0 | 5.2 | 5.4 |
+| B1 | baseline | 0.8 | 0.8 | 0.869 | 1 | 0.88 | 0.5 | 0.5 |
+| B1 | improved | 1.0 | 1.0 | 1.0 | 0 | 1.0 | 1.4 | 1.5 |
+| B2 | baseline | 0.6 | 1.0 | 0.712 | 2 | 0.896 | 0.5 | 0.5 |
+| B2 | improved | 1.0 | 1.0 | 1.0 | 0 | 1.0 | 4.7 | 4.9 |
+| B3 | baseline | 1.0 | 1.0 | 1.0 | 0 | 0.896 | 0.7 | 0.7 |
+| B3 | improved | 1.0 | 1.0 | 1.0 | 0 | 0.906 | 10.9 | 11.0 |
+| B4 | baseline | 0.0 | n/a | 1.0 | 1 | 0.903 | 0.5 | 0.6 |
+| B4 | improved | n/a | n/a | 1.0 | 0 | 1.0 | 7.7 | 7.8 |
+| B5 | baseline | 0.8 | 0.8 | 0.869 | 1 | 0.879 | 0.8 | 0.8 |
+| B5 | improved | 1.0 | 1.0 | 1.0 | 0 | 1.0 | 6.1 | 6.3 |
 
-Reading it: the improved system never puts an unqualified person in a shortlist; the baseline does on B1, B2 and B4 (on B4 it shortlists someone when nobody truly qualifies). Where both are perfect (B3, B5) the briefs are easy for keywords; the gain there is evidence accuracy (B3 0.896 vs 0.906, B5 0.917 vs 1.0). The baseline is faster in absolute terms (0.5 ms vs 1-11 ms); both are negligible next to an LLM call. All numbers use the same synthetic data the system was developed on, so treat them as optimistic until the held-out human labels are scored.
+Reading it: the improved system never puts an unqualified person in a shortlist; the baseline does on B1, B2, B4 and B5 (on B4 it shortlists someone when nobody truly qualifies). B3 is easy for keywords; the gain there is evidence accuracy (0.896 vs 0.906). Evidence accuracy is 0.88-0.90 for the baseline and 0.91-1.0 for the improved system. The baseline is faster in absolute terms (0.5 ms vs 1-11 ms); both are negligible next to an LLM call. Median and P95 are over 20 runs per brief, offline, single process, warm index, python 3.9.6 on macOS arm64, no LLM calls, tokens and cost 0. All numbers use the synthetic data the system was developed on, so treat them as optimistic. This table was regenerated after the fixes in section 5a-3.
 
 ## 5a-2. Fresh held-out set (50 new profiles, run once)
 
