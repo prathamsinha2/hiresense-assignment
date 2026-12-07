@@ -1,2 +1,2 @@
-# Core service uses only the Python standard library (3.9+).
-# API and MCP layers add: fastapi, uvicorn, mcp  (added when those steps land)
+# No third-party packages are needed: the whole project uses the Python standard library (3.9+).
+# Production note: the HTTP layer could move to FastAPI/uvicorn and MCP to the official `mcp` SDK; see ENGINEERING_NOTE.md.
