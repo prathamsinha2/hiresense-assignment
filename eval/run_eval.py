@@ -130,7 +130,9 @@ def run_improved(req):
     for key in ("shortlist", "provisional"):
         for r in res[key]:
             assessed[r["id"]] = [v["verdict"] for v in r["verdicts"]]
-    return {"shortlist": [r["id"] for r in res["shortlist"]], "assessed": assessed, "res": res}
+    num = {"qualified": 2, "provisional": 1, "failed": 0}
+    return {"shortlist": [r["id"] for r in res["shortlist"]], "assessed": assessed, "res": res,
+            "classes": {pid: num[k] for pid, k in res["class_by_id"].items()}}
 
 
 # ---------------- metrics ----------------
@@ -181,6 +183,8 @@ def human_agreement(bid, systems):
 def all_class(run, req, must):
     """Class of every profile under a system (profiles never retrieved count as failed)."""
     out = run(req)
+    if "classes" in out:  # every candidate the agent classified, not only the top-5 / top-10 lists
+        return out["classes"]
     return {pid: klass(vs) for pid, vs in out["assessed"].items()}
 
 

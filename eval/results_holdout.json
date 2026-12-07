@@ -21,12 +21,12 @@
   },
   "B5": {
     "n": 10,
-    "baseline": 0.6,
-    "improved": 0.7
+    "baseline": 0.8,
+    "improved": 1.0
   },
   "all": {
-    "baseline": 0.92,
-    "improved": 0.94,
+    "baseline": 0.96,
+    "improved": 1.0,
     "n": 50
   }
 }

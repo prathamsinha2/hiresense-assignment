@@ -23,8 +23,8 @@
         "evidence_accuracy": 0.88,
         "candidates_assessed": 60,
         "cold_first_run_ms": 0.6,
-        "median_ms": 0.6,
-        "p95_ms": 0.6,
+        "median_ms": 0.5,
+        "p95_ms": 0.5,
         "llm_calls": 0,
         "tokens": 0,
         "cost_usd": 0.0
@@ -44,8 +44,8 @@
         "unqualified_in_shortlist": 0,
         "evidence_accuracy": 1.0,
         "candidates_assessed": 9,
-        "cold_first_run_ms": 8.9,
-        "median_ms": 1.5,
+        "cold_first_run_ms": 8.3,
+        "median_ms": 1.4,
         "p95_ms": 1.5,
         "llm_calls": 0,
         "tokens": 0,
@@ -102,9 +102,9 @@
         "unqualified_in_shortlist": 0,
         "evidence_accuracy": 1.0,
         "candidates_assessed": 9,
-        "cold_first_run_ms": 11.4,
-        "median_ms": 4.9,
-        "p95_ms": 5.0,
+        "cold_first_run_ms": 10.9,
+        "median_ms": 4.7,
+        "p95_ms": 4.9,
         "llm_calls": 0,
         "tokens": 0,
         "cost_usd": 0.0
@@ -154,9 +154,9 @@
         "unqualified_in_shortlist": 0,
         "evidence_accuracy": 0.906,
         "candidates_assessed": 4,
-        "cold_first_run_ms": 15.0,
-        "median_ms": 11.4,
-        "p95_ms": 11.5,
+        "cold_first_run_ms": 13.7,
+        "median_ms": 10.9,
+        "p95_ms": 11.0,
         "llm_calls": 0,
         "tokens": 0,
         "cost_usd": 0.0
@@ -188,9 +188,9 @@
         "unqualified_in_shortlist": 1,
         "evidence_accuracy": 0.903,
         "candidates_assessed": 60,
-        "cold_first_run_ms": 0.5,
+        "cold_first_run_ms": 0.6,
         "median_ms": 0.5,
-        "p95_ms": 0.5,
+        "p95_ms": 0.6,
         "llm_calls": 0,
         "tokens": 0,
         "cost_usd": 0.0
@@ -204,9 +204,9 @@
         "unqualified_in_shortlist": 0,
         "evidence_accuracy": 1.0,
         "candidates_assessed": 2,
-        "cold_first_run_ms": 12.6,
-        "median_ms": 7.6,
-        "p95_ms": 7.6,
+        "cold_first_run_ms": 12.9,
+        "median_ms": 7.7,
+        "p95_ms": 7.8,
         "llm_calls": 0,
         "tokens": 0,
         "cost_usd": 0.0
@@ -225,37 +225,37 @@
       }
     },
     "B5": {
-      "oracle_qualified": 22,
-      "oracle_provisional": 24,
+      "oracle_qualified": 37,
+      "oracle_provisional": 30,
       "baseline": {
         "shortlist": [
-          "P252",
-          "P047",
-          "P023",
-          "P146",
-          "P246"
+          "P265",
+          "P115",
+          "P282",
+          "P159",
+          "P300"
         ],
-        "precision_at_5": 1.0,
-        "recall_at_5": 1.0,
-        "ndcg_at_5": 1.0,
+        "precision_at_5": 0.8,
+        "recall_at_5": 0.8,
+        "ndcg_at_5": 0.869,
         "constraint_violations": 0,
-        "unqualified_in_shortlist": 0,
-        "evidence_accuracy": 0.917,
+        "unqualified_in_shortlist": 1,
+        "evidence_accuracy": 0.879,
         "candidates_assessed": 60,
-        "cold_first_run_ms": 0.7,
-        "median_ms": 0.6,
-        "p95_ms": 0.6,
+        "cold_first_run_ms": 0.8,
+        "median_ms": 0.8,
+        "p95_ms": 0.8,
         "llm_calls": 0,
         "tokens": 0,
         "cost_usd": 0.0
       },
       "improved": {
         "shortlist": [
-          "P016",
-          "P055",
-          "P238",
-          "P023",
-          "P041"
+          "P279",
+          "P265",
+          "P289",
+          "P115",
+          "P159"
         ],
         "precision_at_5": 1.0,
         "recall_at_5": 1.0,
@@ -264,9 +264,9 @@
         "unqualified_in_shortlist": 0,
         "evidence_accuracy": 1.0,
         "candidates_assessed": 15,
-        "cold_first_run_ms": 6.8,
-        "median_ms": 5.3,
-        "p95_ms": 5.4,
+        "cold_first_run_ms": 7.2,
+        "median_ms": 6.1,
+        "p95_ms": 6.3,
         "llm_calls": 0,
         "tokens": 0,
         "cost_usd": 0.0
@@ -274,13 +274,13 @@
       "human_label_agreement": {
         "dev": {
           "n": 20,
-          "baseline": 0.6,
-          "improved": 0.65
+          "baseline": 0.65,
+          "improved": 0.8
         },
         "heldout": {
           "n": 10,
-          "baseline": 0.8,
-          "improved": 0.8
+          "baseline": 1.0,
+          "improved": 1.0
         }
       }
     }

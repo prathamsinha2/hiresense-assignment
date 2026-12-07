@@ -217,6 +217,7 @@ class Agent:
                    "uncertainty": uncertainty(p, r["verdicts"], flagged, misses),
                    "injection_flagged": flagged}
             {"qualified": qualified, "provisional": provisional, "failed": failed}[r["klass"]].append(row)
+        class_by_id = {pid: r["klass"] for pid, r in seen.items()}
         key = lambda x: (-x["score"], x["id"])  # noqa: E731
         qualified.sort(key=key)
         provisional.sort(key=lambda x: (sum(v["verdict"] == "unknown" for v in x["verdicts"]), -x["score"], x["id"]))
@@ -225,4 +226,4 @@ class Agent:
                 "excluded_failures": len(failed),
                 "excluded_examples": [{"id": f["id"], "failed": [_name(v["requirement"]) + ": " + v["reason"]
                                        for v in f["verdicts"] if v["verdict"] == "not_met"][:2]} for f in failed[:5]],
-                "strategies_tried": tried, "steps": steps, "assessed": len(seen)}
+                "strategies_tried": tried, "steps": steps, "assessed": len(seen), "class_by_id": class_by_id}

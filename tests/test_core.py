@@ -277,3 +277,18 @@ class TestSqlConceptAlias(unittest.TestCase):
         from hiresense.normalize import find_skills
         self.assertIn("SQL", find_skills("Designed relational schemas and optimised slow queries."))
         self.assertNotIn("SQL", find_skills("Designed a REST API for payments."))
+
+
+class TestB5Parsing(unittest.TestCase):
+    TEXT = ("Platform engineer for a Go and Kubernetes stack in Bengaluru, 4+ years. No Go experience needed if the "
+            "person has built comparable backend services in Java, C# or Python and has run containers in production.")
+
+    def test_not_needed_skill_is_still_an_accepted_alternative(self):
+        from hiresense.brief import parse_rules
+        groups = [m["any_of"] for m in parse_rules(self.TEXT)["must_haves"] if m.get("any_of")]
+        self.assertIn({"Java", "Python", "C#", "Go"}, [set(g) for g in groups])
+
+    def test_containers_means_docker_or_kubernetes(self):
+        from hiresense.brief import parse_rules
+        groups = [m["any_of"] for m in parse_rules(self.TEXT)["must_haves"] if m.get("any_of")]
+        self.assertIn({"Docker", "Kubernetes"}, [set(g) for g in groups])

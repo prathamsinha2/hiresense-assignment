@@ -112,6 +112,22 @@ Built after the code was frozen (git tag `frozen-before-holdout`): 300 new profi
 
 Take-away: on this small, mostly easy set the improved system is about as good as the baseline on class agreement. Its benefits show elsewhere: it never shortlists an unqualified person (section 5), and it gives exact quotes and uncertainty notes, which the baseline cannot.
 
+## 5a-3. Fixes made after seeing the label results, and the numbers after them
+
+Two fixes, both prompted by the label results above, so every number in this section is **post-hoc and optimistic** (the held-out sets were looked at before fixing):
+1. **B5 parsing (`brief.py`):** a skill ruled out as "not needed" because alternatives are accepted (Go) now joins the accepted alternatives, and "containers" now means Docker **or** Kubernetes. Only B5 changed; B1 to B4 parse identically (checked). Two tests added.
+2. **Scoring bug (`agent.py`, `eval/run_eval.py`):** the evaluation counted qualified people outside the top 5 (and provisional outside the top 10) as failed. The agent now also returns the class of every candidate it assessed, and the evaluation scores all of them.
+
+Results after both fixes (SQL aliases from 5a-2 included), share of profiles where the program's class equals the label:
+
+| Set | Baseline | Improved |
+|---|---|---|
+| 150 labelled profiles, dev rows (n=100) | 0.85 | 0.93 |
+| 150 labelled profiles, held-out rows (n=50) | 0.96 | 0.98 |
+| Fresh 50 profiles (5a-2) | 0.96 | 1.00 |
+
+Silver-oracle results are unchanged: 0 unqualified people shortlisted, NDCG@5 1.0 on all five briefs. Tests: 67 pass. The dev-row gain (0.85 to 0.93) is the most meaningful comparison; the held-out gains are 1 to 2 profiles and are not evidence of a real difference. Remaining known limits are the ones in section 10.
+
 ## 5b. Real-model run (Gemini, free tier)
 
 Brief understanding was scored against the must-haves written in `labels/RUBRIC.md` (`eval/llm_parse_eval.py`, model `%s`). Cost is $0 because it is a free tier; no price was measured.

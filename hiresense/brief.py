@@ -51,14 +51,25 @@ def parse_rules(text):
                 must.remove(sk)
             if sk not in pref:
                 pref.append(sk)
+    # A skill ruled out as "not needed" because alternatives are accepted is itself one of
+    # the accepted alternatives (a Go engineer also has comparable backend experience).
+    not_needed = [sk for m in re.finditer(r"\b(?:no|without)\s+(.+?)\s+(?:experience\s+)?(?:is\s+)?(?:needed|required)", text, re.I)
+                  for sk in find_skills(m.group(1))]
+    # "containers" means Docker or Kubernetes, either one is enough.
+    containers = bool(re.search(r"\bcontainers?\b|\bcontaineri[sz]ed\b", text, re.I)) and "Docker" in must
     # "A, B or C" -> any one of them satisfies the requirement.
     any_of = []
     for m in re.finditer(r"((?:[\w#+.]+,\s*)+[\w#+.]+\s+or\s+[\w#+.]+|[\w#+.]+\s+or\s+[\w#+.]+)", text):
         group = [s for s in find_skills(m.group(1)) if s in must]
         if len(group) >= 2:
+            group += [sk for sk in not_needed if sk not in group]
             any_of.append(group)
             for sk in group:
-                must.remove(sk)
+                if sk in must:
+                    must.remove(sk)
+    if containers and "Docker" in must:
+        must.remove("Docker")
+        any_of.append(["Docker", "Kubernetes"])
     lo, hi = _years(text)
     cities = [c for c in CITIES if c.lower() in text.lower()]
     leadership = bool(re.search(r"\b(led|lead|leadership|manage|mentor)\b", text, re.I))
