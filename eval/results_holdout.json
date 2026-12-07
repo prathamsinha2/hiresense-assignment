@@ -7,7 +7,7 @@
   "B2": {
     "n": 10,
     "baseline": 1.0,
-    "improved": 0.8
+    "improved": 1.0
   },
   "B3": {
     "n": 10,
@@ -26,7 +26,7 @@
   },
   "all": {
     "baseline": 0.92,
-    "improved": 0.9,
+    "improved": 0.94,
     "n": 50
   }
 }

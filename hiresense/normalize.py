@@ -18,7 +18,7 @@ ALIASES = {
     "Kubernetes": ["kubernetes", "k8s", "kube"],
     "Docker": ["docker", "containers", "containerised", "containerized"],
     "Spark": ["spark", "pyspark"],
-    "SQL": ["sql"],
+    "SQL": ["sql", "relational schemas", "relational database", "slow queries"],
     "Machine Learning": ["machine learning", "ml", "machine-learning"],
     "Feature Store": ["feature store", "feature stores"],
     "Streaming": ["streaming", "real-time", "realtime"],

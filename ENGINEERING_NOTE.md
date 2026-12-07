@@ -108,6 +108,8 @@ Built after the code was frozen (git tag `frozen-before-holdout`): 300 new profi
 - **B5 P003 (real):** the rules parser drops Go from "Go, or Java, C# or Python" (known parser miss, section 5b).
 - **B5 P269, P002 (measurement artifact):** the program found 27 qualified people for B5 and shortlists only the top 5. The harness scored qualified people outside the top 5 as "failed". Excluding this artifact the improved score is 47/50 = 0.94. This harness flaw also lowered the earlier B5 numbers in 5a. I did not change the harness before reporting the frozen number above; the corrected figure is post-hoc.
 
+**Fix applied after the run (post-hoc, so this set is no longer a clean held-out test):** SQL concept aliases ("relational schemas", "relational database", "slow queries") in `normalize.py`, plus a test. Re-running the same 50 profiles: B2 0.80 to 1.00, overall improved 0.90 to 0.94 (baseline 0.92). Dev-set agreement, the silver-oracle shortlist violations (0) and all 65 tests were unchanged. The remaining misses are the Go parser miss and the top-5 scoring artifact above.
+
 Take-away: on this small, mostly easy set the improved system is about as good as the baseline on class agreement. Its benefits show elsewhere: it never shortlists an unqualified person (section 5), and it gives exact quotes and uncertainty notes, which the baseline cannot.
 
 ## 5b. Real-model run (Gemini, free tier)

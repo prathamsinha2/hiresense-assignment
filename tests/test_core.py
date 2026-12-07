@@ -270,3 +270,10 @@ class TestFailoverThroughService(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSqlConceptAlias(unittest.TestCase):
+    def test_relational_schema_work_counts_as_sql(self):
+        from hiresense.normalize import find_skills
+        self.assertIn("SQL", find_skills("Designed relational schemas and optimised slow queries."))
+        self.assertNotIn("SQL", find_skills("Designed a REST API for payments."))
