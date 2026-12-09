@@ -7,13 +7,16 @@ Private repository for the HireSense take-home. A small agent that reads a hirin
 Needs Python 3.9+. No packages to install: the project uses only the standard library.
 
 ```
-./run_tests.sh                      # 71 tests, offline, no key needed
+./run_tests.sh                      # 78 tests, offline, no key needed
 python3 scripts/run_demo.py         # offline: regenerates outputs/B1..B5.json with full traces
 python3 scripts/run_demo.py --real  # same, using the model in .env: outputs/real_llm/
 python3 eval/llm_parse_eval.py      # rules vs real LLM brief parsing (needs a key)
 python3 eval/run_eval.py --runs 20  # baseline vs improved -> eval/results.json
 python3 eval/run_holdout.py         # fresh held-out set (labels_holdout/), results in eval/results_holdout.json
 python3 eval/rerank_eval.py         # char-ngram reranker vs BM25 (tried, not adopted)
+python3 eval/scale_bench.py 300 10000 100000   # linear scan vs inverted index latency
+python3 eval/semantic_eval.py       # BM25 vs embeddings vs hybrid (uses cached vectors, no key needed)
+SEMANTIC_SEARCH=1 python3 -m hiresense.api 8000   # run the agent with hybrid retrieval
 python3 -u eval/llm_judge_baseline.py   # real model: LLM-judges-everyone vs hybrid, cost and quality (needs a key)
 python3 scripts/mcp_client_demo.py  # independent MCP client talking to the MCP server
 python3 -m hiresense.api 8000       # HTTP API
@@ -62,7 +65,7 @@ Limits: `MAX_LLM_CALLS` (20), `MAX_TOKENS` (40000), `MAX_AGENT_STEPS` (12). `PRI
 
 | Asked | Where |
 |---|---|
-| At least 20 tests, one command | `./run_tests.sh` runs 71 tests offline (alias matching, parsing, verdict rules, injection, approval gates, idempotency, budgets, failover, API, MCP) |
+| At least 20 tests, one command | `./run_tests.sh` runs 78 tests offline (alias matching, parsing, verdict rules, injection, approval gates, idempotency, budgets, failover, API, MCP) |
 | Hand-labels, written rubric, a third held out | `labels/RUBRIC.md` (written before building) and 150 labels, 20 dev and 10 held out per brief. **AI-labelled after the code was built**, not human and not before tuning; plus a fresh 50-profile set labelled after the code was frozen. See `labels/LABELLING_PROVENANCE.md` and `ENGINEERING_NOTE.md` 5a to 5a-3 |
 | Baseline vs improved on the same tests | `python3 eval/run_eval.py --runs 20` writes `eval/results.json`: precision, recall, NDCG@5, constraint violations, unqualified-in-shortlist, evidence accuracy, LLM calls, tokens, cost, median and P95 latency (20 runs, offline, warm index; conditions stored in the file). Table in `ENGINEERING_NOTE.md` section 5 |
 | Cost cut | Offline path uses 0 LLM calls. Real-model run (Gemini free tier): 16 calls, 6,295 tokens for all five briefs. Measured LLM-judge baseline (`eval/llm_judge_baseline.py`, 20 labelled profiles): 0.75 agreement vs 0.90 for the hybrid, 421 tokens per candidate; scaled by candidates assessed, an estimated 96% token saving (an estimate; see `ENGINEERING_NOTE.md` 5d) |

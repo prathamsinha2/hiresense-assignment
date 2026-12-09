@@ -17,6 +17,7 @@ import re
 
 from .assess import assess, evidence_is_real, model
 from .normalize import ADJACENT
+from .embed import rrf
 from .search import Index  # noqa: F401  (type reference)
 
 TARGET = 5
@@ -157,8 +158,9 @@ def rationale(p, verdicts, hits):
 
 
 class Agent:
-    def __init__(self, index, advisor=None, max_steps=12, target=TARGET):
+    def __init__(self, index, advisor=None, max_steps=12, target=TARGET, dense=None, query_text=None):
         self.index = index
+        self.dense, self.query_text = dense, query_text  # optional embedding retrieval; BM25 stays the fallback
         self.advisor = advisor
         self.max_steps = max_steps
         self.target = target
@@ -167,6 +169,8 @@ class Agent:
     def _round(self, must, terms, filters, seen, excluded, use_classifier=True):
         hits = self.index.search(terms, filters.get("city"), filters.get("min_years"),
                                  filters.get("max_years"), k=60, exclude=excluded)
+        if self.dense and self.query_text:
+            hits = self._hybrid(hits, filters, excluded)
         fresh = [h for h in hits if h["id"] not in seen]
         for h in fresh:
             p = self.index.profiles[h["id"]]
@@ -175,10 +179,27 @@ class Agent:
             seen[h["id"]] = {"verdicts": v, "bm25": h["score"], "klass": classify(v)}
         return hits, fresh
 
+    def _hybrid(self, bm25_hits, filters, excluded):
+        """Merge BM25 candidates with embedding neighbours (reciprocal rank fusion). The embeddings only
+        widen who gets assessed; verdicts still need a quoted hands-on sentence, so this cannot invent evidence.
+        Any embedding failure falls back to the BM25 list."""
+        try:
+            idx = self.index
+            allowed = {pid for pid in idx.profiles
+                       if idx._passes(pid, filters.get("city"), filters.get("min_years"), filters.get("max_years"))}
+            dh = self.dense.search(self.query_text, k=60, allowed=allowed, exclude=self._excluded)
+            self.hybrid_used = True
+            return rrf([bm25_hits, dh], top=60)
+        except Exception:
+            self.hybrid_failed = True
+            return bm25_hits
+
     def run(self, requirements, excluded=(), weights=None, use_classifier=True, emit=None):
         emit = emit or (lambda *a, **k: None)
         must, prefs = requirements["must_haves"], requirements["preferences"]
         seen, excluded = {}, set(excluded)
+        self._excluded = excluded
+        self.hybrid_used = self.hybrid_failed = False
         tried, no_new, step = [], 0, 0
         self._expand = []
         terms = skills_of(must)
@@ -205,7 +226,8 @@ class Agent:
             hits, fresh = self._round(must, terms, filters, seen, excluded, use_classifier)
             q = sum(1 for r in seen.values() if r["klass"] == "qualified")
             pv = sum(1 for r in seen.values() if r["klass"] == "provisional")
-            emit(name.lower(), {"terms": terms, "filters": filters},
+            emit(name.lower(), {"terms": terms, "filters": filters,
+                                "retrieval": "hybrid" if self.hybrid_used else "bm25"},
                  {"retrieved": len(hits), "new": len(fresh), "qualified": q, "provisional": pv},
                  decision=action[1])
             tried.append(name)

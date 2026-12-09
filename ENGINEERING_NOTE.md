@@ -160,7 +160,34 @@ Scaling (an **estimate**, not a measurement): the agent assessed 41 to 102 candi
 
 ## 5e. Semantic reranker (tried, not adopted)
 
-`hiresense/rerank.py` fuses BM25 with character-trigram TF-IDF cosine by reciprocal rank fusion. `eval/rerank_eval.py` measures recall of silver-oracle relevant candidates (qualified or provisional) in the top 10 and top 20: BM25 0.147 and 0.255, fused 0.118 and 0.235. It does not beat BM25 on this data, so the agent does not use it. A neural embedding model would be the production choice; this is the stdlib stand-in and the negative result is reported.
+`hiresense/rerank.py` fuses BM25 with character-trigram TF-IDF cosine by reciprocal rank fusion. `eval/rerank_eval.py` measures recall of silver-oracle relevant candidates (qualified or provisional) in the top 10 and top 20: BM25 0.147 and 0.255, fused 0.118 and 0.235. It does not beat BM25 on this data, so the agent does not use it. A neural embedding model is the production choice; Section 5h measures it.
+
+## 5g. Search at scale: inverted index with precomputed term weights (measured)
+
+The first version scanned every profile for every query. `Index.search` now uses an inverted index (term to postings) whose entries hold each term's full BM25 contribution, computed once at build time, and applies the city and years filters only to the best-scoring candidates. `Index.search_scan` is kept as the reference, and a test asserts both return identical results (120 query, filter and k combinations, 0 differences). `eval/scale_bench.py` clones the 300 profiles up to N synthetic ones and times five queries (median per query):
+
+| Profiles | Linear scan | Inverted index | Speedup |
+|---|---|---|---|
+| 300 | 0.3 ms | 0.2 ms | 1.5x |
+| 10,000 | 11.3 ms | 2.1 ms | 5.3x |
+| 100,000 | 293 ms | 110 ms | 2.7x |
+| 300,000 | 1,212 ms | 597 ms | 2.0x |
+
+Honest reading: the gain is real but modest at large N, because skills such as Python or SQL appear in a large share of profiles, so their posting lists are long and most documents still get scored. Pure Python reaches about 100 ms per query at 100,000 profiles. Past that the answer is not a cleverer Python loop but sharding the index across workers, top-k pruning (WAND or MaxScore) and a real engine (Section 11). The benchmark clones the same text, so it tests latency scaling, not diversity.
+
+## 5h. Hybrid retrieval with embeddings (measured, opt-in)
+
+BM25 matches words, so "message broker experience" does not find a profile that says Kafka. `hiresense/embed.py` adds dense retrieval: the same sanitised, whitelisted profile text is embedded with `gemini-embedding-001` through the endpoint's `/embeddings` route (stdlib urllib, 256 dimensions, cached on disk in `data/embeddings_cache.json`, so reviewers need no key to reuse it). Results from BM25 and from cosine search are merged with reciprocal rank fusion. `eval/semantic_eval.py` runs 12 plain-language queries that never name the skill, such as "putting machine learning models into production". A profile is relevant if the hidden ground truth (silver oracle) says the skill was used hands-on and recently, for any skill in the query's group. The grouping is my judgment, not a human label.
+
+| Retrieval | Precision@20 | Recall@20 | Recall@60 |
+|---|---|---|---|
+| BM25 | 0.571 | 0.183 | 0.460 |
+| Dense | 0.688 | 0.221 | 0.499 |
+| Hybrid (RRF) | 0.713 | 0.229 | 0.505 |
+
+Dense wins on meaning-heavy queries (machine learning in production: precision 0.68 against 0.40 for BM25; distributed systems from a description: 0.14 against 0.0) and loses on a few where wording matches closely, which is why the fused list is best overall. Recall@20 is capped because some relevant sets exceed 20, so precision@20 is the fairer number.
+
+Limits, stated plainly. On the five real briefs the shortlists are identical with and without embeddings, because the qualified candidates are decided by quoted evidence and BM25 already reaches them in this small corpus. The corpus is synthetic and templated (169 distinct sentences), so these numbers show the mechanism, not production gains. The search is exact (every vector scored); at millions of profiles it moves to an approximate index (HNSW). Embeddings only widen who is assessed, so they cannot invent evidence, and any embedding failure falls back to BM25. It is off by default; set `SEMANTIC_SEARCH=1` to enable it.
 
 ## 5f. LLM planner on the real model
 

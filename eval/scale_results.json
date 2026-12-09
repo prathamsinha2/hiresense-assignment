@@ -1,0 +1,26 @@
+[
+  {
+    "profiles": 300,
+    "scan_median_ms": 0.3,
+    "index_median_ms": 0.2,
+    "speedup": 1.5
+  },
+  {
+    "profiles": 10000,
+    "scan_median_ms": 11.3,
+    "index_median_ms": 2.1,
+    "speedup": 5.3
+  },
+  {
+    "profiles": 100000,
+    "scan_median_ms": 293.0,
+    "index_median_ms": 110.0,
+    "speedup": 2.7
+  },
+  {
+    "profiles": 300000,
+    "scan_median_ms": 1211.8,
+    "index_median_ms": 596.9,
+    "speedup": 2.0
+  }
+]

@@ -7,6 +7,7 @@ Human-control rules live here, in code, not in prompts:
 """
 import copy
 import json
+import os
 import time
 import uuid
 
@@ -33,6 +34,20 @@ class Service:
         self.index = index or Index.from_file(self.s.profiles_path)
 
     # ---- helpers
+    def _dense(self):
+        """Embedding index, built once on first use and only when SEMANTIC_SEARCH=1. If embeddings are
+        unavailable the agent runs on BM25 alone."""
+        if not self.s.semantic:
+            return None
+        if not hasattr(self, "_dense_index"):
+            try:
+                from .embed import DenseIndex, Embedder
+                cache = os.path.join(os.path.dirname(os.path.abspath(self.s.profiles_path)), "embeddings_cache.json")
+                self._dense_index = DenseIndex(self.index, Embedder(self.s, cache_path=cache))
+            except Exception:
+                self._dense_index = None
+        return self._dense_index
+
     def _state(self, sid):
         st = self.store.get_state(sid)
         if st is None:
@@ -191,7 +206,8 @@ class Service:
             t0 = time.time()
             llm = self._llm(sid)
             advisor = self._make_advisor(llm) if llm else None
-            agent = Agent(self.index, advisor=advisor, max_steps=self.s.max_steps)
+            agent = Agent(self.index, advisor=advisor, max_steps=self.s.max_steps,
+                          dense=self._dense(), query_text=st["brief_text"])
 
             def emit(action, inp, out, decision=None):
                 self.store.trace(sid, action, inp, out, decision=decision)
