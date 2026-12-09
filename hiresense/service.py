@@ -11,12 +11,16 @@ import os
 import time
 import uuid
 
+from . import log
 from .agent import Agent, rank_score, rationale, uncertainty
 from .brief import parse_brief
 from .config import Settings
 from .llm import LLM
 from .search import Index
 from .store import Store
+
+
+L = log.get(__name__)
 
 
 class ApprovalRequired(Exception):
@@ -32,6 +36,10 @@ class Service:
         self.s = settings or Settings()
         self.store = store or Store(self.s.db_path)
         self.index = index or Index.from_file(self.s.profiles_path)
+        L.info("service ready: %d profiles, db=%s, llm=%s, semantic_search=%s, max_steps=%d",
+               len(self.index.profiles), self.s.db_path,
+               ("on (%s)" % self.s.model) if self.s.llm_enabled else "off (rules only)",
+               "on" if self.s.semantic else "off", self.s.max_steps)
 
     # ---- helpers
     def _dense(self):
@@ -44,13 +52,16 @@ class Service:
                 from .embed import DenseIndex, Embedder
                 cache = os.path.join(os.path.dirname(os.path.abspath(self.s.profiles_path)), "embeddings_cache.json")
                 self._dense_index = DenseIndex(self.index, Embedder(self.s, cache_path=cache))
-            except Exception:
+                L.info("embedding index built: %d vectors (cache %s)", len(self._dense_index.ids), cache)
+            except Exception as e:
+                L.warning("embedding index unavailable, using BM25 only: %s: %s", type(e).__name__, e)
                 self._dense_index = None
         return self._dense_index
 
     def _state(self, sid):
         st = self.store.get_state(sid)
         if st is None:
+            L.debug("session %s not found", sid)
             raise NotFound("unknown session " + sid)
         return st
 
@@ -66,6 +77,7 @@ class Service:
         if key:
             prev = self.store.idem_get(key)
             if prev is not None:
+                L.info("idempotency key %s seen before: returning the first result, nothing re-run", key)
                 return prev
         out = fn()
         if key:
@@ -78,6 +90,9 @@ class Service:
             st = {"brief_text": brief_text, "status": "new", "clarifications": [],
                   "pending_changes": {}, "shortlist": None}
             sid = self.store.new_session(st)
+            log.bind(sid=sid)
+            L.info("session created, brief is %d chars", len(brief_text))
+            L.debug("brief text: %s", log.clip(brief_text))
             self._understand(sid, st)
             return {"session_id": sid, **self.view(sid)}
         return self._idem(idempotency_key, run)
@@ -89,6 +104,14 @@ class Service:
         # Questions are always shown, but only block the run when nothing checkable was understood.
         has_skill = any(m["kind"] == "skill" for m in req["must_haves"])
         st["status"] = "ready" if has_skill else "needs_clarification"
+        L.info("brief understood by %s: %d must-haves, %d preferences, %d questions -> status %s",
+               how, len(req["must_haves"]), len(req["preferences"]), len(req["questions"]), st["status"])
+        L.debug("must-haves: %s", log.clip(req["must_haves"]))
+        L.debug("preferences: %s | inferred: %s | unknowns: %s", req["preferences"], req.get("inferred"), req.get("unknowns"))
+        if req["questions"]:
+            L.debug("clarifying questions: %s", req["questions"])
+        if not has_skill:
+            L.info("no checkable skill found: run is blocked until the recruiter answers /clarify")
         self.store.set_state(sid, st)
         self.store.trace(sid, "understand_brief", {"chars": len(st["brief_text"])},
                          {"must_haves": len(req["must_haves"]), "questions": len(req["questions"])},
@@ -104,6 +127,8 @@ class Service:
         def run():
             st = self._state(sid)
             st["clarifications"].append(answer_text)
+            L.info("recruiter answered a clarifying question (%d chars); re-parsing the brief", len(answer_text))
+            L.debug("answer: %s", log.clip(answer_text))
             st["brief_text"] += "\n" + answer_text
             self.store.trace(sid, "clarify", {"answer": answer_text}, None, decision="human_input")
             self._understand(sid, st)
@@ -118,13 +143,17 @@ class Service:
             cid = uuid.uuid4().hex[:8]
             st["pending_changes"][cid] = change
             self.store.set_state(sid, st)
+            L.info("must-have change %s (%s %s) held for human approval as change_id=%s",
+                   change["op"], change.get("item", {}).get("kind"), change.get("item", {}).get("name", ""), cid)
             self.store.trace(sid, "propose_change", change, None, decision="held_for_approval")
             return {"change_id": cid, "status": "pending_approval"}
         if change.get("op") == "add_pref":
             st["requirements"]["preferences"].append(change["item"])
             self.store.set_state(sid, st)
+            L.info("preference added at once (no approval needed): %s", change["item"])
             self.store.trace(sid, "propose_change", change, None, decision="applied_preference")
             return {"status": "applied"}
+        L.debug("rejected change with unknown op: %s", change)
         raise ValueError("unknown change op")
 
     def decide_change(self, sid, change_id, approve):
@@ -132,6 +161,7 @@ class Service:
         change = st["pending_changes"].pop(change_id, None)
         if change is None:
             raise NotFound("unknown change")
+        L.info("change %s %s by a human: %s", change_id, "APPROVED" if approve else "REJECTED", change)
         if approve:
             must = st["requirements"]["must_haves"]
             if change["op"] == "add_must":
@@ -153,9 +183,11 @@ class Service:
     def decide_shortlist(self, sid, approve):
         st = self._state(sid)
         if st["status"] != "shortlist_ready":
+            L.debug("approve/reject refused: status is %s, not shortlist_ready", st["status"])
             raise ValueError("no shortlist awaiting a decision")
         st["status"] = "approved" if approve else "rejected"
         self.store.set_state(sid, st)
+        L.info("shortlist %s by a human (%d candidates)", st["status"].upper(), len((st["shortlist"] or {}).get("ranked", [])))
         self.store.trace(sid, "decide_shortlist", None, None,
                          decision="approved" if approve else "rejected")
         return self.view(sid)
@@ -167,6 +199,8 @@ class Service:
     # ---- MCP-facing tools
     def search_profiles(self, terms, city=None, min_years=None, max_years=None, k=20, sid=None):
         res = self.index.search(terms, city, min_years, max_years, k)
+        L.info("search_profiles tool: terms=%s city=%s years=%s-%s k=%s -> %d results",
+               terms, city, min_years, max_years, k, len(res))
         if sid:
             self.store.trace(sid, "search_profiles",
                              {"terms": terms, "city": city, "min_years": min_years, "max_years": max_years},
@@ -179,6 +213,7 @@ class Service:
             raise NotFound("unknown profile " + pid)
         out = copy.deepcopy(p)
         out["_injection_flagged"] = pid in self.index.flagged
+        L.info("read_profile tool: %s (injection_flagged=%s)", pid, out["_injection_flagged"])
         if sid:
             self.store.trace(sid, "read_profile", {"id": pid}, {"flagged": out["_injection_flagged"]})
         return out
@@ -186,8 +221,10 @@ class Service:
     def save_shortlist(self, sid):
         st = self._state(sid)
         if st["status"] != "approved":
+            L.debug("save refused by the approval gate: status is %s, not approved", st["status"])
             raise ApprovalRequired("shortlist must be approved by a human before saving")
         self.store.save_shortlist(sid, st["shortlist"])
+        L.info("shortlist saved after human approval (%d candidates)", len(st["shortlist"].get("ranked", [])))
         st["status"] = "saved"
         self.store.set_state(sid, st)
         self.store.trace(sid, "save_shortlist", None, None, decision="saved_after_approval")
@@ -200,10 +237,15 @@ class Service:
         def go():
             st = self._state(sid)
             if st["status"] == "needs_clarification":
+                L.debug("run refused: clarifying questions are unanswered")
                 raise ValueError("answer the clarifying questions first")
             if st["pending_changes"]:
+                L.debug("run refused: pending must-have changes %s", list(st["pending_changes"]))
                 raise ValueError("resolve pending must-have changes first")
             t0 = time.time()
+            L.info("agent run started: %d must-haves, %d excluded, weights=%s, planner=%s",
+                   len(st["requirements"]["must_haves"]), len(st.get("excluded", [])), st.get("weights") or {},
+                   "llm" if self.s.llm_enabled else "rules")
             llm = self._llm(sid)
             advisor = self._make_advisor(llm) if llm else None
             agent = Agent(self.index, advisor=advisor, max_steps=self.s.max_steps,
@@ -215,6 +257,9 @@ class Service:
                             weights=st.get("weights"), emit=emit)
             st["last_run"] = res
             self.store.set_state(sid, st)
+            L.info("agent run finished in %.0f ms: %d qualified, %d provisional, %d failed, %d assessed, strategies=%s, shortlist=%s",
+                   (time.time() - t0) * 1000, res["qualified_total"], res["provisional_total"], res["excluded_failures"],
+                   res["assessed"], res["strategies_tried"], [r["id"] for r in res["shortlist"]])
             self.store.trace(sid, "run_complete", None,
                              {"qualified": res["qualified_total"], "provisional": res["provisional_total"]},
                              decision="shortlist ready for human approval", seconds=time.time() - t0)
@@ -247,6 +292,7 @@ class Service:
                       % (ctx["qualified"], ", ".join(ctx["tried"]) or "none", json.dumps(ctx.get("requirements", {})),
                          "; ".join("%s (%s)" % (r, info[r]) for r in remaining)))
             o = llm.json_chat([{"role": "user", "content": prompt}], validate, purpose="advise_strategy")
+            L.debug("planner LLM suggested %s, terms=%s, why=%s", o.get("action"), o.get("terms"), o.get("why"))
             return o["action"], o.get("terms") or []
         return advise
 
@@ -264,14 +310,17 @@ class Service:
             elif it["type"] == "prefer":
                 weights[it["signal"]] = weights.get(it["signal"], 1.0) + float(it.get("weight", 1.0))
             else:
+                L.debug("rejected feedback item with unknown type: %s", it)
                 raise ValueError("unknown feedback type")
         st["excluded"], st["weights"] = sorted(excluded), weights
         self.store.set_state(sid, st)
+        L.info("recruiter feedback applied: excluded=%s, weights=%s; re-running the agent", st["excluded"], weights)
         self.store.trace(sid, "feedback", items, None, decision="session rules updated")
         self.run(sid)
         after = [r["id"] for r in self._state(sid)["shortlist"]["ranked"]]
         self.store.trace(sid, "feedback_effect", {"before": before}, {"after": after},
                          decision="ranking changed" if before != after else "ranking unchanged")
+        L.info("feedback effect: before=%s after=%s", before, after)
         return {"before": before, "after": after, **self.view(sid)}
 
     def compare_scenarios(self, sid, scenarios):
@@ -279,8 +328,10 @@ class Service:
         Hypothetical only: the session's real requirements are never touched."""
         st = self._state(sid)
         out = {}
+        L.info("what-if scenarios on a copy of the requirements: %s", list(scenarios))
         for name, changes in scenarios.items():
             req = copy.deepcopy(st["requirements"])
+            L.debug("scenario %s: changes=%s", name, changes)
             for c in changes:
                 if c["op"] == "to_preference":
                     moved = [m for m in req["must_haves"] if m.get("name") == c["name"]]
@@ -295,6 +346,7 @@ class Service:
                 elif c["op"] == "drop_must":
                     req["must_haves"] = [m for m in req["must_haves"] if m.get("name") != c["name"]]
             res = Agent(self.index, max_steps=self.s.max_steps).run(req)
+            L.info("scenario %s: %d qualified, %d provisional", name, res["qualified_total"], res["provisional_total"])
             out[name] = {"changes": changes, "qualified": res["qualified_total"],
                          "provisional": res["provisional_total"],
                          "top": [{"id": r["id"], "rationale": r["rationale"], "gaps": r["uncertainty"]}

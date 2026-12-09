@@ -12,6 +12,10 @@ import time
 import urllib.error
 import urllib.request
 
+from . import log
+
+L = log.get(__name__)
+
 
 class BudgetExceeded(Exception):
     pass
@@ -41,9 +45,11 @@ class LLM:
         if self.cache is not None:
             hit = self.cache.cache_get(key)
             if hit is not None:
+                L.info("LLM %s: cache hit, no call made", purpose)
                 self._trace(purpose, messages, hit, 0, 0, 0.0, 0.0, cached=True)
                 return hit
         if self.calls >= self.s.max_llm_calls or self.tokens >= self.s.max_tokens:
+            L.warning("LLM budget exhausted (%d calls, %d tokens): refusing %s", self.calls, self.tokens, purpose)
             raise BudgetExceeded("LLM budget exhausted (%d calls, %d tokens)" % (self.calls, self.tokens))
         t0 = time.time()
         data, used, failures = None, None, []
@@ -55,9 +61,12 @@ class LLM:
             except urllib.error.HTTPError as e:
                 if e.code in (429, 503, 404):  # quota, overload, retired: try the next model
                     failures.append("%s: HTTP %d" % (model, e.code))
+                    L.warning("LLM model %s returned HTTP %d: trying the next model", model, e.code)
                     continue
+                L.warning("LLM %s failed: HTTP %d from %s", purpose, e.code, model)
                 raise LLMError("LLM request failed: HTTP %d" % e.code)
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+                L.warning("LLM %s failed: %s", purpose, e)
                 raise LLMError("LLM request failed: %s" % e)
         if data is None:
             raise LLMError("all models unavailable (%s)" % "; ".join(failures))
@@ -76,6 +85,9 @@ class LLM:
         self.cost += cost
         if self.cache is not None:
             self.cache.cache_set(key, text)
+        L.info("LLM %s: model %s, %d in / %d out tokens, %.0f ms, call %d of %d",
+               purpose, used, tin, tout, dt * 1000, self.calls, self.s.max_llm_calls)
+        L.debug("LLM %s reply: %s", purpose, log.clip(text))
         self._trace(purpose, messages, text, tin, tout, cost, dt, cached=False)
         return text
 
@@ -99,6 +111,7 @@ class LLM:
                 return obj
             except (ValueError, KeyError, TypeError) as e:
                 last = e
+                L.warning("LLM %s returned invalid JSON (%s): asking once more", purpose, e)
                 msgs = msgs + [{"role": "assistant", "content": text},
                                {"role": "user", "content": "That was invalid (%s). Reply with only valid JSON." % e}]
         raise LLMError("could not get valid JSON: %s" % last)

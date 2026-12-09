@@ -7,7 +7,10 @@ can fail, return junk or be unavailable, and tests must run without a key.
 """
 import re
 
+from . import log
 from .normalize import canonical, find_skills
+
+L = log.get(__name__)
 
 CITIES = ["Bengaluru", "Pune", "Hyderabad", "Mumbai", "Chennai", "Delhi NCR", "Gurugram", "Noida", "Remote"]
 PREF_MARKERS = re.compile(r"\b(preferably|prefer|preferred|a plus|nice to have|bonus)\b", re.I)
@@ -171,13 +174,16 @@ def parse_brief(text, llm=None):
     """Returns (requirements, how). Falls back to rules on any LLM failure."""
     base = parse_rules(text)
     if llm is None:
+        L.debug("no LLM configured: using the rules parser")
         return base, "rules"
+    L.debug("asking the LLM to parse the brief (rules result kept as fallback)")
     try:
         obj = llm.json_chat([{"role": "system", "content": PROMPT},
                              {"role": "user", "content": "BRIEF:\n" + text}], _validate, purpose="parse_brief")
         obj = normalise(obj)
     except Exception as e:
         base["fallback_reason"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+        L.warning("LLM brief parse failed, using the rules parser: %s", base["fallback_reason"])
         return base, "rules_fallback"
     obj["source"] = "llm"
     return obj, "llm"

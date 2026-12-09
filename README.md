@@ -7,7 +7,7 @@ Private repository for the HireSense take-home. A small agent that reads a hirin
 Needs Python 3.9+. No packages to install: the project uses only the standard library.
 
 ```
-./run_tests.sh                      # 78 tests, offline, no key needed
+./run_tests.sh                      # 82 tests, offline, no key needed
 python3 scripts/run_demo.py         # offline: regenerates outputs/B1..B5.json with full traces
 python3 scripts/run_demo.py --real  # same, using the model in .env: outputs/real_llm/
 python3 eval/llm_parse_eval.py      # rules vs real LLM brief parsing (needs a key)
@@ -20,6 +20,7 @@ SEMANTIC_SEARCH=1 python3 -m hiresense.api 8000   # run the agent with hybrid re
 python3 -u eval/llm_judge_baseline.py   # real model: LLM-judges-everyone vs hybrid, cost and quality (needs a key)
 python3 scripts/mcp_client_demo.py  # independent MCP client talking to the MCP server
 python3 -m hiresense.api 8000       # HTTP API
+LOG_LEVEL=DEBUG python3 -m hiresense.api 8000   # same, logging every step (see Logging below)
 python3 -m hiresense.mcp_server     # MCP server on stdio
 ```
 
@@ -51,6 +52,16 @@ Limits: `MAX_LLM_CALLS` (20), `MAX_TOKENS` (40000), `MAX_AGENT_STEPS` (12). `PRI
 | `POST /sessions/{id}/save` | save (403 unless approved) |
 | `GET /sessions/{id}/results`, `/traces` | shortlist and trace |
 
+## Logging
+
+Every request writes one INFO line with its request id, session id, status code and time. `LOG_LEVEL=DEBUG` adds the detail behind it: the request body, the parsed requirements, the search terms and filters, each candidate's verdicts, the agent's next action, the trace writes. A 4xx is a WARNING with the reason; an unexpected error returns 500 with the request id in the body and logs the traceback. Each line names the `file:line function()` that wrote it, so it leads back to the code.
+
+```
+2026-12-09 12:59:14.796 WARNING [rid=90364da9 sid=af2c0cba696c] api.py:85 _handle() | POST /sessions/af2c0cba696c/save -> 403 in 0.4 ms, ApprovalRequired: shortlist must be approved by a human before saving
+```
+
+`LOG_LEVEL` (INFO default, or DEBUG, WARNING), `LOG_FILE` (also append to a file), `LOG_BODY_CHARS` (600). Send an `X-Request-Id` header to choose the id; the response always returns it. Logs go to stderr, so the MCP server's stdout stays JSON-RPC only. The API key is never logged. Logs are for operators; the per-session audit trail stays in `GET /sessions/{id}/traces`.
+
 ## MCP tools
 
 `search_profiles`, `read_profile`, `save_shortlist` (refuses unless a human approved the shortlist).
@@ -65,7 +76,7 @@ Limits: `MAX_LLM_CALLS` (20), `MAX_TOKENS` (40000), `MAX_AGENT_STEPS` (12). `PRI
 
 | Asked | Where |
 |---|---|
-| At least 20 tests, one command | `./run_tests.sh` runs 78 tests offline (alias matching, parsing, verdict rules, injection, approval gates, idempotency, budgets, failover, API, MCP) |
+| At least 20 tests, one command | `./run_tests.sh` runs 82 tests offline (alias matching, parsing, verdict rules, injection, approval gates, idempotency, budgets, failover, API, MCP) |
 | Hand-labels, written rubric, a third held out | `labels/RUBRIC.md` (written before building) and 150 labels, 20 dev and 10 held out per brief. **AI-labelled after the code was built**, not human and not before tuning; plus a fresh 50-profile set labelled after the code was frozen. See `labels/LABELLING_PROVENANCE.md` and `ENGINEERING_NOTE.md` 5a to 5a-3 |
 | Baseline vs improved on the same tests | `python3 eval/run_eval.py --runs 20` writes `eval/results.json`: precision, recall, NDCG@5, constraint violations, unqualified-in-shortlist, evidence accuracy, LLM calls, tokens, cost, median and P95 latency (20 runs, offline, warm index; conditions stored in the file). Table in `ENGINEERING_NOTE.md` section 5 |
 | Cost cut | Offline path uses 0 LLM calls. Real-model run (Gemini free tier): 16 calls, 6,295 tokens for all five briefs. Measured LLM-judge baseline (`eval/llm_judge_baseline.py`, 20 labelled profiles): 0.75 agreement vs 0.90 for the hybrid, 421 tokens per candidate; scaled by candidates assessed, an estimated 96% token saving (an estimate; see `ENGINEERING_NOTE.md` 5d) |

@@ -16,6 +16,10 @@ import time
 import urllib.error
 import urllib.request
 
+from . import log
+
+L = log.get(__name__)
+
 DIM = 256  # Matryoshka-style truncation supported by gemini-embedding-001: 12x smaller than 3072, tiny quality cost
 
 
@@ -42,6 +46,7 @@ class Embedder:
     def embed(self, texts):
         """Returns a unit-length vector per text. Cached texts cost nothing; the rest are batched."""
         need = [t for t in dict.fromkeys(texts) if self._k(t) not in self.cache]
+        L.debug("embed %d texts: %d cached, %d to fetch", len(texts), len(texts) - len(need), len(need))
         if need and not self.can_call:
             raise EmbedError("no API key and %d texts are not in the embedding cache" % len(need))
         for i in range(0, len(need), self.batch):
@@ -64,12 +69,14 @@ class Embedder:
                 break
             except urllib.error.HTTPError as e:
                 if e.code in (429, 500, 503) and attempt < 5:
+                    L.warning("embedding HTTP %d, retry %d in %ds", e.code, attempt + 1, min(60, 5 * 2 ** attempt))
                     time.sleep(min(60, 5 * 2 ** attempt))  # exponential backoff on rate limit / overload
                     continue
                 raise EmbedError("embedding call failed: HTTP %d" % e.code)
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError) as e:
                 raise EmbedError("embedding call failed: %s" % e)
         self.calls += 1
+        L.info("embedding call %d: %d texts, %d dims", self.calls, len(chunk), self.dim)
         out = []
         for d in sorted(data, key=lambda d: d.get("index", 0)):  # stable: keeps response order if no index
             v = d["embedding"][:self.dim]

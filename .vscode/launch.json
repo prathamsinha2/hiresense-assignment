@@ -1,0 +1,139 @@
+{
+  // Debugger setup for HireSense. Open this folder in VS Code, install the "Python" extension
+  // (it brings the Python Debugger), pick a config from Run and Debug (Cmd+Shift+D), press F5.
+  // F10 = step over, F11 = step into, Shift+F11 = step out, F5 = continue.
+  // LOG_LEVEL is DEBUG everywhere here: every log line shows file:line function(), so you can jump to the code.
+  // Change it to INFO for one line per request, or add "LOG_FILE": "hiresense.log" to also write a file.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Walkthrough: B1 (clear brief)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/debug_walkthrough.py",
+      "args": ["B1"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "stopOnEntry": true,
+      "justMyCode": true
+    },
+    {
+      "name": "Walkthrough: B2 (vague brief, asks a question)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/debug_walkthrough.py",
+      "args": ["B2"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "stopOnEntry": true,
+      "justMyCode": true
+    },
+    {
+      "name": "Walkthrough: B1 with embeddings (hybrid search)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/debug_walkthrough.py",
+      "args": ["B1", "--semantic"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "SEMANTIC_SEARCH": "1", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Walkthrough: step into libraries too",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/debug_walkthrough.py",
+      "args": ["B1"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      // Start the real HTTP server under the debugger. Set breakpoints in hiresense/api.py (_route),
+      // service.py, agent.py, then hit it from a terminal with the curl commands.
+      "name": "API server (offline, port 8000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "hiresense.api",
+      "args": ["8000"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "API server (with embeddings)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "hiresense.api",
+      "args": ["8000"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "SEMANTIC_SEARCH": "1", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "MCP server (stdio)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "hiresense.mcp_server",
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "MCP client demo",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/mcp_client_demo.py",
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "All tests (unittest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "args": ["discover", "-s", "tests", "-v"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Current test file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "args": ["-v", "${file}"],
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Evaluation (run_eval)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/run_eval.py",
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "env": { "LLM_API_KEY": "", "LOG_LEVEL": "DEBUG" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

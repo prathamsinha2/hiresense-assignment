@@ -9,11 +9,14 @@ import heapq
 import json
 import math
 import re
+import time
 from collections import Counter
 
+from . import log
 from .normalize import ALIASES, canonical
 from .sanitize import clean_profile
 
+L = log.get(__name__)
 _TOKEN = re.compile(r"[a-z0-9#+._]+")
 
 
@@ -37,6 +40,7 @@ def skill_token(skill):
 
 class Index:
     def __init__(self, profiles):
+        t0 = time.perf_counter()
         self.profiles = {}
         self.flagged = set()
         self.docs = {}
@@ -45,6 +49,7 @@ class Index:
             self.profiles[p["id"]] = p
             if flagged:
                 self.flagged.add(p["id"])
+                L.debug("profile %s had instruction-like text: removed before indexing", p["id"])
             self.docs[p["id"]] = Counter(_tokens(_canon_text(self._text(p))))
         n = len(self.docs)
         self.avgdl = (sum(sum(d.values()) for d in self.docs.values()) / n) if n else 1
@@ -63,6 +68,8 @@ class Index:
             norm = k1 * (1 - b + b * self.dl[pid] / self.avgdl)
             for t, f in d.items():
                 self.postings.setdefault(t, []).append((pid, self.idf[t] * f * (k1 + 1) / (f + norm)))
+        L.info("BM25 index built in %.0f ms: %d profiles, %d terms, avg length %.0f tokens, %d flagged for injection",
+               (time.perf_counter() - t0) * 1000, n, len(self.postings), self.avgdl, len(self.flagged))
 
     @staticmethod
     def _text(p):
@@ -102,7 +109,10 @@ class Index:
         to the best-scoring candidates, not to every matching document.
         A missing city or years field is kept (unknown, not failed)."""
         scores, hit = {}, {}
-        for t in self._query_terms(terms):
+        qterms = self._query_terms(terms)
+        L.debug("search terms %s -> index tokens %s; filters city=%s years=%s-%s k=%d exclude=%d",
+                terms, qterms, city, min_years, max_years, k, len(exclude))
+        for t in qterms:
             for pid, imp in self.postings.get(t, ()):
                 scores[pid] = scores.get(pid, 0.0) + imp
                 hit.setdefault(pid, []).append(t)
@@ -115,7 +125,10 @@ class Index:
                    if pid not in exclude and self._passes(pid, city, min_years, max_years)]
             if len(out) >= k or len(top) < n_take:
                 break
+            L.debug("only %d of the top %d passed the filters: widening to %d", len(out), n_take, n_take * 4)
             n_take *= 4
+        L.debug("search: %d profiles matched a term, %d passed filters, returning %d",
+                len(scores), len(out), min(k, len(out)))
         out.sort(key=lambda r: (-r["score"], r["id"]))
         return out[:k]
 

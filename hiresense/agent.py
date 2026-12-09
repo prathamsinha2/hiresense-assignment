@@ -15,11 +15,13 @@ actions and is ignored if it returns anything invalid.
 """
 import re
 
+from . import log
 from .assess import assess, evidence_is_real, model
 from .normalize import ADJACENT
 from .embed import rrf
 from .search import Index  # noqa: F401  (type reference)
 
+L = log.get(__name__)
 TARGET = 5
 SERVICES_RX = re.compile(r"services|consulting|outsourc|solutions", re.I)
 
@@ -169,14 +171,19 @@ class Agent:
     def _round(self, must, terms, filters, seen, excluded, use_classifier=True):
         hits = self.index.search(terms, filters.get("city"), filters.get("min_years"),
                                  filters.get("max_years"), k=60, exclude=excluded)
+        L.debug("BM25 returned %d hits, top 5: %s", len(hits), [(h["id"], h["score"]) for h in hits[:5]])
         if self.dense and self.query_text:
             hits = self._hybrid(hits, filters, excluded)
         fresh = [h for h in hits if h["id"] not in seen]
+        L.debug("%d hits are new (not assessed in an earlier round)", len(fresh))
         for h in fresh:
             p = self.index.profiles[h["id"]]
             v = assess(p, must, use_classifier)
             assert all(evidence_is_real(p, x) for x in v), "fabricated evidence"
             seen[h["id"]] = {"verdicts": v, "bm25": h["score"], "klass": classify(v)}
+            if L.isEnabledFor(10):  # DEBUG: one line per candidate, with each requirement's verdict and reason
+                L.debug("assessed %s -> %s | %s", h["id"], seen[h["id"]]["klass"],
+                        "; ".join("%s=%s (%s)" % (_name(x["requirement"]), x["verdict"], x["reason"]) for x in v))
         return hits, fresh
 
     def _hybrid(self, bm25_hits, filters, excluded):
@@ -189,9 +196,14 @@ class Agent:
                        if idx._passes(pid, filters.get("city"), filters.get("min_years"), filters.get("max_years"))}
             dh = self.dense.search(self.query_text, k=60, allowed=allowed, exclude=self._excluded)
             self.hybrid_used = True
-            return rrf([bm25_hits, dh], top=60)
-        except Exception:
+            fused = rrf([bm25_hits, dh], top=60)
+            only_dense = {h["id"] for h in dh} - {h["id"] for h in bm25_hits}
+            L.debug("hybrid: %d profiles pass filters, %d embedding hits, %d found only by embeddings, %d after fusion",
+                    len(allowed), len(dh), len(only_dense), len(fused))
+            return fused
+        except Exception as e:
             self.hybrid_failed = True
+            L.warning("hybrid retrieval failed, falling back to BM25: %s: %s", type(e).__name__, e)
             return bm25_hits
 
     def run(self, requirements, excluded=(), weights=None, use_classifier=True, emit=None):
@@ -210,6 +222,7 @@ class Agent:
             step += 1
             name = action[0]
             if name == "STOP":
+                L.info("agent STOP after %d rounds: %s", step - 1, action[1])
                 emit("stop", {"reason": action[1]}, None, decision=action[1])
                 break
             if name == "RELAX_FILTERS":
@@ -223,9 +236,12 @@ class Agent:
                 # rarest skill first: a rare must-have is the best discriminator
                 counts = {s: len(self.index.search([s], k=10 ** 6)) for s in skills_of(must)}
                 terms = sorted(skills_of(must), key=lambda s: counts[s])
+            L.debug("round %d %s: terms=%s filters=%s", step, name, terms, filters)
             hits, fresh = self._round(must, terms, filters, seen, excluded, use_classifier)
             q = sum(1 for r in seen.values() if r["klass"] == "qualified")
             pv = sum(1 for r in seen.values() if r["klass"] == "provisional")
+            L.info("round %d %s (%s): retrieved %d, new %d -> qualified %d, provisional %d",
+                   step, name, "hybrid" if self.hybrid_used else "bm25", len(hits), len(fresh), q, pv)
             emit(name.lower(), {"terms": terms, "filters": filters,
                                 "retrieval": "hybrid" if self.hybrid_used else "bm25"},
                  {"retrieved": len(hits), "new": len(fresh), "qualified": q, "provisional": pv},
@@ -233,6 +249,9 @@ class Agent:
             tried.append(name)
             no_new = no_new + 1 if not fresh else 0
             action = self._next(tried, q, no_new, requirements, requirement_stats(seen))
+            L.debug("next action: %s, because %s", action[0], action[1])
+        else:
+            L.info("agent stopped at the step cap (%d)", self.max_steps)
         return self._finish(seen, prefs, weights, tried, step)
 
     def _next(self, tried, qualified, no_new, requirements, stats=None):
@@ -255,12 +274,15 @@ class Agent:
                 if action in remaining:  # anything else is ignored
                     if action == "EXPAND_TERMS":
                         extra = safe_terms(words)
+                        L.debug("planner words %s -> %s after validation", words, extra)
                         if extra:
                             pick = action
                     else:
                         pick = action
-            except Exception:
-                pass
+                else:
+                    L.warning("planner chose %r, which is not allowed now %s: ignored, using %s", action, remaining, pick)
+            except Exception as e:
+                L.warning("planner failed (%s: %s): using the rule order, %s", type(e).__name__, e, pick)
         if pick == "EXPAND_TERMS":
             if not extra:  # nothing valid to add; fall back to a strategy that does something
                 rest = [a for a in remaining if a != "EXPAND_TERMS"]
@@ -289,6 +311,8 @@ class Agent:
         class_by_id = {pid: r["klass"] for pid, r in seen.items()}
         key = lambda x: (-x["score"], x["id"])  # noqa: E731
         qualified.sort(key=key)
+        for r in qualified[:self.target]:
+            L.debug("ranked %s score=%s (evidence strength + preferences) | %s", r["id"], r["score"], r["rationale"])
         provisional.sort(key=lambda x: (sum(v["verdict"] == "unknown" for v in x["verdicts"]), -x["score"], x["id"]))
         return {"shortlist": qualified[:self.target], "qualified_total": len(qualified),
                 "provisional": provisional[:10], "provisional_total": len(provisional),

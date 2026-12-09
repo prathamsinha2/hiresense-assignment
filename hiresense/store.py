@@ -9,6 +9,10 @@ import sqlite3
 import time
 import uuid
 
+from . import log
+
+L = log.get(__name__)
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, state TEXT, created REAL);
 CREATE TABLE IF NOT EXISTS traces(session_id TEXT, seq INTEGER, ts REAL, action TEXT,
@@ -54,6 +58,7 @@ class Store(StorePort):
                         (sid, seq, time.time(), action, json.dumps(inp), json.dumps(out),
                          decision, tokens, cost, seconds))
         self.db.commit()
+        L.debug("trace #%d %s | %s", seq, action, decision or "-")
 
     def get_traces(self, sid):
         rows = self.db.execute("SELECT seq,ts,action,input,output,decision,tokens,cost,seconds "

@@ -13,7 +13,10 @@ Run: python3 -m hiresense.mcp_server
 import json
 import sys
 
+from . import log
 from .service import ApprovalRequired, NotFound, Service
+
+L = log.get(__name__)
 
 TOOLS = [
     {"name": "search_profiles",
@@ -44,6 +47,8 @@ def call_tool(svc, name, args):
 
 def handle(svc, msg):
     mid, method = msg.get("id"), msg.get("method")
+    log.bind(rid="mcp-%s" % mid if mid is not None else "mcp")
+    L.debug("JSON-RPC %s id=%s params=%s", method, mid, log.clip(msg.get("params")))
     if method == "initialize":
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": "2024-11-05", "capabilities": {"tools": {}},
@@ -54,9 +59,11 @@ def handle(svc, msg):
         p = msg.get("params", {})
         try:
             out = call_tool(svc, p["name"], p.get("arguments", {}))
+            L.info("tool %s ok", p["name"])
             return {"jsonrpc": "2.0", "id": mid, "result": {
                 "content": [{"type": "text", "text": json.dumps(out)}], "isError": False}}
         except (ApprovalRequired, NotFound, KeyError, ValueError, TypeError) as e:
+            L.warning("tool %s refused: %s: %s", p.get("name"), type(e).__name__, e)
             return {"jsonrpc": "2.0", "id": mid, "result": {
                 "content": [{"type": "text", "text": "%s: %s" % (type(e).__name__, e)}], "isError": True}}
     if mid is None:
@@ -65,6 +72,7 @@ def handle(svc, msg):
 
 
 def main():
+    log.setup()  # logs go to stderr; stdout carries only JSON-RPC
     svc = Service()
     for line in sys.stdin:
         line = line.strip()
